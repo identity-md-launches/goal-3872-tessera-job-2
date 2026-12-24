@@ -1,0 +1,60 @@
+{
+  "kind": "summary",
+  "node": "v24.21.0",
+  "shard": 0,
+  "shards": 1,
+  "totalCalls": 806,
+  "parseCalls": 406,
+  "checkedPointers": 1612,
+  "pointerParams": 0,
+  "callerChecks": 0,
+  "mutationChecks": 806,
+  "differences": [],
+  "identityDifferences": [],
+  "rows": [
+    {
+      "name": "pointer-schema-array-index-params",
+      "records": 3,
+      "exact": 0,
+      "limits": [
+        "default",
+        1
+      ],
+      "exactPermutations": 200,
+      "parsePermutations": 200,
+      "default": {
+        "valid": false,
+        "codes": [
+          "uniqueItems"
+        ],
+        "steps": 0
+      },
+      "permutations": 200,
+      "differences": 0,
+      "identityDifferences": 0,
+      "ms": 48.11192299999993
+    },
+    {
+      "name": "pointer-schema-escaped-property",
+      "records": 3,
+      "exact": 0,
+      "limits": [
+        "default",
+        1
+      ],
+      "exactPermutations": 200,
+      "parsePermutations": 200,
+      "default": {
+        "valid": false,
+        "codes": [
+          "additionalProperties"
+        ],
+        "steps": 0
+      },
+      "permutations": 200,
+      "differences": 0,
+      "identityDifferences": 0,
+      "ms": 36.559843999999885
+    }
+  ]
+}

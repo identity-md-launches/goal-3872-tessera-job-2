@@ -1,0 +1,104 @@
+{
+  "exit": 0,
+  "callsPerBuild": 2548,
+  "rowsPerBuild": 152,
+  "perCallVerdictChanges": [
+    {
+      "row": 65,
+      "setIndex": 0,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "original",
+      "limit": 80,
+      "r4": true,
+      "candidate": false
+    },
+    {
+      "row": 66,
+      "setIndex": 0,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "original",
+      "limit": 81,
+      "r4": true,
+      "candidate": false
+    },
+    {
+      "row": 70,
+      "setIndex": 0,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "shuffle",
+      "limit": 80,
+      "r4": true,
+      "candidate": false
+    },
+    {
+      "row": 71,
+      "setIndex": 0,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "shuffle",
+      "limit": 81,
+      "r4": true,
+      "candidate": false
+    },
+    {
+      "row": 141,
+      "setIndex": 0,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "original",
+      "limit": 20,
+      "r4": true,
+      "candidate": false
+    },
+    {
+      "row": 142,
+      "setIndex": 0,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "original",
+      "limit": 21,
+      "r4": true,
+      "candidate": false
+    },
+    {
+      "row": 146,
+      "setIndex": 0,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "shuffle",
+      "limit": 20,
+      "r4": true,
+      "candidate": false
+    },
+    {
+      "row": 147,
+      "setIndex": 0,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "shuffle",
+      "limit": 21,
+      "r4": true,
+      "candidate": false
+    }
+  ],
+  "defaultPerCallVerdictChanges": []
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "summary",
+  "node": "v24.21.0",
+  "shard": 0,
+  "shards": 1,
+  "totalCalls": 604,
+  "parseCalls": 6,
+  "checkedPointers": 2012,
+  "pointerParams": 0,
+  "callerChecks": 0,
+  "mutationChecks": 604,
+  "differences": [],
+  "identityDifferences": [],
+  "rows": [
+    {
+      "name": "diamond-10",
+      "records": 81,
+      "exact": 10457778,
+      "limits": [
+        10457777,
+        10457778,
+        10457779
+      ],
+      "exactPermutations": 200,
+      "parsePermutations": 2,
+      "randomComparisons": 600,
+      "default": {
+        "valid": false,
+        "codes": [
+          "validation-budget-exceeded"
+        ],
+        "steps": 10000003
+      },
+      "permutations": 200,
+      "differences": 0,
+      "identityDifferences": 0,
+      "ms": 374658.475522
+    }
+  ]
+}

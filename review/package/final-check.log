@@ -1,0 +1,3 @@
+PASS: pinned IDs, tree reconstruction, upstream read, 8 checksums, fsck, six allowed candidate paths, both clean tested trees, strict 765/794 counts, all original names, exact generator inputs and nine goldens, 76 order pairs, eight verdict changes, per-call default invariance, both 152-row attribution references, and identical reports <=32000 bytes.
+REVIEW.md and result.md bytes: 24442
+Candidate source/package unchanged; report files untracked. No candidate fixes required.

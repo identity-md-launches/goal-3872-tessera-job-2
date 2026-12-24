@@ -1,0 +1,194 @@
+{
+  "reviewedCommit": "0bc39f0d18465e90c2739d388eb79d81f211bcc0",
+  "reviewedTree": "4d1f89be535e9a598dfa95fe35405c99b060f444",
+  "parent": "727cfa9f8dcdfe867a2a42dcb6cf98b2f423d98f",
+  "strict": {
+    "tests": 794,
+    "passed": 794,
+    "skipped": 0,
+    "todo": 0,
+    "suites": 23,
+    "durationMs": 58824.585226
+  },
+  "fixStrict": {
+    "tests": 795,
+    "passed": 795,
+    "skipped": 0,
+    "todo": 0,
+    "suites": 23,
+    "durationMs": 60062.888629
+  },
+  "fix2Strict": {
+    "tests": 795,
+    "passed": 795,
+    "skipped": 0,
+    "todo": 0,
+    "suites": 24,
+    "durationMs": 75221.906298
+  },
+  "combinedStrict": {
+    "tests": 796,
+    "passed": 796,
+    "skipped": 0,
+    "todo": 0,
+    "suites": 24,
+    "durationMs": 73712.769058
+  },
+  "parity": {
+    "fixtures": 1200,
+    "draws": 240000,
+    "comparisons": 959600,
+    "differences": 0
+  },
+  "crafted": {
+    "fixtures": 17,
+    "draws": 3400,
+    "comparisons": 10800,
+    "differences": 634,
+    "totalCalls": 10871,
+    "parseCalls": 3471,
+    "checkedPointers": 68058,
+    "pointerParams": 806,
+    "callerChecks": 0,
+    "mutationChecks": 10871,
+    "identityDifferences": 1648
+  },
+  "fixCrafted": {
+    "fixtures": 17,
+    "draws": 3400,
+    "comparisons": 10800,
+    "differences": 0,
+    "totalCalls": 10871,
+    "parseCalls": 3471,
+    "checkedPointers": 68058,
+    "pointerParams": 806,
+    "callerChecks": 0,
+    "mutationChecks": 10871,
+    "identityDifferences": 1648
+  },
+  "ties": {
+    "fixtures": 2,
+    "draws": 400,
+    "comparisons": 1200,
+    "differences": 638,
+    "totalCalls": 1208,
+    "parseCalls": 408,
+    "checkedPointers": 14898,
+    "pointerParams": 0,
+    "callerChecks": 0,
+    "mutationChecks": 1208
+  },
+  "tiesFix1": {
+    "fixtures": 2,
+    "draws": 400,
+    "comparisons": 1200,
+    "differences": 638,
+    "totalCalls": 1208,
+    "parseCalls": 408,
+    "checkedPointers": 14898,
+    "pointerParams": 0,
+    "callerChecks": 0,
+    "mutationChecks": 1208
+  },
+  "tiesFix2": {
+    "fixtures": 2,
+    "draws": 400,
+    "comparisons": 1200,
+    "differences": 0,
+    "totalCalls": 1208,
+    "parseCalls": 408,
+    "checkedPointers": 14898,
+    "pointerParams": 0,
+    "callerChecks": 0,
+    "mutationChecks": 1208
+  },
+  "tiesCombined": {
+    "fixtures": 2,
+    "draws": 400,
+    "comparisons": 1200,
+    "differences": 0,
+    "totalCalls": 1208,
+    "parseCalls": 408,
+    "checkedPointers": 14898,
+    "pointerParams": 0,
+    "callerChecks": 0,
+    "mutationChecks": 1208
+  },
+  "combinedCrafted": {
+    "fixtures": 17,
+    "draws": 3400,
+    "comparisons": 10800,
+    "differences": 0,
+    "totalCalls": 10871,
+    "parseCalls": 3471,
+    "checkedPointers": 68058,
+    "pointerParams": 806,
+    "callerChecks": 0,
+    "mutationChecks": 10871
+  },
+  "firstNine": {
+    "fixtures": 9,
+    "draws": 1800,
+    "comparisons": 7200,
+    "differences": 0
+  },
+  "bounded": {
+    "fixtures": 23,
+    "draws": 4600,
+    "comparisons": 17430,
+    "differences": 0,
+    "complete": true
+  },
+  "pathSanity": {
+    "fixtures": 1217,
+    "totalCalls": 3651,
+    "parseCalls": 3651,
+    "checkedPointers": 11886,
+    "pointerParams": 6,
+    "callerChecks": 3048,
+    "mutationChecks": 3651
+  },
+  "pointerProbes": {
+    "fixtures": 2,
+    "draws": 400,
+    "comparisons": 800,
+    "differences": 0,
+    "totalCalls": 806,
+    "parseCalls": 406,
+    "checkedPointers": 1612,
+    "pointerParams": 0,
+    "callerChecks": 0,
+    "mutationChecks": 806
+  },
+  "exact10": {
+    "fixtures": 1,
+    "draws": 200,
+    "comparisons": 600,
+    "differences": 0,
+    "totalCalls": 604,
+    "parseCalls": 6,
+    "checkedPointers": 2012,
+    "pointerParams": 0,
+    "callerChecks": 0,
+    "mutationChecks": 604
+  },
+  "complete": true,
+  "fixtures": 1249,
+  "differences": 1272,
+  "differenceKinds": {
+    "two-invalid-different-codes": 234,
+    "invalid-mixed-primitives": 400,
+    "tie-source-property-order": 440,
+    "tie-source-property-order-minimal": 198
+  },
+  "delivery": {
+    "candidateClean": true,
+    "idsMatched": true,
+    "patchApplies": true,
+    "patchesDryChecked": 2,
+    "scriptsSyntaxChecked": 6,
+    "utf8AndJSON": true,
+    "resultBytes": 23206,
+    "untracked": true
+  }
+}

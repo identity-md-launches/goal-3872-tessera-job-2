@@ -1,0 +1,20 @@
+{
+  "f1-only": {
+    "buildExit": 0,
+    "buildWallSeconds": 4.675425414927304,
+    "probeExit": 0,
+    "probeWallSeconds": 50.458031388930976,
+    "rows": 152,
+    "allNonTimingFieldsEqual": true,
+    "sumRowMedianMs": 5901.025036
+  },
+  "canonical-only": {
+    "buildExit": 0,
+    "buildWallSeconds": 5.120130114955828,
+    "probeExit": 0,
+    "probeWallSeconds": 49.85212564305402,
+    "rows": 152,
+    "allNonTimingFieldsEqual": true,
+    "sumRowMedianMs": 5801.790005
+  }
+}

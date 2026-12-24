@@ -1,0 +1,6 @@
+M	docs/contracts/records.md
+M	src/contracts/canonical/lineage.ts
+M	src/contracts/canonical/record-set.ts
+M	test/canonical-conformance.test.mjs
+M	test/canonical-lineage-budget.test.mjs
+A	test/support/canonical/shortcut95.json

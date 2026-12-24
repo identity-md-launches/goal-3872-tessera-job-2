@@ -1,0 +1,4484 @@
+{
+  "label": "combined",
+  "fixtureRevision": "727cfa9f8dcdfe867a2a42dcb6cf98b2f423d98f",
+  "node": "v24.21.0",
+  "defaultLimit": 10000000,
+  "method": {
+    "warmups": 2,
+    "samples": 5,
+    "timing": "Clean process.hrtime.bigint wall ms per row including map and validation, excluding setup and digest. Parity rows time 600 calls, each with a fresh budget.",
+    "counting": "Separate process with in-memory budget.js hook. Crossing requested includes the rejected charge. Total to decide is unknown on exhaustion.",
+    "shuffle": "Fisher-Yates descending, reset LCG seed 0x5eed per set, see probe.mjs.",
+    "hashes": "SHA256 of JSON.stringify on ordered input sets, ordered [valid, sorted keywords] pairs, ordered {valid,errors} results and (parity only) ordered per-set requested steps."
+  },
+  "rows": [
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 1
+      },
+      "order": "original",
+      "inputSha256": "1bc47e0e4d80ac9e364c941f804c05851b44004533f47b659760832c20c32ac4",
+      "sets": 1,
+      "records": 18,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "bf4f69727dbf28d0669388058a0df6bbcb1350f7027e0ffd19a288d93a95ffd7",
+      "stepsToDecision": 278,
+      "samplesMs": [
+        0.961539,
+        0.89454,
+        0.88303,
+        0.717018,
+        0.723252
+      ],
+      "medianMs": 0.88303
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 1
+      },
+      "order": "shuffle",
+      "inputSha256": "98d90732695163134b47c59d7e65a375030c0ffb5de7e166f024dfe1ad42fb85",
+      "sets": 1,
+      "records": 18,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "78a78a3f8f3bb73b05d5bf9bb670b1da6352c0cbe5200308cb0166c6b6fec371",
+      "stepsToDecision": 278,
+      "samplesMs": [
+        0.984553,
+        0.634637,
+        0.734329,
+        0.740358,
+        0.730211
+      ],
+      "medianMs": 0.734329
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 2
+      },
+      "order": "original",
+      "inputSha256": "ba16548aae552deff06018f33c1a9aaaade36f74c0c804436bc39160dff5bde8",
+      "sets": 1,
+      "records": 25,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "bf4f69727dbf28d0669388058a0df6bbcb1350f7027e0ffd19a288d93a95ffd7",
+      "stepsToDecision": 650,
+      "samplesMs": [
+        1.148297,
+        1.282968,
+        1.41355,
+        1.433275,
+        1.193718
+      ],
+      "medianMs": 1.282968
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 2
+      },
+      "order": "shuffle",
+      "inputSha256": "405d4d1175705306b9ac7acb92511977eae8ca4d207c5f0792b7bf78f00607c4",
+      "sets": 1,
+      "records": 25,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "e1ee9f5c71a62cca26535da16752da80f47532c3369c7b94344d52a73ac19daf",
+      "stepsToDecision": 650,
+      "samplesMs": [
+        1.061831,
+        1.213841,
+        1.098087,
+        1.247119,
+        1.154868
+      ],
+      "medianMs": 1.154868
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 3
+      },
+      "order": "original",
+      "inputSha256": "f5ccc6be7e62ef2ec99b0be79765903ef748fca42328af7e621565dbd696332e",
+      "sets": 1,
+      "records": 32,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "bf4f69727dbf28d0669388058a0df6bbcb1350f7027e0ffd19a288d93a95ffd7",
+      "stepsToDecision": 1476,
+      "samplesMs": [
+        1.223961,
+        1.277116,
+        1.240819,
+        1.074093,
+        1.121007
+      ],
+      "medianMs": 1.223961
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 3
+      },
+      "order": "shuffle",
+      "inputSha256": "e9ad84d30f0ddecf0dc9f88d8e2d1f6047adfb91fcec35512487721f5cf43f62",
+      "sets": 1,
+      "records": 32,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "ea7deea2e0b282495beeb1b981c7a4308d492c15562cce3aae048cebb9a4fa58",
+      "stepsToDecision": 1476,
+      "samplesMs": [
+        1.283843,
+        1.161804,
+        0.982685,
+        1.062059,
+        1.132584
+      ],
+      "medianMs": 1.132584
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 4
+      },
+      "order": "original",
+      "inputSha256": "8e5ea4cfaef299ed76814b08dedf15cd463ae992446b2678f3777e1fca6f3278",
+      "sets": 1,
+      "records": 39,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "bf4f69727dbf28d0669388058a0df6bbcb1350f7027e0ffd19a288d93a95ffd7",
+      "stepsToDecision": 3654,
+      "samplesMs": [
+        1.711926,
+        1.793718,
+        1.980191,
+        1.799623,
+        1.53976
+      ],
+      "medianMs": 1.793718
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 4
+      },
+      "order": "shuffle",
+      "inputSha256": "3e3f9ebb0126fb3b7483dca62db6d15461352b9fbe060645795e97bc1a18b7e6",
+      "sets": 1,
+      "records": 39,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "15f9d3b01bd7ca7cf80dd2f763de177f676206a8dfb5a4676a2332f4562c2866",
+      "stepsToDecision": 3654,
+      "samplesMs": [
+        1.518345,
+        1.533378,
+        3.665232,
+        1.449224,
+        1.322589
+      ],
+      "medianMs": 1.518345
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 5
+      },
+      "order": "original",
+      "inputSha256": "65471525193c074876ac0a011d6d8e15fcd1a7e7141e363980e79697d7657fdd",
+      "sets": 1,
+      "records": 46,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "bf4f69727dbf28d0669388058a0df6bbcb1350f7027e0ffd19a288d93a95ffd7",
+      "stepsToDecision": 10552,
+      "samplesMs": [
+        2.837494,
+        2.700885,
+        2.509653,
+        2.273509,
+        2.151899
+      ],
+      "medianMs": 2.509653
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 5
+      },
+      "order": "shuffle",
+      "inputSha256": "fed41a1b1556a15247ef41d36e64a163904dbbf968c9bc725e78ec57bdcb1e4e",
+      "sets": 1,
+      "records": 46,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "ab1ef345da11a8ef615727a1848614ecbe797374fbb89fe4801dcaf92ec8f15c",
+      "stepsToDecision": 10552,
+      "samplesMs": [
+        2.407871,
+        2.613404,
+        2.395587,
+        2.040104,
+        2.207439
+      ],
+      "medianMs": 2.395587
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 6
+      },
+      "order": "original",
+      "inputSha256": "6bc2e0593fc69859bea1d51cee286065ac5136f0479531f8ef1f545b4fe32cb2",
+      "sets": 1,
+      "records": 53,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "bf4f69727dbf28d0669388058a0df6bbcb1350f7027e0ffd19a288d93a95ffd7",
+      "stepsToDecision": 35818,
+      "samplesMs": [
+        6.192827,
+        5.34563,
+        6.137738,
+        5.318642,
+        5.335881
+      ],
+      "medianMs": 5.34563
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 6
+      },
+      "order": "shuffle",
+      "inputSha256": "be9d86dea39625aefd11262ee1fd57cb1133c43500e5effa1d0d0e0d3e74f30a",
+      "sets": 1,
+      "records": 53,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "9715c2c16feaa050c38456b6bc2d61a24776a2b6c636e62c8908b10a64ff54f5",
+      "stepsToDecision": 35818,
+      "samplesMs": [
+        9.847652,
+        8.797014,
+        5.858115,
+        5.0506,
+        4.937114
+      ],
+      "medianMs": 5.858115
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 7
+      },
+      "order": "original",
+      "inputSha256": "52afe176effd67c8f19b357c76944610d333122e52003ba3a089ccaf3729e614",
+      "sets": 1,
+      "records": 60,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "bf4f69727dbf28d0669388058a0df6bbcb1350f7027e0ffd19a288d93a95ffd7",
+      "stepsToDecision": 137308,
+      "samplesMs": [
+        15.543697,
+        14.929414,
+        14.839808,
+        15.924152,
+        22.558789
+      ],
+      "medianMs": 15.543697
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 7
+      },
+      "order": "shuffle",
+      "inputSha256": "a2b667f1de553bc30ea07f0bb584aca6cdb2c5cc1719969b9655e51348172dde",
+      "sets": 1,
+      "records": 60,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "b0fb86d5274b29ca9341907080bc9ddd139a137b0042ccb47b2d864bc6e579cd",
+      "stepsToDecision": 137308,
+      "samplesMs": [
+        16.42865,
+        15.267909,
+        15.402206,
+        14.732447,
+        11.551886
+      ],
+      "medianMs": 15.267909
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 8
+      },
+      "order": "original",
+      "inputSha256": "ff73976b7d26d52d11f9a80d560f4bce700575e7c8dd42f3f70a77ef8652cdc6",
+      "sets": 1,
+      "records": 67,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "bf4f69727dbf28d0669388058a0df6bbcb1350f7027e0ffd19a288d93a95ffd7",
+      "stepsToDecision": 565646,
+      "samplesMs": [
+        39.614823,
+        40.704567,
+        41.545589,
+        42.831875,
+        36.641229
+      ],
+      "medianMs": 40.704567
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 8
+      },
+      "order": "shuffle",
+      "inputSha256": "4c46b97a154bb0aa9e8897f5211adb90f1914c79d14124a2004e8f22662f3d18",
+      "sets": 1,
+      "records": 67,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "9f27b3b7e86f68a50652b45eb077b0abecf83cbe1a4cc38bbb07c690d2f949f3",
+      "stepsToDecision": 565646,
+      "samplesMs": [
+        36.861233,
+        38.54777,
+        39.97128,
+        40.529078,
+        38.625937
+      ],
+      "medianMs": 38.625937
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 9
+      },
+      "order": "original",
+      "inputSha256": "3a958255ccd2003686639b50d406d214f634e1491d17ec053ebdadfcf3c4d815",
+      "sets": 1,
+      "records": 74,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "bf4f69727dbf28d0669388058a0df6bbcb1350f7027e0ffd19a288d93a95ffd7",
+      "stepsToDecision": 2414592,
+      "samplesMs": [
+        121.885186,
+        152.595327,
+        136.308296,
+        119.841713,
+        119.44609
+      ],
+      "medianMs": 121.885186
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 9
+      },
+      "order": "shuffle",
+      "inputSha256": "8e72097f21bce0dcd2dcabaf57297309d3299ddcef360f967b6eb68eb62ceb10",
+      "sets": 1,
+      "records": 74,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "34752938fd1ca8133a0a831fa299ba46918508c72feccc4c4a9ce86acf529830",
+      "stepsToDecision": 2414592,
+      "samplesMs": [
+        122.47193,
+        121.847183,
+        126.518431,
+        127.737856,
+        139.015558
+      ],
+      "medianMs": 126.518431
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 10
+      },
+      "order": "original",
+      "inputSha256": "5a7dcc6c64d38fd4a43f31723d8ed396c1a285229ece83a3f38fce9d188c422c",
+      "sets": 1,
+      "records": 81,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e349b043a32c2e4591e9d7ed697e08162bf900c0e9e2c990b2f9c85dc52594fe",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9999993,
+        "charge": 10,
+        "requested": 10000003
+      },
+      "samplesMs": [
+        550.634341,
+        539.349269,
+        611.410325,
+        568.134899,
+        563.272143
+      ],
+      "medianMs": 563.272143
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 10
+      },
+      "order": "shuffle",
+      "inputSha256": "d5b18e0aa2cc3c53104a6ddbbd8f8ec7b716156beb1a960a99133d4a207d9ebc",
+      "sets": 1,
+      "records": 81,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e349b043a32c2e4591e9d7ed697e08162bf900c0e9e2c990b2f9c85dc52594fe",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9999993,
+        "charge": 10,
+        "requested": 10000003
+      },
+      "samplesMs": [
+        565.125017,
+        615.131841,
+        607.458364,
+        561.059743,
+        555.070502
+      ],
+      "medianMs": 565.125017
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 11
+      },
+      "order": "original",
+      "inputSha256": "dd170e086fd1f927e5a1b05686f196c509ca6b4a2aa9b91430ba9b57065b0e73",
+      "sets": 1,
+      "records": 88,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e349b043a32c2e4591e9d7ed697e08162bf900c0e9e2c990b2f9c85dc52594fe",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9999998,
+        "charge": 9,
+        "requested": 10000007
+      },
+      "samplesMs": [
+        520.486268,
+        545.145937,
+        595.326917,
+        573.090671,
+        548.901927
+      ],
+      "medianMs": 548.901927
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 11
+      },
+      "order": "shuffle",
+      "inputSha256": "1aabb0c2e7fe4c046f6bb9aa4d50851ee0eec6786b3411f599706444cf9cac44",
+      "sets": 1,
+      "records": 88,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e349b043a32c2e4591e9d7ed697e08162bf900c0e9e2c990b2f9c85dc52594fe",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9999998,
+        "charge": 9,
+        "requested": 10000007
+      },
+      "samplesMs": [
+        570.294525,
+        571.628033,
+        601.310171,
+        563.565378,
+        548.762543
+      ],
+      "medianMs": 570.294525
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 12
+      },
+      "order": "original",
+      "inputSha256": "2d5bea85d08e07c3d49040b839895891b8b53d819900e606481783a2089ae7f3",
+      "sets": 1,
+      "records": 95,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e349b043a32c2e4591e9d7ed697e08162bf900c0e9e2c990b2f9c85dc52594fe",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9999995,
+        "charge": 12,
+        "requested": 10000007
+      },
+      "samplesMs": [
+        570.773013,
+        594.007242,
+        645.559898,
+        578.649606,
+        553.852371
+      ],
+      "medianMs": 578.649606
+    },
+    {
+      "fixture": "diamondChain",
+      "parameters": {
+        "count": 12
+      },
+      "order": "shuffle",
+      "inputSha256": "960e330468a4ae5992d70e876cddf872e92260459b792e938a7dc217effed8c5",
+      "sets": 1,
+      "records": 95,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e349b043a32c2e4591e9d7ed697e08162bf900c0e9e2c990b2f9c85dc52594fe",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9999995,
+        "charge": 12,
+        "requested": 10000007
+      },
+      "samplesMs": [
+        554.441062,
+        566.489483,
+        578.715895,
+        566.158053,
+        533.573652
+      ],
+      "medianMs": 566.158053
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 1,
+        "pigeons": 2
+      },
+      "order": "original",
+      "inputSha256": "de5aaeaca2d2a01477aeaf7b060f74e3c724f952a43f202ec2b33dd4058350cf",
+      "sets": 1,
+      "records": 6,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 1
+      },
+      "verdictCodesSha256": "ceca5925011a6e512c14e9aa29533b8bcb2bec6aff458b10fdf8ceef5d144c74",
+      "resultSha256": "324b4dd8b3e65d76f57535a997f95283ce4f1d50f5fa56d63ea059ba8d9ff5d0",
+      "stepsToDecision": 39,
+      "samplesMs": [
+        0.166078,
+        0.157946,
+        0.084087,
+        0.099738,
+        0.075013
+      ],
+      "medianMs": 0.099738
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 1,
+        "pigeons": 2
+      },
+      "order": "shuffle",
+      "inputSha256": "052f9a9b3eebdcfb1c0cc6fe30935b3a27046404e80ad449dea179791f6db3f1",
+      "sets": 1,
+      "records": 6,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 1
+      },
+      "verdictCodesSha256": "ceca5925011a6e512c14e9aa29533b8bcb2bec6aff458b10fdf8ceef5d144c74",
+      "resultSha256": "6b5b4dba166825861d15a48a86b43965171e7a876e69850d556c62d85673b187",
+      "stepsToDecision": 39,
+      "samplesMs": [
+        0.066371,
+        0.073335,
+        0.076031,
+        0.07082,
+        0.067546
+      ],
+      "medianMs": 0.07082
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 2,
+        "pigeons": 3
+      },
+      "order": "original",
+      "inputSha256": "161160453cf2612af19664a6e51b6ec4ce1df387ed79abcd4cb34d6d4f958528",
+      "sets": 1,
+      "records": 17,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 4
+      },
+      "verdictCodesSha256": "484f772c917611f277eb48112d0bc838210c8151d24d727e69e116b19cf35f46",
+      "resultSha256": "5f03fa32c3a93c9567881521fff4fc448bc6eb9f4b2a77490e80d60e10a6151a",
+      "stepsToDecision": 518,
+      "samplesMs": [
+        0.283306,
+        0.29271,
+        0.368561,
+        0.348743,
+        0.377696
+      ],
+      "medianMs": 0.348743
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 2,
+        "pigeons": 3
+      },
+      "order": "shuffle",
+      "inputSha256": "e0616ecb61d5aaf304d483bae581223de5d2b9873282f217e1a9bda526435a2f",
+      "sets": 1,
+      "records": 17,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 4
+      },
+      "verdictCodesSha256": "484f772c917611f277eb48112d0bc838210c8151d24d727e69e116b19cf35f46",
+      "resultSha256": "7c612bc305a39823db21425a739d2059ab0cec8d16b95bc3d6788c7e57236db9",
+      "stepsToDecision": 518,
+      "samplesMs": [
+        0.320414,
+        0.300522,
+        0.316954,
+        0.316001,
+        0.298108
+      ],
+      "medianMs": 0.316001
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 2,
+        "pigeons": 2
+      },
+      "order": "original",
+      "inputSha256": "90f74291b7cbe26185888159035aae5cba9aaab3dfe7c05e82f2f1e738a03ec7",
+      "sets": 1,
+      "records": 12,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 203,
+      "samplesMs": [
+        0.182814,
+        0.181063,
+        0.192116,
+        0.17882,
+        0.210685
+      ],
+      "medianMs": 0.182814
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 2,
+        "pigeons": 2
+      },
+      "order": "shuffle",
+      "inputSha256": "dcc8eaf6076c3af259cecfde15072b3c2e0f3df984cab5cdc475ca611796b637",
+      "sets": 1,
+      "records": 12,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 203,
+      "samplesMs": [
+        0.18728,
+        0.176411,
+        0.175881,
+        0.171517,
+        0.170375
+      ],
+      "medianMs": 0.175881
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 3,
+        "pigeons": 4
+      },
+      "order": "original",
+      "inputSha256": "260606d8f0c0e972b69adeb884278f56e0148a0022b51f73264901557ebfa536",
+      "sets": 1,
+      "records": 30,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 9
+      },
+      "verdictCodesSha256": "c078a167f7d9e89e5b37972fbee6e0428fce0034650f79ecc7aa0e6a8e24c406",
+      "resultSha256": "c300bd907aa7cb2965856fb29adf170f6609f24b2f4ecd6554b52526186634b9",
+      "stepsToDecision": 2313,
+      "samplesMs": [
+        0.864021,
+        0.92702,
+        0.99178,
+        0.96745,
+        0.890186
+      ],
+      "medianMs": 0.92702
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 3,
+        "pigeons": 4
+      },
+      "order": "shuffle",
+      "inputSha256": "3f4e16ec3550b5185d0b6aa6eea53f3151e587eedab0ebc58212cf30bd7c4850",
+      "sets": 1,
+      "records": 30,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 9
+      },
+      "verdictCodesSha256": "c078a167f7d9e89e5b37972fbee6e0428fce0034650f79ecc7aa0e6a8e24c406",
+      "resultSha256": "6e473d411e90ccb2741b1af1432a9ea0c412ed7413721455cc2ceac103d38aa3",
+      "stepsToDecision": 2313,
+      "samplesMs": [
+        0.953807,
+        1.030804,
+        0.807679,
+        0.800192,
+        0.703587
+      ],
+      "medianMs": 0.807679
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 3,
+        "pigeons": 3
+      },
+      "order": "original",
+      "inputSha256": "a11ea1ab9af346ab2aa6fbb9ba9e359558912b134082bc092679b4fd0d1bc0ed",
+      "sets": 1,
+      "records": 23,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 1129,
+      "samplesMs": [
+        0.419258,
+        0.423987,
+        0.46372,
+        0.478784,
+        0.506567
+      ],
+      "medianMs": 0.46372
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 3,
+        "pigeons": 3
+      },
+      "order": "shuffle",
+      "inputSha256": "71f4342b29152c667cb65c749c47ce4d7dcd6b86d17f3baf1560a8c0e897eef6",
+      "sets": 1,
+      "records": 23,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 1129,
+      "samplesMs": [
+        0.399369,
+        0.488512,
+        0.657615,
+        0.493791,
+        0.471367
+      ],
+      "medianMs": 0.488512
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 4,
+        "pigeons": 5
+      },
+      "order": "original",
+      "inputSha256": "efd4b8d72814b70746d169662a489b073eee7904641d397ede283c7b83ec26c5",
+      "sets": 1,
+      "records": 47,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 16
+      },
+      "verdictCodesSha256": "db5a2e85d16fcabf7f62545c1dde6e5b7b8c8ada90ea2f728dc854597fc63529",
+      "resultSha256": "807d32a94fdd73cb7719151dc793efb6e3eda5c1e1b13d5bf0916f0e95cd1cb9",
+      "stepsToDecision": 12622,
+      "samplesMs": [
+        2.078946,
+        2.019913,
+        1.986273,
+        2.32272,
+        2.237769
+      ],
+      "medianMs": 2.078946
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 4,
+        "pigeons": 5
+      },
+      "order": "shuffle",
+      "inputSha256": "a9c5ec9a3aed3aa9d769f7894722dd2d20ad0d2e31addde052f6966c3710bcdf",
+      "sets": 1,
+      "records": 47,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 16
+      },
+      "verdictCodesSha256": "db5a2e85d16fcabf7f62545c1dde6e5b7b8c8ada90ea2f728dc854597fc63529",
+      "resultSha256": "78cfb1323c6f265f6c06f163ac83acabb2c3e7b190154dad6e1bb7ac33ec2f64",
+      "stepsToDecision": 12622,
+      "samplesMs": [
+        2.344706,
+        3.024876,
+        2.147141,
+        2.07094,
+        2.175382
+      ],
+      "medianMs": 2.175382
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 4,
+        "pigeons": 4
+      },
+      "order": "original",
+      "inputSha256": "7cde7a19e3208dd4cfebf9189171c6bb3aaa983c4a4b1d3fb87e85579770b13b",
+      "sets": 1,
+      "records": 38,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 4073,
+      "samplesMs": [
+        0.902031,
+        0.895787,
+        1.097853,
+        0.910195,
+        0.930839
+      ],
+      "medianMs": 0.910195
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 4,
+        "pigeons": 4
+      },
+      "order": "shuffle",
+      "inputSha256": "3c2b32bea5c7c32fdeb045886a5b2108feb41c5dec64869659266ce9a6ee1e44",
+      "sets": 1,
+      "records": 38,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 4073,
+      "samplesMs": [
+        0.852619,
+        0.912794,
+        0.964278,
+        0.97601,
+        0.863774
+      ],
+      "medianMs": 0.912794
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 5,
+        "pigeons": 6
+      },
+      "order": "original",
+      "inputSha256": "bfc89beb6a9126177d44a25ef3de57716a05195ec796056f13b403b0f12d7eed",
+      "sets": 1,
+      "records": 68,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 25
+      },
+      "verdictCodesSha256": "6aead7a81b65c316147cb9b0bfc0550c0a176a23e0f970bd6803684d9bc7c4ae",
+      "resultSha256": "19a7ffbcd94ec76664fe825c5bd807630a47377ccfa306750c240bb2818c57a2",
+      "stepsToDecision": 170824,
+      "samplesMs": [
+        9.10385,
+        9.365772,
+        9.825807,
+        9.869298,
+        9.953715
+      ],
+      "medianMs": 9.825807
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 5,
+        "pigeons": 6
+      },
+      "order": "shuffle",
+      "inputSha256": "920a25ace450ed460924845ce4cd5076577f884e5c96dbb6b5310e527f2336cf",
+      "sets": 1,
+      "records": 68,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 25
+      },
+      "verdictCodesSha256": "6aead7a81b65c316147cb9b0bfc0550c0a176a23e0f970bd6803684d9bc7c4ae",
+      "resultSha256": "66cd5d899c3bbf0952316c961f76e50745b6b3229c0dae66e279bb7d86a6f8a4",
+      "stepsToDecision": 170824,
+      "samplesMs": [
+        10.204994,
+        9.31982,
+        10.328255,
+        10.217547,
+        10.464475
+      ],
+      "medianMs": 10.217547
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 5,
+        "pigeons": 5
+      },
+      "order": "original",
+      "inputSha256": "b77c10a98a1d2ebadb6533ca6234384b66197022ff9729110702475f49f60d6e",
+      "sets": 1,
+      "records": 57,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 11353,
+      "samplesMs": [
+        1.777401,
+        1.88023,
+        1.807578,
+        1.520824,
+        1.744905
+      ],
+      "medianMs": 1.777401
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 5,
+        "pigeons": 5
+      },
+      "order": "shuffle",
+      "inputSha256": "584460445697bfb40daf2bb3d2285b70cf2fa339d192a2be3259e9e6029e50a2",
+      "sets": 1,
+      "records": 57,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 11353,
+      "samplesMs": [
+        2.394752,
+        1.731637,
+        1.604958,
+        1.556717,
+        1.622279
+      ],
+      "medianMs": 1.622279
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 6,
+        "pigeons": 7
+      },
+      "order": "original",
+      "inputSha256": "3db2523f4d725e487e0b9b6e53ffad112b048a10454322d94053c90ee4935aa9",
+      "sets": 1,
+      "records": 93,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 36
+      },
+      "verdictCodesSha256": "f37f0b8a65ca75677a6765b8f705623a89ac2e5d84f76bbba402b03ca2ca83ec",
+      "resultSha256": "036aa73c9473fd3dba51cd01cb7e9af48791e4a2f806d3467db0a14936d93725",
+      "stepsToDecision": 5808418,
+      "samplesMs": [
+        177.16637,
+        197.08784,
+        205.232743,
+        201.45371,
+        186.730636
+      ],
+      "medianMs": 197.08784
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 6,
+        "pigeons": 7
+      },
+      "order": "shuffle",
+      "inputSha256": "b3f112297d97cb8527ccaec54e5cc95f468921f35a840f8b4df1d33b13a5d654",
+      "sets": 1,
+      "records": 93,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 36
+      },
+      "verdictCodesSha256": "f37f0b8a65ca75677a6765b8f705623a89ac2e5d84f76bbba402b03ca2ca83ec",
+      "resultSha256": "22de1a9d4721af7453defc539410886c7ad9a98c0567e027c63c909714911e4f",
+      "stepsToDecision": 5808418,
+      "samplesMs": [
+        180.084848,
+        188.201496,
+        188.980942,
+        196.243105,
+        190.388294
+      ],
+      "medianMs": 188.980942
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 6,
+        "pigeons": 6
+      },
+      "order": "original",
+      "inputSha256": "22150a1e5df916ccf966543cb05d59b88eeb3b2b47fff48939caae8a19d162ba",
+      "sets": 1,
+      "records": 80,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 26757,
+      "samplesMs": [
+        5.408381,
+        4.75658,
+        3.335546,
+        5.543667,
+        6.834518
+      ],
+      "medianMs": 5.408381
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 6,
+        "pigeons": 6
+      },
+      "order": "shuffle",
+      "inputSha256": "426facebcfe627ab2ba31ca8bce768e72738ac409480db78306a4db04893924f",
+      "sets": 1,
+      "records": 80,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 26757,
+      "samplesMs": [
+        6.192668,
+        5.56218,
+        4.975761,
+        3.158667,
+        3.607903
+      ],
+      "medianMs": 4.975761
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 7,
+        "pigeons": 8
+      },
+      "order": "original",
+      "inputSha256": "11cbe9eda8a607d534b20c46154f29216f8c339164c8ee5a1ce52eac658f0a61",
+      "sets": 1,
+      "records": 122,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e349b043a32c2e4591e9d7ed697e08162bf900c0e9e2c990b2f9c85dc52594fe",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9999998,
+        "charge": 6,
+        "requested": 10000004
+      },
+      "samplesMs": [
+        273.353368,
+        267.132683,
+        268.450248,
+        281.085301,
+        284.511831
+      ],
+      "medianMs": 273.353368
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 7,
+        "pigeons": 8
+      },
+      "order": "shuffle",
+      "inputSha256": "61fb7e70f25dabdc65271b15d2c992575f1c5d0df47e3b1ed50bc7a5ca900c5e",
+      "sets": 1,
+      "records": 122,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e349b043a32c2e4591e9d7ed697e08162bf900c0e9e2c990b2f9c85dc52594fe",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9999998,
+        "charge": 6,
+        "requested": 10000004
+      },
+      "samplesMs": [
+        271.000922,
+        273.472012,
+        261.470606,
+        253.812936,
+        266.145512
+      ],
+      "medianMs": 266.145512
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 7,
+        "pigeons": 7
+      },
+      "order": "original",
+      "inputSha256": "6479fd67312c276ddbd363a2255db60c5d67edb3a0689c9b491dc05e601be8d4",
+      "sets": 1,
+      "records": 107,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 56004,
+      "samplesMs": [
+        6.459451,
+        5.365387,
+        5.787626,
+        5.197827,
+        5.37574
+      ],
+      "medianMs": 5.37574
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 7,
+        "pigeons": 7
+      },
+      "order": "shuffle",
+      "inputSha256": "ea6452035d0b173ac6b2a44c1b32c12dccf45dfa4809e2f0d5da8598921bec15",
+      "sets": 1,
+      "records": 107,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 56004,
+      "samplesMs": [
+        5.436902,
+        10.571554,
+        11.940352,
+        11.031039,
+        10.98228
+      ],
+      "medianMs": 10.98228
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 8,
+        "pigeons": 9
+      },
+      "order": "original",
+      "inputSha256": "9311997db289269480d7ed552272d0eded8362412654598f62c6fa0b7bd2742a",
+      "sets": 1,
+      "records": 155,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e349b043a32c2e4591e9d7ed697e08162bf900c0e9e2c990b2f9c85dc52594fe",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9999997,
+        "charge": 8,
+        "requested": 10000005
+      },
+      "samplesMs": [
+        251.31891,
+        241.658804,
+        245.33742,
+        257.563041,
+        257.561514
+      ],
+      "medianMs": 251.31891
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 8,
+        "pigeons": 9
+      },
+      "order": "shuffle",
+      "inputSha256": "48e3f22cc4949f1bba9772ecc804ea877cae664db1c5230ad3fcc1b50aa06ac1",
+      "sets": 1,
+      "records": 155,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e349b043a32c2e4591e9d7ed697e08162bf900c0e9e2c990b2f9c85dc52594fe",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9999997,
+        "charge": 8,
+        "requested": 10000005
+      },
+      "samplesMs": [
+        298.233795,
+        285.475291,
+        280.838003,
+        300.793763,
+        271.07192
+      ],
+      "medianMs": 285.475291
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 8,
+        "pigeons": 8
+      },
+      "order": "original",
+      "inputSha256": "7e937b073cb170c150e6bb01f6c8df11268c42578d0ce83ca63b32ab6684eb4f",
+      "sets": 1,
+      "records": 138,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 107263,
+      "samplesMs": [
+        11.272334,
+        11.205629,
+        11.334908,
+        10.12885,
+        9.948005
+      ],
+      "medianMs": 11.205629
+    },
+    {
+      "fixture": "interlocked",
+      "parameters": {
+        "holes": 8,
+        "pigeons": 8
+      },
+      "order": "shuffle",
+      "inputSha256": "4cf52bd2e4859dd04ae6c000d50595ed119614c017d4c294b9afff7e85690930",
+      "sets": 1,
+      "records": 138,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 107263,
+      "samplesMs": [
+        10.865399,
+        10.833162,
+        9.927492,
+        9.723637,
+        12.978968
+      ],
+      "medianMs": 10.833162
+    },
+    {
+      "fixture": "unrelated",
+      "parameters": {
+        "count": 32
+      },
+      "order": "original",
+      "inputSha256": "581eb75ed23fe6572ca9d871b15bf7b91afdcc14ee7ac77d334310a2116205fb",
+      "sets": 1,
+      "records": 162,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 1408,
+      "samplesMs": [
+        1.604814,
+        1.292237,
+        1.283126,
+        1.569332,
+        1.956556
+      ],
+      "medianMs": 1.569332
+    },
+    {
+      "fixture": "unrelated",
+      "parameters": {
+        "count": 32
+      },
+      "order": "original",
+      "inputSha256": "581eb75ed23fe6572ca9d871b15bf7b91afdcc14ee7ac77d334310a2116205fb",
+      "sets": 1,
+      "records": 162,
+      "limit": 1600,
+      "useDefault": false,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 1408,
+      "samplesMs": [
+        1.604858,
+        1.438916,
+        1.393484,
+        1.453795,
+        1.675643
+      ],
+      "medianMs": 1.453795
+    },
+    {
+      "fixture": "unrelated",
+      "parameters": {
+        "count": 32
+      },
+      "order": "shuffle",
+      "inputSha256": "ac45492468472b8ec3a7bce07c7633e74c5d2cb0d1f6343d3f28792f2d6b5c5b",
+      "sets": 1,
+      "records": 162,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 1408,
+      "samplesMs": [
+        1.37595,
+        1.334497,
+        1.302281,
+        1.276389,
+        1.293571
+      ],
+      "medianMs": 1.302281
+    },
+    {
+      "fixture": "unrelated",
+      "parameters": {
+        "count": 32
+      },
+      "order": "shuffle",
+      "inputSha256": "ac45492468472b8ec3a7bce07c7633e74c5d2cb0d1f6343d3f28792f2d6b5c5b",
+      "sets": 1,
+      "records": 162,
+      "limit": 1600,
+      "useDefault": false,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 1408,
+      "samplesMs": [
+        1.295113,
+        1.404515,
+        1.459313,
+        1.357721,
+        1.370532
+      ],
+      "medianMs": 1.370532
+    },
+    {
+      "fixture": "unrelated",
+      "parameters": {
+        "count": 256
+      },
+      "order": "original",
+      "inputSha256": "e11eb153b35bb560236736189e4f13873f6b76cc37345fbbec424c9114cb68ff",
+      "sets": 1,
+      "records": 1282,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 11264,
+      "samplesMs": [
+        11.148298,
+        13.056804,
+        10.947882,
+        11.477759,
+        11.404519
+      ],
+      "medianMs": 11.404519
+    },
+    {
+      "fixture": "unrelated",
+      "parameters": {
+        "count": 256
+      },
+      "order": "original",
+      "inputSha256": "e11eb153b35bb560236736189e4f13873f6b76cc37345fbbec424c9114cb68ff",
+      "sets": 1,
+      "records": 1282,
+      "limit": 12800,
+      "useDefault": false,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 11264,
+      "samplesMs": [
+        10.372485,
+        10.299493,
+        11.265512,
+        9.867066,
+        10.070034
+      ],
+      "medianMs": 10.299493
+    },
+    {
+      "fixture": "unrelated",
+      "parameters": {
+        "count": 256
+      },
+      "order": "shuffle",
+      "inputSha256": "6fd121b314d3a540ec4c61e9874a3762038f8e66953398c8849f87d169d8f866",
+      "sets": 1,
+      "records": 1282,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 11264,
+      "samplesMs": [
+        11.451177,
+        10.738609,
+        10.244949,
+        10.539157,
+        11.00816
+      ],
+      "medianMs": 10.738609
+    },
+    {
+      "fixture": "unrelated",
+      "parameters": {
+        "count": 256
+      },
+      "order": "shuffle",
+      "inputSha256": "6fd121b314d3a540ec4c61e9874a3762038f8e66953398c8849f87d169d8f866",
+      "sets": 1,
+      "records": 1282,
+      "limit": 12800,
+      "useDefault": false,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 11264,
+      "samplesMs": [
+        9.826091,
+        9.33713,
+        10.049674,
+        10.199793,
+        10.934648
+      ],
+      "medianMs": 10.049674
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "original",
+      "inputSha256": "9962599d78ef53220a668cb3755c902406f7cd45f1782daf70635c8ff12c785d",
+      "sets": 1,
+      "records": 22,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 176,
+      "samplesMs": [
+        0.17707,
+        0.21258,
+        0.164651,
+        0.174223,
+        0.163647
+      ],
+      "medianMs": 0.174223
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "original",
+      "inputSha256": "9962599d78ef53220a668cb3755c902406f7cd45f1782daf70635c8ff12c785d",
+      "sets": 1,
+      "records": 22,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 0,
+        "charge": 2,
+        "requested": 2
+      },
+      "samplesMs": [
+        0.213409,
+        0.15825,
+        0.151175,
+        0.151979,
+        0.151961
+      ],
+      "medianMs": 0.151979
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "original",
+      "inputSha256": "9962599d78ef53220a668cb3755c902406f7cd45f1782daf70635c8ff12c785d",
+      "sets": 1,
+      "records": 22,
+      "limit": 79,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "2f63fb352b38d621fc5b23df203136f6d3504c43b0ecf4b5849f0644e9a29ee8",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 78,
+        "charge": 2,
+        "requested": 80
+      },
+      "samplesMs": [
+        0.195025,
+        0.172617,
+        0.165185,
+        0.167075,
+        0.185846
+      ],
+      "medianMs": 0.172617
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "original",
+      "inputSha256": "9962599d78ef53220a668cb3755c902406f7cd45f1782daf70635c8ff12c785d",
+      "sets": 1,
+      "records": 22,
+      "limit": 80,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "9a1cfb5596892d4eb87b36ff36e30ffdc3732ad955bda00d6adc18182cccf76a",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 80,
+        "charge": 2,
+        "requested": 82
+      },
+      "samplesMs": [
+        0.15967,
+        0.183177,
+        0.167438,
+        0.188569,
+        0.169997
+      ],
+      "medianMs": 0.169997
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "original",
+      "inputSha256": "9962599d78ef53220a668cb3755c902406f7cd45f1782daf70635c8ff12c785d",
+      "sets": 1,
+      "records": 22,
+      "limit": 81,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "eb60cfae87fe5d5126c20400ee97c8b1e922e62af079655929266bc701c45031",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 80,
+        "charge": 2,
+        "requested": 82
+      },
+      "samplesMs": [
+        0.186521,
+        0.171693,
+        0.167058,
+        0.207444,
+        0.185944
+      ],
+      "medianMs": 0.185944
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "shuffle",
+      "inputSha256": "c391bba76070f52a6ad0a2eda7ebd7389eec1a8e0d389834c971c252985f731d",
+      "sets": 1,
+      "records": 22,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 176,
+      "samplesMs": [
+        0.172418,
+        0.170856,
+        0.190618,
+        0.170166,
+        0.235612
+      ],
+      "medianMs": 0.172418
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "shuffle",
+      "inputSha256": "c391bba76070f52a6ad0a2eda7ebd7389eec1a8e0d389834c971c252985f731d",
+      "sets": 1,
+      "records": 22,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 0,
+        "charge": 2,
+        "requested": 2
+      },
+      "samplesMs": [
+        0.174332,
+        0.162207,
+        0.154493,
+        0.150748,
+        0.183123
+      ],
+      "medianMs": 0.162207
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "shuffle",
+      "inputSha256": "c391bba76070f52a6ad0a2eda7ebd7389eec1a8e0d389834c971c252985f731d",
+      "sets": 1,
+      "records": 22,
+      "limit": 79,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "2f63fb352b38d621fc5b23df203136f6d3504c43b0ecf4b5849f0644e9a29ee8",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 78,
+        "charge": 2,
+        "requested": 80
+      },
+      "samplesMs": [
+        0.22316,
+        0.161887,
+        0.161746,
+        0.159089,
+        0.182398
+      ],
+      "medianMs": 0.161887
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "shuffle",
+      "inputSha256": "c391bba76070f52a6ad0a2eda7ebd7389eec1a8e0d389834c971c252985f731d",
+      "sets": 1,
+      "records": 22,
+      "limit": 80,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "9a1cfb5596892d4eb87b36ff36e30ffdc3732ad955bda00d6adc18182cccf76a",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 80,
+        "charge": 2,
+        "requested": 82
+      },
+      "samplesMs": [
+        0.15905,
+        0.157481,
+        0.181207,
+        0.163837,
+        0.194714
+      ],
+      "medianMs": 0.163837
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "shuffle",
+      "inputSha256": "c391bba76070f52a6ad0a2eda7ebd7389eec1a8e0d389834c971c252985f731d",
+      "sets": 1,
+      "records": 22,
+      "limit": 81,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "eb60cfae87fe5d5126c20400ee97c8b1e922e62af079655929266bc701c45031",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 80,
+        "charge": 2,
+        "requested": 82
+      },
+      "samplesMs": [
+        0.147459,
+        0.213149,
+        0.169191,
+        0.157755,
+        0.162351
+      ],
+      "medianMs": 0.162351
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "original",
+      "inputSha256": "161160453cf2612af19664a6e51b6ec4ce1df387ed79abcd4cb34d6d4f958528",
+      "sets": 1,
+      "records": 17,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 4
+      },
+      "verdictCodesSha256": "484f772c917611f277eb48112d0bc838210c8151d24d727e69e116b19cf35f46",
+      "resultSha256": "5f03fa32c3a93c9567881521fff4fc448bc6eb9f4b2a77490e80d60e10a6151a",
+      "stepsToDecision": 518,
+      "samplesMs": [
+        0.306793,
+        0.289813,
+        0.268752,
+        0.417516,
+        0.317597
+      ],
+      "medianMs": 0.306793
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "original",
+      "inputSha256": "161160453cf2612af19664a6e51b6ec4ce1df387ed79abcd4cb34d6d4f958528",
+      "sets": 1,
+      "records": 17,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 0,
+        "charge": 3,
+        "requested": 3
+      },
+      "samplesMs": [
+        0.158179,
+        0.128011,
+        0.150646,
+        0.134261,
+        0.124866
+      ],
+      "medianMs": 0.134261
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "original",
+      "inputSha256": "161160453cf2612af19664a6e51b6ec4ce1df387ed79abcd4cb34d6d4f958528",
+      "sets": 1,
+      "records": 17,
+      "limit": 421,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "2ac1e258f3da2b8109029cbf6555014209ad70751c1d9034de3458c160ab05f6",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 420,
+        "charge": 3,
+        "requested": 423
+      },
+      "samplesMs": [
+        0.289347,
+        0.252748,
+        0.249038,
+        0.2709,
+        0.250392
+      ],
+      "medianMs": 0.252748
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "original",
+      "inputSha256": "161160453cf2612af19664a6e51b6ec4ce1df387ed79abcd4cb34d6d4f958528",
+      "sets": 1,
+      "records": 17,
+      "limit": 422,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "bc4d86de46020a9ccdf159a318e2d39618f63382927aacadd479d5415cb95b51",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 420,
+        "charge": 3,
+        "requested": 423
+      },
+      "samplesMs": [
+        0.253319,
+        0.307385,
+        0.250879,
+        0.268189,
+        0.247249
+      ],
+      "medianMs": 0.253319
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "original",
+      "inputSha256": "161160453cf2612af19664a6e51b6ec4ce1df387ed79abcd4cb34d6d4f958528",
+      "sets": 1,
+      "records": 17,
+      "limit": 423,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "a111840fcc203709a2ad21f131870898324db6475335756b3672ca7fb9634c52",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 423,
+        "charge": 2,
+        "requested": 425
+      },
+      "samplesMs": [
+        0.253812,
+        0.245707,
+        0.250954,
+        0.25887,
+        0.252403
+      ],
+      "medianMs": 0.252403
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "original",
+      "inputSha256": "161160453cf2612af19664a6e51b6ec4ce1df387ed79abcd4cb34d6d4f958528",
+      "sets": 1,
+      "records": 17,
+      "limit": 425,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e052d8e774b4325abdc189d8d5439c8e3f5702a886324a1240ab7fc53647ba1e",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 425,
+        "charge": 3,
+        "requested": 428
+      },
+      "samplesMs": [
+        0.296626,
+        0.26741,
+        0.231346,
+        0.220856,
+        0.247374
+      ],
+      "medianMs": 0.247374
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "original",
+      "inputSha256": "161160453cf2612af19664a6e51b6ec4ce1df387ed79abcd4cb34d6d4f958528",
+      "sets": 1,
+      "records": 17,
+      "limit": 426,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "97d30ac3fbf382d0c6b6975fa0515259910c087c47f7191c92f4f7793ea9ca61",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 425,
+        "charge": 3,
+        "requested": 428
+      },
+      "samplesMs": [
+        0.215433,
+        0.244236,
+        0.231102,
+        0.232654,
+        0.246973
+      ],
+      "medianMs": 0.232654
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "original",
+      "inputSha256": "161160453cf2612af19664a6e51b6ec4ce1df387ed79abcd4cb34d6d4f958528",
+      "sets": 1,
+      "records": 17,
+      "limit": 427,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "bbdb46c3873e27f3281b2762a7db1b00f9b8ca05b55a814839ef754641794e74",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 425,
+        "charge": 3,
+        "requested": 428
+      },
+      "samplesMs": [
+        0.210852,
+        0.224372,
+        0.255021,
+        0.277539,
+        0.23278
+      ],
+      "medianMs": 0.23278
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "shuffle",
+      "inputSha256": "e0616ecb61d5aaf304d483bae581223de5d2b9873282f217e1a9bda526435a2f",
+      "sets": 1,
+      "records": 17,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 4
+      },
+      "verdictCodesSha256": "484f772c917611f277eb48112d0bc838210c8151d24d727e69e116b19cf35f46",
+      "resultSha256": "7c612bc305a39823db21425a739d2059ab0cec8d16b95bc3d6788c7e57236db9",
+      "stepsToDecision": 518,
+      "samplesMs": [
+        0.234276,
+        0.255531,
+        0.275197,
+        0.243653,
+        0.243239
+      ],
+      "medianMs": 0.243653
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "shuffle",
+      "inputSha256": "e0616ecb61d5aaf304d483bae581223de5d2b9873282f217e1a9bda526435a2f",
+      "sets": 1,
+      "records": 17,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 0,
+        "charge": 3,
+        "requested": 3
+      },
+      "samplesMs": [
+        0.127642,
+        0.131611,
+        0.173767,
+        0.143069,
+        0.166102
+      ],
+      "medianMs": 0.143069
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "shuffle",
+      "inputSha256": "e0616ecb61d5aaf304d483bae581223de5d2b9873282f217e1a9bda526435a2f",
+      "sets": 1,
+      "records": 17,
+      "limit": 421,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "2ac1e258f3da2b8109029cbf6555014209ad70751c1d9034de3458c160ab05f6",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 420,
+        "charge": 3,
+        "requested": 423
+      },
+      "samplesMs": [
+        0.247665,
+        0.250881,
+        0.23299,
+        0.233483,
+        0.22529
+      ],
+      "medianMs": 0.233483
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "shuffle",
+      "inputSha256": "e0616ecb61d5aaf304d483bae581223de5d2b9873282f217e1a9bda526435a2f",
+      "sets": 1,
+      "records": 17,
+      "limit": 422,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "bc4d86de46020a9ccdf159a318e2d39618f63382927aacadd479d5415cb95b51",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 420,
+        "charge": 3,
+        "requested": 423
+      },
+      "samplesMs": [
+        0.213361,
+        0.22505,
+        0.249742,
+        0.228391,
+        0.224392
+      ],
+      "medianMs": 0.22505
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "shuffle",
+      "inputSha256": "e0616ecb61d5aaf304d483bae581223de5d2b9873282f217e1a9bda526435a2f",
+      "sets": 1,
+      "records": 17,
+      "limit": 423,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "a111840fcc203709a2ad21f131870898324db6475335756b3672ca7fb9634c52",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 423,
+        "charge": 2,
+        "requested": 425
+      },
+      "samplesMs": [
+        0.223275,
+        0.270259,
+        0.229952,
+        0.267069,
+        0.264582
+      ],
+      "medianMs": 0.264582
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "shuffle",
+      "inputSha256": "e0616ecb61d5aaf304d483bae581223de5d2b9873282f217e1a9bda526435a2f",
+      "sets": 1,
+      "records": 17,
+      "limit": 425,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e052d8e774b4325abdc189d8d5439c8e3f5702a886324a1240ab7fc53647ba1e",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 425,
+        "charge": 3,
+        "requested": 428
+      },
+      "samplesMs": [
+        0.246171,
+        0.227093,
+        0.26039,
+        0.293594,
+        0.227595
+      ],
+      "medianMs": 0.246171
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "shuffle",
+      "inputSha256": "e0616ecb61d5aaf304d483bae581223de5d2b9873282f217e1a9bda526435a2f",
+      "sets": 1,
+      "records": 17,
+      "limit": 426,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "97d30ac3fbf382d0c6b6975fa0515259910c087c47f7191c92f4f7793ea9ca61",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 425,
+        "charge": 3,
+        "requested": 428
+      },
+      "samplesMs": [
+        0.236286,
+        0.228915,
+        0.276677,
+        0.234104,
+        0.249715
+      ],
+      "medianMs": 0.236286
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "shuffle",
+      "inputSha256": "e0616ecb61d5aaf304d483bae581223de5d2b9873282f217e1a9bda526435a2f",
+      "sets": 1,
+      "records": 17,
+      "limit": 427,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "bbdb46c3873e27f3281b2762a7db1b00f9b8ca05b55a814839ef754641794e74",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 425,
+        "charge": 3,
+        "requested": 428
+      },
+      "samplesMs": [
+        0.228095,
+        0.247381,
+        0.228359,
+        0.226398,
+        0.298602
+      ],
+      "medianMs": 0.228359
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "original",
+      "inputSha256": "ba16548aae552deff06018f33c1a9aaaade36f74c0c804436bc39160dff5bde8",
+      "sets": 1,
+      "records": 25,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "bf4f69727dbf28d0669388058a0df6bbcb1350f7027e0ffd19a288d93a95ffd7",
+      "stepsToDecision": 650,
+      "samplesMs": [
+        0.324455,
+        0.344954,
+        0.323948,
+        0.331599,
+        0.313218
+      ],
+      "medianMs": 0.324455
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "original",
+      "inputSha256": "ba16548aae552deff06018f33c1a9aaaade36f74c0c804436bc39160dff5bde8",
+      "sets": 1,
+      "records": 25,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 0,
+        "charge": 3,
+        "requested": 3
+      },
+      "samplesMs": [
+        0.165321,
+        0.167899,
+        0.164376,
+        0.155908,
+        0.152774
+      ],
+      "medianMs": 0.164376
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "original",
+      "inputSha256": "ba16548aae552deff06018f33c1a9aaaade36f74c0c804436bc39160dff5bde8",
+      "sets": 1,
+      "records": 25,
+      "limit": 520,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "5321145a2186550db9985cf216356b828cec86e818ac6737fd57df21438e4118",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 520,
+        "charge": 2,
+        "requested": 522
+      },
+      "samplesMs": [
+        0.36259,
+        0.348129,
+        0.402557,
+        0.353981,
+        0.335353
+      ],
+      "medianMs": 0.353981
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "original",
+      "inputSha256": "ba16548aae552deff06018f33c1a9aaaade36f74c0c804436bc39160dff5bde8",
+      "sets": 1,
+      "records": 25,
+      "limit": 521,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "29155bfabb8ce60fab53201dad60f673bc9ddb90edb0c9c4c1d2e73e5aa97099",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 520,
+        "charge": 2,
+        "requested": 522
+      },
+      "samplesMs": [
+        0.315641,
+        0.40483,
+        0.350249,
+        0.310827,
+        0.327732
+      ],
+      "medianMs": 0.327732
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "original",
+      "inputSha256": "ba16548aae552deff06018f33c1a9aaaade36f74c0c804436bc39160dff5bde8",
+      "sets": 1,
+      "records": 25,
+      "limit": 522,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "56abdd36d50ff89e9252e93fc8ba5d5827656798be8eb4698562439639ea7b0f",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 522,
+        "charge": 3,
+        "requested": 525
+      },
+      "samplesMs": [
+        0.311885,
+        0.388292,
+        0.393824,
+        0.381617,
+        0.312548
+      ],
+      "medianMs": 0.381617
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "shuffle",
+      "inputSha256": "405d4d1175705306b9ac7acb92511977eae8ca4d207c5f0792b7bf78f00607c4",
+      "sets": 1,
+      "records": 25,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 2
+      },
+      "verdictCodesSha256": "5d3e71324220bf3566a9d66ca8f1479aa5b013e7d37d2e55182469665641fbbc",
+      "resultSha256": "e1ee9f5c71a62cca26535da16752da80f47532c3369c7b94344d52a73ac19daf",
+      "stepsToDecision": 650,
+      "samplesMs": [
+        0.310684,
+        0.375187,
+        0.374795,
+        0.317927,
+        0.323345
+      ],
+      "medianMs": 0.323345
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "shuffle",
+      "inputSha256": "405d4d1175705306b9ac7acb92511977eae8ca4d207c5f0792b7bf78f00607c4",
+      "sets": 1,
+      "records": 25,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 0,
+        "charge": 3,
+        "requested": 3
+      },
+      "samplesMs": [
+        0.147663,
+        0.177322,
+        0.162652,
+        0.166275,
+        0.209614
+      ],
+      "medianMs": 0.166275
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "shuffle",
+      "inputSha256": "405d4d1175705306b9ac7acb92511977eae8ca4d207c5f0792b7bf78f00607c4",
+      "sets": 1,
+      "records": 25,
+      "limit": 520,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "5321145a2186550db9985cf216356b828cec86e818ac6737fd57df21438e4118",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 520,
+        "charge": 2,
+        "requested": 522
+      },
+      "samplesMs": [
+        0.301853,
+        0.321741,
+        0.32697,
+        0.331548,
+        0.325162
+      ],
+      "medianMs": 0.325162
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "shuffle",
+      "inputSha256": "405d4d1175705306b9ac7acb92511977eae8ca4d207c5f0792b7bf78f00607c4",
+      "sets": 1,
+      "records": 25,
+      "limit": 521,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "29155bfabb8ce60fab53201dad60f673bc9ddb90edb0c9c4c1d2e73e5aa97099",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 520,
+        "charge": 2,
+        "requested": 522
+      },
+      "samplesMs": [
+        0.602731,
+        0.342559,
+        0.304163,
+        0.307725,
+        0.327298
+      ],
+      "medianMs": 0.327298
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "shuffle",
+      "inputSha256": "405d4d1175705306b9ac7acb92511977eae8ca4d207c5f0792b7bf78f00607c4",
+      "sets": 1,
+      "records": 25,
+      "limit": 522,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "56abdd36d50ff89e9252e93fc8ba5d5827656798be8eb4698562439639ea7b0f",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 522,
+        "charge": 3,
+        "requested": 525
+      },
+      "samplesMs": [
+        0.308194,
+        0.314911,
+        0.33383,
+        0.307295,
+        0.305884
+      ],
+      "medianMs": 0.308194
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "original",
+      "inputSha256": "de5aaeaca2d2a01477aeaf7b060f74e3c724f952a43f202ec2b33dd4058350cf",
+      "sets": 1,
+      "records": 6,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 1
+      },
+      "verdictCodesSha256": "ceca5925011a6e512c14e9aa29533b8bcb2bec6aff458b10fdf8ceef5d144c74",
+      "resultSha256": "324b4dd8b3e65d76f57535a997f95283ce4f1d50f5fa56d63ea059ba8d9ff5d0",
+      "stepsToDecision": 39,
+      "samplesMs": [
+        0.047443,
+        0.075263,
+        0.052247,
+        0.059324,
+        0.051367
+      ],
+      "medianMs": 0.052247
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "original",
+      "inputSha256": "de5aaeaca2d2a01477aeaf7b060f74e3c724f952a43f202ec2b33dd4058350cf",
+      "sets": 1,
+      "records": 6,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 0,
+        "charge": 2,
+        "requested": 2
+      },
+      "samplesMs": [
+        0.054444,
+        0.06337,
+        0.061971,
+        0.060948,
+        0.062864
+      ],
+      "medianMs": 0.061971
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "original",
+      "inputSha256": "de5aaeaca2d2a01477aeaf7b060f74e3c724f952a43f202ec2b33dd4058350cf",
+      "sets": 1,
+      "records": 6,
+      "limit": 7,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "047647b07a76e431f860949147c4986f5a7fed874ee1f95f467bab6744415603",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 6,
+        "charge": 2,
+        "requested": 8
+      },
+      "samplesMs": [
+        0.109627,
+        0.07004,
+        0.066022,
+        0.079064,
+        0.062763
+      ],
+      "medianMs": 0.07004
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "original",
+      "inputSha256": "de5aaeaca2d2a01477aeaf7b060f74e3c724f952a43f202ec2b33dd4058350cf",
+      "sets": 1,
+      "records": 6,
+      "limit": 8,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "59a00a202103ca95a7b3e5d1e109f247fbc4dfee67c0c0939f55cb571c3641c1",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 8,
+        "charge": 1,
+        "requested": 9
+      },
+      "samplesMs": [
+        0.062935,
+        0.078056,
+        0.069485,
+        0.077082,
+        0.085358
+      ],
+      "medianMs": 0.077082
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "original",
+      "inputSha256": "de5aaeaca2d2a01477aeaf7b060f74e3c724f952a43f202ec2b33dd4058350cf",
+      "sets": 1,
+      "records": 6,
+      "limit": 9,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "27734a2f9853559fe64eb49a0dd65216b4da25e8240d59572c2f27d2f9c01925",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9,
+        "charge": 1,
+        "requested": 10
+      },
+      "samplesMs": [
+        0.066669,
+        0.070114,
+        0.070593,
+        0.080983,
+        0.102547
+      ],
+      "medianMs": 0.070593
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "shuffle",
+      "inputSha256": "052f9a9b3eebdcfb1c0cc6fe30935b3a27046404e80ad449dea179791f6db3f1",
+      "sets": 1,
+      "records": 6,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "lineage-cycle": 1
+      },
+      "verdictCodesSha256": "ceca5925011a6e512c14e9aa29533b8bcb2bec6aff458b10fdf8ceef5d144c74",
+      "resultSha256": "6b5b4dba166825861d15a48a86b43965171e7a876e69850d556c62d85673b187",
+      "stepsToDecision": 39,
+      "samplesMs": [
+        0.049094,
+        0.071839,
+        0.094575,
+        0.063071,
+        0.053962
+      ],
+      "medianMs": 0.063071
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "shuffle",
+      "inputSha256": "052f9a9b3eebdcfb1c0cc6fe30935b3a27046404e80ad449dea179791f6db3f1",
+      "sets": 1,
+      "records": 6,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 0,
+        "charge": 2,
+        "requested": 2
+      },
+      "samplesMs": [
+        0.054319,
+        0.06279,
+        0.082856,
+        0.061809,
+        0.059351
+      ],
+      "medianMs": 0.061809
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "shuffle",
+      "inputSha256": "052f9a9b3eebdcfb1c0cc6fe30935b3a27046404e80ad449dea179791f6db3f1",
+      "sets": 1,
+      "records": 6,
+      "limit": 7,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "047647b07a76e431f860949147c4986f5a7fed874ee1f95f467bab6744415603",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 6,
+        "charge": 2,
+        "requested": 8
+      },
+      "samplesMs": [
+        0.053136,
+        0.059957,
+        0.062425,
+        0.061006,
+        0.060253
+      ],
+      "medianMs": 0.060253
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "shuffle",
+      "inputSha256": "052f9a9b3eebdcfb1c0cc6fe30935b3a27046404e80ad449dea179791f6db3f1",
+      "sets": 1,
+      "records": 6,
+      "limit": 8,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "59a00a202103ca95a7b3e5d1e109f247fbc4dfee67c0c0939f55cb571c3641c1",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 8,
+        "charge": 1,
+        "requested": 9
+      },
+      "samplesMs": [
+        0.05876,
+        0.089091,
+        0.07365,
+        0.068767,
+        0.066116
+      ],
+      "medianMs": 0.068767
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "shuffle",
+      "inputSha256": "052f9a9b3eebdcfb1c0cc6fe30935b3a27046404e80ad449dea179791f6db3f1",
+      "sets": 1,
+      "records": 6,
+      "limit": 9,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "27734a2f9853559fe64eb49a0dd65216b4da25e8240d59572c2f27d2f9c01925",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9,
+        "charge": 1,
+        "requested": 10
+      },
+      "samplesMs": [
+        0.060975,
+        0.06964,
+        0.068868,
+        0.067745,
+        0.068839
+      ],
+      "medianMs": 0.068839
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation"
+      },
+      "order": "original",
+      "inputSha256": "f111e8e01282a97662889bb461f6e276362adf5545dace1bc5e45076ff45e09e",
+      "sets": 1,
+      "records": 4,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "derivation-cycle": 1
+      },
+      "verdictCodesSha256": "2e20bb848369b0d5a4d5009b491384668760e477e85b993151c45496c7ac0567",
+      "resultSha256": "a156dcd764fdbf2235497a671da5350628a903ea416ed2be47969b7022466636",
+      "stepsToDecision": 4,
+      "samplesMs": [
+        0.236388,
+        0.19337,
+        1.385495,
+        0.145089,
+        0.091361
+      ],
+      "medianMs": 0.19337
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation"
+      },
+      "order": "original",
+      "inputSha256": "f111e8e01282a97662889bb461f6e276362adf5545dace1bc5e45076ff45e09e",
+      "sets": 1,
+      "records": 4,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 1,
+        "charge": 1,
+        "requested": 2
+      },
+      "samplesMs": [
+        0.135475,
+        0.108311,
+        0.098665,
+        0.096924,
+        0.096933
+      ],
+      "medianMs": 0.098665
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation"
+      },
+      "order": "original",
+      "inputSha256": "f111e8e01282a97662889bb461f6e276362adf5545dace1bc5e45076ff45e09e",
+      "sets": 1,
+      "records": 4,
+      "limit": 3,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "2d9a44ff5358e1fdb347670d5ffaffc854a2371bad0808a07f2fd8c537e0873b",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 3,
+        "charge": 1,
+        "requested": 4
+      },
+      "samplesMs": [
+        0.093707,
+        0.095812,
+        0.118037,
+        0.097904,
+        0.113582
+      ],
+      "medianMs": 0.097904
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation"
+      },
+      "order": "original",
+      "inputSha256": "f111e8e01282a97662889bb461f6e276362adf5545dace1bc5e45076ff45e09e",
+      "sets": 1,
+      "records": 4,
+      "limit": 4,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "derivation-cycle": 1
+      },
+      "verdictCodesSha256": "2e20bb848369b0d5a4d5009b491384668760e477e85b993151c45496c7ac0567",
+      "resultSha256": "a156dcd764fdbf2235497a671da5350628a903ea416ed2be47969b7022466636",
+      "stepsToDecision": 4,
+      "samplesMs": [
+        0.131123,
+        0.136453,
+        0.103363,
+        0.076584,
+        0.071546
+      ],
+      "medianMs": 0.103363
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation"
+      },
+      "order": "original",
+      "inputSha256": "f111e8e01282a97662889bb461f6e276362adf5545dace1bc5e45076ff45e09e",
+      "sets": 1,
+      "records": 4,
+      "limit": 5,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "derivation-cycle": 1
+      },
+      "verdictCodesSha256": "2e20bb848369b0d5a4d5009b491384668760e477e85b993151c45496c7ac0567",
+      "resultSha256": "a156dcd764fdbf2235497a671da5350628a903ea416ed2be47969b7022466636",
+      "stepsToDecision": 4,
+      "samplesMs": [
+        0.062955,
+        0.0892,
+        0.072336,
+        0.067852,
+        0.067984
+      ],
+      "medianMs": 0.067984
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation"
+      },
+      "order": "shuffle",
+      "inputSha256": "0624434c917c3c080154a51cc52b4580e02e665115889c1e8bdbc1e08761dc25",
+      "sets": 1,
+      "records": 4,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "derivation-cycle": 1
+      },
+      "verdictCodesSha256": "2e20bb848369b0d5a4d5009b491384668760e477e85b993151c45496c7ac0567",
+      "resultSha256": "251b71e8e51f5c9211555599daab4860d675c67f382f2aa827356fd044be60fc",
+      "stepsToDecision": 4,
+      "samplesMs": [
+        0.066219,
+        0.070731,
+        0.06886,
+        0.070775,
+        0.119567
+      ],
+      "medianMs": 0.070731
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation"
+      },
+      "order": "shuffle",
+      "inputSha256": "0624434c917c3c080154a51cc52b4580e02e665115889c1e8bdbc1e08761dc25",
+      "sets": 1,
+      "records": 4,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 1,
+        "charge": 1,
+        "requested": 2
+      },
+      "samplesMs": [
+        0.095655,
+        0.101486,
+        0.100542,
+        0.097057,
+        0.101799
+      ],
+      "medianMs": 0.100542
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation"
+      },
+      "order": "shuffle",
+      "inputSha256": "0624434c917c3c080154a51cc52b4580e02e665115889c1e8bdbc1e08761dc25",
+      "sets": 1,
+      "records": 4,
+      "limit": 3,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "2d9a44ff5358e1fdb347670d5ffaffc854a2371bad0808a07f2fd8c537e0873b",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 3,
+        "charge": 1,
+        "requested": 4
+      },
+      "samplesMs": [
+        0.116958,
+        0.104645,
+        0.100801,
+        0.096082,
+        0.111003
+      ],
+      "medianMs": 0.104645
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation"
+      },
+      "order": "shuffle",
+      "inputSha256": "0624434c917c3c080154a51cc52b4580e02e665115889c1e8bdbc1e08761dc25",
+      "sets": 1,
+      "records": 4,
+      "limit": 4,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "derivation-cycle": 1
+      },
+      "verdictCodesSha256": "2e20bb848369b0d5a4d5009b491384668760e477e85b993151c45496c7ac0567",
+      "resultSha256": "251b71e8e51f5c9211555599daab4860d675c67f382f2aa827356fd044be60fc",
+      "stepsToDecision": 4,
+      "samplesMs": [
+        0.143167,
+        0.086433,
+        0.073966,
+        0.088003,
+        0.072324
+      ],
+      "medianMs": 0.086433
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation"
+      },
+      "order": "shuffle",
+      "inputSha256": "0624434c917c3c080154a51cc52b4580e02e665115889c1e8bdbc1e08761dc25",
+      "sets": 1,
+      "records": 4,
+      "limit": 5,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "derivation-cycle": 1
+      },
+      "verdictCodesSha256": "2e20bb848369b0d5a4d5009b491384668760e477e85b993151c45496c7ac0567",
+      "resultSha256": "251b71e8e51f5c9211555599daab4860d675c67f382f2aa827356fd044be60fc",
+      "stepsToDecision": 4,
+      "samplesMs": [
+        0.065258,
+        0.077893,
+        0.07624,
+        0.097261,
+        0.080473
+      ],
+      "medianMs": 0.077893
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation forks"
+      },
+      "order": "original",
+      "inputSha256": "2e525f869352a381c096b6c17a6305e5ffa87a130d1aa0f6fb6826125d263416",
+      "sets": 1,
+      "records": 6,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "derivation-cycle": 1
+      },
+      "verdictCodesSha256": "2e20bb848369b0d5a4d5009b491384668760e477e85b993151c45496c7ac0567",
+      "resultSha256": "902730a570a131509ba089018ca2295a127d9bfd08e32e32d64d7a525b932a3b",
+      "stepsToDecision": 11,
+      "samplesMs": [
+        0.104292,
+        0.105945,
+        0.104131,
+        0.136501,
+        0.108289
+      ],
+      "medianMs": 0.105945
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation forks"
+      },
+      "order": "original",
+      "inputSha256": "2e525f869352a381c096b6c17a6305e5ffa87a130d1aa0f6fb6826125d263416",
+      "sets": 1,
+      "records": 6,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 1,
+        "charge": 1,
+        "requested": 2
+      },
+      "samplesMs": [
+        0.122936,
+        0.125926,
+        0.124506,
+        0.14387,
+        0.154806
+      ],
+      "medianMs": 0.125926
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation forks"
+      },
+      "order": "original",
+      "inputSha256": "2e525f869352a381c096b6c17a6305e5ffa87a130d1aa0f6fb6826125d263416",
+      "sets": 1,
+      "records": 6,
+      "limit": 10,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "2dc3dd827f5ef9cb884c8341c59d62091b1ea9f2cf738320e49a3a554990ea18",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9,
+        "charge": 2,
+        "requested": 11
+      },
+      "samplesMs": [
+        0.144231,
+        0.134,
+        0.164096,
+        0.132329,
+        0.150983
+      ],
+      "medianMs": 0.144231
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation forks"
+      },
+      "order": "original",
+      "inputSha256": "2e525f869352a381c096b6c17a6305e5ffa87a130d1aa0f6fb6826125d263416",
+      "sets": 1,
+      "records": 6,
+      "limit": 11,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "derivation-cycle": 1
+      },
+      "verdictCodesSha256": "2e20bb848369b0d5a4d5009b491384668760e477e85b993151c45496c7ac0567",
+      "resultSha256": "902730a570a131509ba089018ca2295a127d9bfd08e32e32d64d7a525b932a3b",
+      "stepsToDecision": 11,
+      "samplesMs": [
+        0.096319,
+        0.193961,
+        0.143422,
+        0.118966,
+        0.187328
+      ],
+      "medianMs": 0.143422
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation forks"
+      },
+      "order": "original",
+      "inputSha256": "2e525f869352a381c096b6c17a6305e5ffa87a130d1aa0f6fb6826125d263416",
+      "sets": 1,
+      "records": 6,
+      "limit": 12,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "derivation-cycle": 1
+      },
+      "verdictCodesSha256": "2e20bb848369b0d5a4d5009b491384668760e477e85b993151c45496c7ac0567",
+      "resultSha256": "902730a570a131509ba089018ca2295a127d9bfd08e32e32d64d7a525b932a3b",
+      "stepsToDecision": 11,
+      "samplesMs": [
+        0.165417,
+        0.173492,
+        0.188822,
+        0.178606,
+        0.196153
+      ],
+      "medianMs": 0.178606
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation forks"
+      },
+      "order": "shuffle",
+      "inputSha256": "a8db8e2f4f6dc8019a085862d8c09360677de1cca42a2d6b2847c6c0c3786d24",
+      "sets": 1,
+      "records": 6,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "derivation-cycle": 1
+      },
+      "verdictCodesSha256": "2e20bb848369b0d5a4d5009b491384668760e477e85b993151c45496c7ac0567",
+      "resultSha256": "4b8f7e34c3570795d74080c13a8a95ad0b6790ac5a9ad8264368f864958440ca",
+      "stepsToDecision": 11,
+      "samplesMs": [
+        0.250277,
+        0.121215,
+        0.116429,
+        0.109219,
+        0.119591
+      ],
+      "medianMs": 0.119591
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation forks"
+      },
+      "order": "shuffle",
+      "inputSha256": "a8db8e2f4f6dc8019a085862d8c09360677de1cca42a2d6b2847c6c0c3786d24",
+      "sets": 1,
+      "records": 6,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 1,
+        "charge": 1,
+        "requested": 2
+      },
+      "samplesMs": [
+        0.118097,
+        0.216441,
+        0.137318,
+        0.165047,
+        0.226893
+      ],
+      "medianMs": 0.165047
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation forks"
+      },
+      "order": "shuffle",
+      "inputSha256": "a8db8e2f4f6dc8019a085862d8c09360677de1cca42a2d6b2847c6c0c3786d24",
+      "sets": 1,
+      "records": 6,
+      "limit": 10,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "2dc3dd827f5ef9cb884c8341c59d62091b1ea9f2cf738320e49a3a554990ea18",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9,
+        "charge": 2,
+        "requested": 11
+      },
+      "samplesMs": [
+        0.174552,
+        0.220312,
+        0.322689,
+        0.240992,
+        0.25615
+      ],
+      "medianMs": 0.240992
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation forks"
+      },
+      "order": "shuffle",
+      "inputSha256": "a8db8e2f4f6dc8019a085862d8c09360677de1cca42a2d6b2847c6c0c3786d24",
+      "sets": 1,
+      "records": 6,
+      "limit": 11,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "derivation-cycle": 1
+      },
+      "verdictCodesSha256": "2e20bb848369b0d5a4d5009b491384668760e477e85b993151c45496c7ac0567",
+      "resultSha256": "4b8f7e34c3570795d74080c13a8a95ad0b6790ac5a9ad8264368f864958440ca",
+      "stepsToDecision": 11,
+      "samplesMs": [
+        0.146421,
+        0.190071,
+        0.192917,
+        0.134841,
+        0.19999
+      ],
+      "medianMs": 0.190071
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "derivation forks"
+      },
+      "order": "shuffle",
+      "inputSha256": "a8db8e2f4f6dc8019a085862d8c09360677de1cca42a2d6b2847c6c0c3786d24",
+      "sets": 1,
+      "records": 6,
+      "limit": 12,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "derivation-cycle": 1
+      },
+      "verdictCodesSha256": "2e20bb848369b0d5a4d5009b491384668760e477e85b993151c45496c7ac0567",
+      "resultSha256": "4b8f7e34c3570795d74080c13a8a95ad0b6790ac5a9ad8264368f864958440ca",
+      "stepsToDecision": 11,
+      "samplesMs": [
+        0.171384,
+        0.189232,
+        0.18327,
+        0.187768,
+        0.131928
+      ],
+      "medianMs": 0.18327
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "original",
+      "inputSha256": "1417bac4f947e5f4213db826391d46d1c081c22de72e90cd7065d24b5e1ff1fd",
+      "sets": 1,
+      "records": 6,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "dangling-reference": 1,
+        "lineage-cycle": 1
+      },
+      "verdictCodesSha256": "908f7325a9c11ffb88416462dd9987f4ae7ceb5541e9991ab9f1ff1d08e1e99b",
+      "resultSha256": "1c92475d435ba36f70bf02cdb2211a46d854456ea6ec124ad0f781befeebcd69",
+      "stepsToDecision": 39,
+      "samplesMs": [
+        0.136859,
+        0.107185,
+        0.139856,
+        0.127538,
+        0.121284
+      ],
+      "medianMs": 0.127538
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "original",
+      "inputSha256": "1417bac4f947e5f4213db826391d46d1c081c22de72e90cd7065d24b5e1ff1fd",
+      "sets": 1,
+      "records": 6,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "dangling-reference": 1,
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "87924e355a5e9b46977f39263a3dd663a36794bc39383f91d51cb3c5496805fa",
+      "resultSha256": "21049f4968ce165deae03acaf5678a4f57537863b46faf835c86168dc6b56c5a",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 0,
+        "charge": 2,
+        "requested": 2
+      },
+      "samplesMs": [
+        0.120513,
+        0.105218,
+        0.099612,
+        0.0987,
+        0.103112
+      ],
+      "medianMs": 0.103112
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "original",
+      "inputSha256": "1417bac4f947e5f4213db826391d46d1c081c22de72e90cd7065d24b5e1ff1fd",
+      "sets": 1,
+      "records": 6,
+      "limit": 7,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "dangling-reference": 1,
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "87924e355a5e9b46977f39263a3dd663a36794bc39383f91d51cb3c5496805fa",
+      "resultSha256": "7cc5cca2bc296bf4d94b38d85ff8157c954a54b5ccd1e7fb52ca91ef70cc276f",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 6,
+        "charge": 2,
+        "requested": 8
+      },
+      "samplesMs": [
+        0.088538,
+        0.113252,
+        0.094303,
+        0.096323,
+        0.093238
+      ],
+      "medianMs": 0.094303
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "original",
+      "inputSha256": "1417bac4f947e5f4213db826391d46d1c081c22de72e90cd7065d24b5e1ff1fd",
+      "sets": 1,
+      "records": 6,
+      "limit": 8,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "dangling-reference": 1,
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "87924e355a5e9b46977f39263a3dd663a36794bc39383f91d51cb3c5496805fa",
+      "resultSha256": "dd780812ddd56d2d9835521d7897feebba1e465f9133175ea8bfa170264ed91f",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 8,
+        "charge": 1,
+        "requested": 9
+      },
+      "samplesMs": [
+        0.100147,
+        0.100992,
+        0.116889,
+        0.103517,
+        0.105237
+      ],
+      "medianMs": 0.103517
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "original",
+      "inputSha256": "1417bac4f947e5f4213db826391d46d1c081c22de72e90cd7065d24b5e1ff1fd",
+      "sets": 1,
+      "records": 6,
+      "limit": 9,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "dangling-reference": 1,
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "87924e355a5e9b46977f39263a3dd663a36794bc39383f91d51cb3c5496805fa",
+      "resultSha256": "830e300305d5b4f708a3902b0e3a0c552e2b40ae736b5bf9a31f84dd94fa97d1",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9,
+        "charge": 1,
+        "requested": 10
+      },
+      "samplesMs": [
+        0.094729,
+        0.112446,
+        0.149081,
+        0.122282,
+        0.101845
+      ],
+      "medianMs": 0.112446
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "shuffle",
+      "inputSha256": "205ae90303c87f79c0ff000c90757d0338bfd1dd92974adead139635a1f1fbc7",
+      "sets": 1,
+      "records": 6,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": false,
+      "issueCodes": {
+        "dangling-reference": 1,
+        "lineage-cycle": 1
+      },
+      "verdictCodesSha256": "908f7325a9c11ffb88416462dd9987f4ae7ceb5541e9991ab9f1ff1d08e1e99b",
+      "resultSha256": "18ab5b013a5dc1454d913802df67e1b9860ca90ac3c4f7fe7d3132e39e204960",
+      "stepsToDecision": 39,
+      "samplesMs": [
+        0.081325,
+        0.11202,
+        0.094091,
+        0.090668,
+        0.141215
+      ],
+      "medianMs": 0.094091
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "shuffle",
+      "inputSha256": "205ae90303c87f79c0ff000c90757d0338bfd1dd92974adead139635a1f1fbc7",
+      "sets": 1,
+      "records": 6,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "dangling-reference": 1,
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "87924e355a5e9b46977f39263a3dd663a36794bc39383f91d51cb3c5496805fa",
+      "resultSha256": "b070b6444ea2c415b0c4c5be8bf8144f02a53fe78508c123dc57a3e72be8e790",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 0,
+        "charge": 2,
+        "requested": 2
+      },
+      "samplesMs": [
+        0.091407,
+        0.097711,
+        0.121684,
+        0.099392,
+        0.09935
+      ],
+      "medianMs": 0.09935
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "shuffle",
+      "inputSha256": "205ae90303c87f79c0ff000c90757d0338bfd1dd92974adead139635a1f1fbc7",
+      "sets": 1,
+      "records": 6,
+      "limit": 7,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "dangling-reference": 1,
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "87924e355a5e9b46977f39263a3dd663a36794bc39383f91d51cb3c5496805fa",
+      "resultSha256": "c72794374389baedad00a897a3777357283be892068e4692eaa6eb03d4004aa7",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 6,
+        "charge": 2,
+        "requested": 8
+      },
+      "samplesMs": [
+        0.099103,
+        0.098008,
+        0.099088,
+        0.122388,
+        0.102137
+      ],
+      "medianMs": 0.099103
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "shuffle",
+      "inputSha256": "205ae90303c87f79c0ff000c90757d0338bfd1dd92974adead139635a1f1fbc7",
+      "sets": 1,
+      "records": 6,
+      "limit": 8,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "dangling-reference": 1,
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "87924e355a5e9b46977f39263a3dd663a36794bc39383f91d51cb3c5496805fa",
+      "resultSha256": "402f58e4b8b69e2c2ba9eeaba9bcab67e9e0cd25c9434a2f9fdd730a13c43c8f",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 8,
+        "charge": 1,
+        "requested": 9
+      },
+      "samplesMs": [
+        0.111055,
+        0.116848,
+        0.148487,
+        0.167303,
+        0.11584
+      ],
+      "medianMs": 0.116848
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "shuffle",
+      "inputSha256": "205ae90303c87f79c0ff000c90757d0338bfd1dd92974adead139635a1f1fbc7",
+      "sets": 1,
+      "records": 6,
+      "limit": 9,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "dangling-reference": 1,
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "87924e355a5e9b46977f39263a3dd663a36794bc39383f91d51cb3c5496805fa",
+      "resultSha256": "1ba136a77b147836787b7e3c2177b35e1bb32a9b95f3e81a61d0acd6e9d283ce",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 9,
+        "charge": 1,
+        "requested": 10
+      },
+      "samplesMs": [
+        0.102742,
+        0.122046,
+        0.105765,
+        0.104624,
+        0.102624
+      ],
+      "medianMs": 0.104624
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "original",
+      "inputSha256": "89a79786c1d0a2fa9622e56fcad6a964804625a7a61b9acafc91ade7487bca87",
+      "sets": 1,
+      "records": 7,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 44,
+      "samplesMs": [
+        0.10319,
+        0.109103,
+        0.165854,
+        0.117917,
+        0.10643
+      ],
+      "medianMs": 0.109103
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "original",
+      "inputSha256": "89a79786c1d0a2fa9622e56fcad6a964804625a7a61b9acafc91ade7487bca87",
+      "sets": 1,
+      "records": 7,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 0,
+        "charge": 2,
+        "requested": 2
+      },
+      "samplesMs": [
+        0.099364,
+        0.103521,
+        0.10628,
+        0.106619,
+        0.106454
+      ],
+      "medianMs": 0.10628
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "original",
+      "inputSha256": "89a79786c1d0a2fa9622e56fcad6a964804625a7a61b9acafc91ade7487bca87",
+      "sets": 1,
+      "records": 7,
+      "limit": 19,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "5a018d493ac408421bc831a0a447a660959c94d2fbf968082735e10d124591e8",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 18,
+        "charge": 2,
+        "requested": 20
+      },
+      "samplesMs": [
+        0.172971,
+        0.116009,
+        0.15084,
+        0.125926,
+        0.120813
+      ],
+      "medianMs": 0.125926
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "original",
+      "inputSha256": "89a79786c1d0a2fa9622e56fcad6a964804625a7a61b9acafc91ade7487bca87",
+      "sets": 1,
+      "records": 7,
+      "limit": 20,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "201077c6a1f39db68615d9cdf88b4b57a478af94d544e7bd4643e6149f35e504",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 20,
+        "charge": 1,
+        "requested": 21
+      },
+      "samplesMs": [
+        0.113521,
+        0.116213,
+        0.124055,
+        0.113745,
+        0.16082
+      ],
+      "medianMs": 0.116213
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "original",
+      "inputSha256": "89a79786c1d0a2fa9622e56fcad6a964804625a7a61b9acafc91ade7487bca87",
+      "sets": 1,
+      "records": 7,
+      "limit": 21,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e0d28b9b06fccc8b0e0ea31ad8aaa31556b70c674153d21e3029b546a1ad35cd",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 21,
+        "charge": 1,
+        "requested": 22
+      },
+      "samplesMs": [
+        0.144224,
+        0.125296,
+        0.119315,
+        0.115566,
+        0.115636
+      ],
+      "medianMs": 0.119315
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "shuffle",
+      "inputSha256": "b70a8e3b07ba1021dfe0a4abbe2bc2d8119ec1a2932b770853bbf58d0a0c9fba",
+      "sets": 1,
+      "records": 7,
+      "limit": 10000000,
+      "useDefault": true,
+      "valid": true,
+      "issueCodes": {},
+      "verdictCodesSha256": "4cd25de03d2d096962a701f670fb71c225b983e51f0c7331ad1269bae7f4db94",
+      "resultSha256": "695fd2661ebbc79a17f8cb063d9379062c573e8ade14df8c403b36fd81fdbb0b",
+      "stepsToDecision": 44,
+      "samplesMs": [
+        0.110684,
+        0.105392,
+        0.106,
+        0.105125,
+        0.102619
+      ],
+      "medianMs": 0.105392
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "shuffle",
+      "inputSha256": "b70a8e3b07ba1021dfe0a4abbe2bc2d8119ec1a2932b770853bbf58d0a0c9fba",
+      "sets": 1,
+      "records": 7,
+      "limit": 1,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "95813b68b56a9ea26ca10c1b9ed2bc7d8f08e0893bfe31066196fc064581aec4",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 0,
+        "charge": 2,
+        "requested": 2
+      },
+      "samplesMs": [
+        0.140432,
+        0.142026,
+        0.105143,
+        0.112812,
+        0.105191
+      ],
+      "medianMs": 0.112812
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "shuffle",
+      "inputSha256": "b70a8e3b07ba1021dfe0a4abbe2bc2d8119ec1a2932b770853bbf58d0a0c9fba",
+      "sets": 1,
+      "records": 7,
+      "limit": 19,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "5a018d493ac408421bc831a0a447a660959c94d2fbf968082735e10d124591e8",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 18,
+        "charge": 2,
+        "requested": 20
+      },
+      "samplesMs": [
+        0.104384,
+        0.134265,
+        0.114359,
+        0.126471,
+        0.143735
+      ],
+      "medianMs": 0.126471
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "shuffle",
+      "inputSha256": "b70a8e3b07ba1021dfe0a4abbe2bc2d8119ec1a2932b770853bbf58d0a0c9fba",
+      "sets": 1,
+      "records": 7,
+      "limit": 20,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "201077c6a1f39db68615d9cdf88b4b57a478af94d544e7bd4643e6149f35e504",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 20,
+        "charge": 1,
+        "requested": 21
+      },
+      "samplesMs": [
+        0.109248,
+        0.121091,
+        0.183578,
+        0.191095,
+        0.156234
+      ],
+      "medianMs": 0.156234
+    },
+    {
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "shuffle",
+      "inputSha256": "b70a8e3b07ba1021dfe0a4abbe2bc2d8119ec1a2932b770853bbf58d0a0c9fba",
+      "sets": 1,
+      "records": 7,
+      "limit": 21,
+      "useDefault": false,
+      "valid": false,
+      "issueCodes": {
+        "validation-budget-exceeded": 1
+      },
+      "verdictCodesSha256": "db1ea86a3af2a80a800307fbe26ca34f8d1a3aa135ce336c54b7d5da4dd0bafe",
+      "resultSha256": "e0d28b9b06fccc8b0e0ea31ad8aaa31556b70c674153d21e3029b546a1ad35cd",
+      "stepsToDecision": null,
+      "crossing": {
+        "before": 21,
+        "charge": 1,
+        "requested": 22
+      },
+      "samplesMs": [
+        0.110739,
+        0.114526,
+        0.113888,
+        0.12701,
+        0.122902
+      ],
+      "medianMs": 0.114526
+    },
+    {
+      "fixture": "parity",
+      "parameters": {
+        "kind": "lineage",
+        "seed": 1
+      },
+      "order": "original",
+      "inputSha256": "ed2027bf1e7e49e81926763561c6dda8915398834d8ac53aefb3e00ebccb6b46",
+      "sets": 600,
+      "records": 11490,
+      "limit": 10000000,
+      "useDefault": true,
+      "accepted": 319,
+      "rejected": 281,
+      "issueCodes": {
+        "lineage-cycle": 882
+      },
+      "verdictCodesSha256": "eb896adb3f6215ce9c5b8b9355a5189be1f369e38bce55f70e126901d0e81526",
+      "resultSha256": "a7b54944c10ad2f38f2d9b5845078d2da6bb5fe9305d8c364befeeb16e301aa6",
+      "decidedStepsSum": 240967,
+      "crossings": [],
+      "orderedChargesSha256": "70c3706225cc6013159b64b95e0c737af4a1a594d24fe538046eb367b024b8e4",
+      "samplesMs": [
+        176.190645,
+        149.210499,
+        160.694016,
+        145.31718,
+        151.325302
+      ],
+      "medianMs": 151.325302
+    },
+    {
+      "fixture": "parity",
+      "parameters": {
+        "kind": "lineage",
+        "seed": 1
+      },
+      "order": "shuffle",
+      "inputSha256": "c67eeb1fab0e5e21e16d1453c4104eb8006197aa78beac4257aa0bd1a8f94bf6",
+      "sets": 600,
+      "records": 11490,
+      "limit": 10000000,
+      "useDefault": true,
+      "accepted": 319,
+      "rejected": 281,
+      "issueCodes": {
+        "lineage-cycle": 882
+      },
+      "verdictCodesSha256": "eb896adb3f6215ce9c5b8b9355a5189be1f369e38bce55f70e126901d0e81526",
+      "resultSha256": "31422842436ff39f2ceca35f83ba21e104554d3ed8b5ac7b670939f1d27d4079",
+      "decidedStepsSum": 240967,
+      "crossings": [],
+      "orderedChargesSha256": "70c3706225cc6013159b64b95e0c737af4a1a594d24fe538046eb367b024b8e4",
+      "samplesMs": [
+        149.307344,
+        161.150529,
+        136.665243,
+        133.457058,
+        165.228398
+      ],
+      "medianMs": 149.307344
+    },
+    {
+      "fixture": "parity",
+      "parameters": {
+        "kind": "derivation",
+        "seed": 1
+      },
+      "order": "original",
+      "inputSha256": "e2ecf3d920121e98c6b426a87875a867a431d256eef009da320f09faf9393ed1",
+      "sets": 600,
+      "records": 9258,
+      "limit": 10000000,
+      "useDefault": true,
+      "accepted": 189,
+      "rejected": 411,
+      "issueCodes": {
+        "derivation-cycle": 1039
+      },
+      "verdictCodesSha256": "114ef98c16d10c8cd60029889cbc5f686c55328cab808a2e34a26fa440a2c4bc",
+      "resultSha256": "f77338de61912129b15728ee50ae0af17e37e6cfc3f037d8c179b2f9897fd3ed",
+      "decidedStepsSum": 60870,
+      "crossings": [],
+      "orderedChargesSha256": "4bb815753d4309fee0b6447144747a6096561e3520fcd4331e5a32d8da4c2af5",
+      "samplesMs": [
+        80.300493,
+        86.031661,
+        80.941694,
+        79.663634,
+        78.688219
+      ],
+      "medianMs": 80.300493
+    },
+    {
+      "fixture": "parity",
+      "parameters": {
+        "kind": "derivation",
+        "seed": 1
+      },
+      "order": "shuffle",
+      "inputSha256": "7ef287b4783aa2061282f30f9e53d3313acd6ab55751b268995aef079a76a807",
+      "sets": 600,
+      "records": 9258,
+      "limit": 10000000,
+      "useDefault": true,
+      "accepted": 189,
+      "rejected": 411,
+      "issueCodes": {
+        "derivation-cycle": 1039
+      },
+      "verdictCodesSha256": "114ef98c16d10c8cd60029889cbc5f686c55328cab808a2e34a26fa440a2c4bc",
+      "resultSha256": "1c230f1f31a034ef5c70693ca64b9790d41c6d1026d7d53e30256e91d61f48b0",
+      "decidedStepsSum": 60870,
+      "crossings": [],
+      "orderedChargesSha256": "4bb815753d4309fee0b6447144747a6096561e3520fcd4331e5a32d8da4c2af5",
+      "samplesMs": [
+        78.911033,
+        82.528014,
+        90.837141,
+        81.438676,
+        84.505493
+      ],
+      "medianMs": 82.528014
+    }
+  ]
+}

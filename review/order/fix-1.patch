@@ -1,0 +1,63 @@
+diff --git a/src/contracts/canonical/record-set.ts b/src/contracts/canonical/record-set.ts
+index 7ddedd0..44b1677 100644
+--- a/src/contracts/canonical/record-set.ts
++++ b/src/contracts/canonical/record-set.ts
+@@ -123,7 +123,7 @@ export interface RecordSetOptions {
+  * `validationOrder`, so permuting a set of individually valid records changes
+  * neither the verdict, the issue keywords and their order, nor the steps
+  * counted. Only the leading index of each path follows the caller's positions.
+- * Issues of individually invalid records stay in the caller's order.
++ * Issues of individually invalid records are ordered by issue keyword.
+  *
+  * Both cycle checks share one budget of counted steps. When it runs out, one
+  * `validation-budget-exceeded` issue replaces their findings: the set is not
+@@ -145,7 +145,12 @@ export function validateRecordSet(value: unknown, options: RecordSetOptions = {}
+       errors.push({ ...error, path: `/${index}${error.path}`, instancePath: `/${index}${error.instancePath}` });
+     }
+   }
+-  if (errors.length) return { valid: false, errors };
++  if (errors.length) {
++    // Record-local failures return before the canonical relationship view exists.
++    // Their keyword sequence must be independent of the caller's record order too.
++    errors.sort((left, right) => compareText(left.keyword, right.keyword));
++    return { valid: false, errors };
++  }
+   // Every element is now a valid record, so `records` matches the caller's array index for index.
+   const order = validationOrder(records);
+ 
+diff --git a/test/canonical-relationships.test.mjs b/test/canonical-relationships.test.mjs
+index 4c24f4e..cfd168b 100644
+--- a/test/canonical-relationships.test.mjs
++++ b/test/canonical-relationships.test.mjs
+@@ -147,3 +147,31 @@ test("record set: only a dense array of records is a set", () => {
+   assertIssue(validateRecordSet([[sample("model")]]), "/0", "type");
+   assertIssue(validateRecordSet([{ ...sample("model"), recordType: "manifest" }]), "/0/recordType", "enum");
+ });
++
++
++test("record set: invalid members keep keyword order and caller paths under permutations", () => {
++  const wrongType = { ...sample("model"), name: 42 };
++  const missingName = { ...sample("model"), modelId: id("model", 77), revisionId: id("revision", 77) };
++  delete missingName.name;
++  const valid = { ...sample("model"), modelId: id("model", 78), revisionId: id("revision", 78) };
++  const orders = [[wrongType, missingName, valid], [valid, missingName, wrongType],
++    [missingName, wrongType, valid], [valid, wrongType, missingName],
++    [wrongType, valid, missingName], [missingName, valid, wrongType]];
++  for (const records of orders) {
++    const caller = deepFreeze(records);
++    for (const options of [undefined, { workLimit: 1 }]) {
++      const result = validateRecordSet(caller, options);
++      assert.equal(result.valid, false);
++      assert.deepEqual(result.errors.map(({ keyword }) => keyword), ["required", "type"]);
++      assert.deepEqual(result.errors.map(({ path, instancePath }) => [path, instancePath]), [
++        [`/${caller.indexOf(missingName)}/name`, `/${caller.indexOf(missingName)}`],
++        [`/${caller.indexOf(wrongType)}/name`, `/${caller.indexOf(wrongType)}/name`],
++      ]);
++      assert.throws(() => parseRecordSet(caller, options), error => {
++        assert.ok(error instanceof RecordValidationError);
++        assert.deepEqual(error.errors, result.errors);
++        return true;
++      });
++    }
++  }
++});

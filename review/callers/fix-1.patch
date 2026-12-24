@@ -1,0 +1,33 @@
+diff --git a/src/contracts/canonical/record-set.ts b/src/contracts/canonical/record-set.ts
+index 7ddedd0..03752b9 100644
+--- a/src/contracts/canonical/record-set.ts
++++ b/src/contracts/canonical/record-set.ts
+@@ -84,8 +84,8 @@ function contentKey(value: unknown): string {
+ 
+ /**
+  * The caller's indexes in validation order: by revisionId, then by content for
+- * differing records that share a revisionId. Only records with equal content,
+- * which nothing but their position tells apart, keep the caller's order.
++ * differing records that share a revisionId. Break equal-content ties by
++ * property order because sourceReferences visits fields in that order.
+  */
+ function validationOrder(records: readonly CanonicalRecord[]): number[] {
+   const keys = new Map<number, string>();
+@@ -94,9 +94,16 @@ function validationOrder(records: readonly CanonicalRecord[]): number[] {
+     if (key === undefined) keys.set(index, key = contentKey(records[index]));
+     return key;
+   };
++  const layouts = new Map<number, string>();
++  const layoutOf = (index: number): string => {
++    let layout = layouts.get(index);
++    if (layout === undefined) layouts.set(index, layout = JSON.stringify(records[index]));
++    return layout;
++  };
+   return records.map((_, index) => index).sort((left, right) =>
+     compareText(records[left].revisionId, records[right].revisionId)
+-    || compareText(keyOf(left), keyOf(right)) || left - right);
++    || compareText(keyOf(left), keyOf(right))
++    || compareText(layoutOf(left), layoutOf(right)) || left - right);
+ }
+ 
+ /** Point an issue of the validation view at the caller's array. Only its leading index changes. */

@@ -1,0 +1,671 @@
+{
+  "r4": {
+    "exit": 0,
+    "wallSeconds": 61.768871103879064,
+    "tap": {
+      "tests": 765,
+      "suites": 13,
+      "pass": 765,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 53347.633637
+    }
+  },
+  "candidate": {
+    "exit": 0,
+    "wallSeconds": 63.509434272069484,
+    "tap": {
+      "tests": 794,
+      "suites": 13,
+      "pass": 794,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 55325.970072
+    }
+  },
+  "nameComparison": {
+    "r4Tests": 765,
+    "candidateTests": 794,
+    "missingWithMultiplicity": {},
+    "addedWithMultiplicity": {
+      "permutations: diamondChain(1)": 1,
+      "permutations: diamondChain(2)": 1,
+      "permutations: diamondChain(4)": 1,
+      "permutations: diamondChain(6)": 1,
+      "permutations: diamondChain(8)": 1,
+      "permutations: diamondChain(12)": 1,
+      "permutations: interlocked(1)": 1,
+      "permutations: interlocked(2)": 1,
+      "permutations: interlocked(3)": 1,
+      "permutations: interlocked(4)": 1,
+      "permutations: interlocked(5)": 1,
+      "permutations: interlocked(6)": 1,
+      "permutations: interlocked(8)": 1,
+      "permutations: interlocked(2, 2)": 1,
+      "permutations: interlocked(4, 4)": 1,
+      "permutations: interlocked(6, 6)": 1,
+      "permutations: independent forks preserve the caller array": 1,
+      "permutations: generated lineage": 1,
+      "permutations: generated derivation": 1,
+      "permutations: single lineage heads and dangling predecessor": 1,
+      "permutations: derivation loop and optional fork": 1,
+      "permutations: duplicate revision competes with the root of a fork": 1,
+      "permutations: distinct heads tied on both revision and subject": 1,
+      "permutations: nested non-cycle findings survive exhaustion": 1,
+      "permutations: a missing nested property points to its containing instance": 1,
+      "budget: grouping work alone exhausts the budget and never accepts": 1,
+      "budget: shortcut95 exhausts the default during cycle explanation": 1,
+      "budget: lineage exhaustion rolls back a completed derivation cycle in a mixed set": 1,
+      "budget: omitted options, {} and { workLimit: undefined } select the same default": 1
+    },
+    "suiteNamesEqual": true
+  }
+}
+{
+  "r4": {
+    "rows": 152,
+    "allNonTimingFieldsEqual": true,
+    "sumRowMedianMs": 5818.204938
+  },
+  "candidate": {
+    "rows": 152,
+    "allNonTimingFieldsEqual": true,
+    "sumRowMedianMs": 5846.886656
+  },
+  "verdictChanges": [
+    {
+      "row": 65,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "original",
+      "limit": 80,
+      "useDefault": false,
+      "r4": {
+        "valid": true
+      },
+      "candidate": {
+        "valid": false
+      }
+    },
+    {
+      "row": 66,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "original",
+      "limit": 81,
+      "useDefault": false,
+      "r4": {
+        "valid": true
+      },
+      "candidate": {
+        "valid": false
+      }
+    },
+    {
+      "row": 70,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "shuffle",
+      "limit": 80,
+      "useDefault": false,
+      "r4": {
+        "valid": true
+      },
+      "candidate": {
+        "valid": false
+      }
+    },
+    {
+      "row": 71,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "shuffle",
+      "limit": 81,
+      "useDefault": false,
+      "r4": {
+        "valid": true
+      },
+      "candidate": {
+        "valid": false
+      }
+    },
+    {
+      "row": 141,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "original",
+      "limit": 20,
+      "useDefault": false,
+      "r4": {
+        "valid": true
+      },
+      "candidate": {
+        "valid": false
+      }
+    },
+    {
+      "row": 142,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "original",
+      "limit": 21,
+      "useDefault": false,
+      "r4": {
+        "valid": true
+      },
+      "candidate": {
+        "valid": false
+      }
+    },
+    {
+      "row": 146,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "shuffle",
+      "limit": 20,
+      "useDefault": false,
+      "r4": {
+        "valid": true
+      },
+      "candidate": {
+        "valid": false
+      }
+    },
+    {
+      "row": 147,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "shuffle",
+      "limit": 21,
+      "useDefault": false,
+      "r4": {
+        "valid": true
+      },
+      "candidate": {
+        "valid": false
+      }
+    }
+  ],
+  "codeChanges": [
+    {
+      "row": 65,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "original",
+      "limit": 80,
+      "useDefault": false,
+      "r4": {},
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 66,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "original",
+      "limit": 81,
+      "useDefault": false,
+      "r4": {},
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 70,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "shuffle",
+      "limit": 80,
+      "useDefault": false,
+      "r4": {},
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 71,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "accepted"
+      },
+      "order": "shuffle",
+      "limit": 81,
+      "useDefault": false,
+      "r4": {},
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 78,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "original",
+      "limit": 426,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 4
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 79,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "original",
+      "limit": 427,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 4
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 83,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "shuffle",
+      "limit": 422,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 4
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 84,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "shuffle",
+      "limit": 423,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 4
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 85,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "shuffle",
+      "limit": 425,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 4
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 86,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "shuffle",
+      "limit": 426,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 4
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 87,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "search"
+      },
+      "order": "shuffle",
+      "limit": 427,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 4
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 91,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "original",
+      "limit": 521,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 2
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 92,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "original",
+      "limit": 522,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 2
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 96,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "shuffle",
+      "limit": 521,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 2
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 97,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "explanation"
+      },
+      "order": "shuffle",
+      "limit": 522,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 2
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 101,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "original",
+      "limit": 8,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 1
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 102,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "original",
+      "limit": 9,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 1
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 106,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "shuffle",
+      "limit": 8,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 1
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 107,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "singles"
+      },
+      "order": "shuffle",
+      "limit": 9,
+      "useDefault": false,
+      "r4": {
+        "lineage-cycle": 1
+      },
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 131,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "original",
+      "limit": 8,
+      "useDefault": false,
+      "r4": {
+        "dangling-reference": 1,
+        "lineage-cycle": 1
+      },
+      "candidate": {
+        "dangling-reference": 1,
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 132,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "original",
+      "limit": 9,
+      "useDefault": false,
+      "r4": {
+        "dangling-reference": 1,
+        "lineage-cycle": 1
+      },
+      "candidate": {
+        "dangling-reference": 1,
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 136,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "shuffle",
+      "limit": 8,
+      "useDefault": false,
+      "r4": {
+        "dangling-reference": 1,
+        "lineage-cycle": 1
+      },
+      "candidate": {
+        "dangling-reference": 1,
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 137,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "dangling"
+      },
+      "order": "shuffle",
+      "limit": 9,
+      "useDefault": false,
+      "r4": {
+        "dangling-reference": 1,
+        "lineage-cycle": 1
+      },
+      "candidate": {
+        "dangling-reference": 1,
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 141,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "original",
+      "limit": 20,
+      "useDefault": false,
+      "r4": {},
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 142,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "original",
+      "limit": 21,
+      "useDefault": false,
+      "r4": {},
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 146,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "shuffle",
+      "limit": 20,
+      "useDefault": false,
+      "r4": {},
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 147,
+      "fixture": "boundary",
+      "parameters": {
+        "name": "one"
+      },
+      "order": "shuffle",
+      "limit": 21,
+      "useDefault": false,
+      "r4": {},
+      "candidate": {
+        "validation-budget-exceeded": 1
+      }
+    },
+    {
+      "row": 149,
+      "fixture": "parity",
+      "parameters": {
+        "kind": "lineage",
+        "seed": 1
+      },
+      "order": "shuffle",
+      "limit": 10000000,
+      "useDefault": true,
+      "r4": {
+        "lineage-cycle": 879
+      },
+      "candidate": {
+        "lineage-cycle": 882
+      }
+    },
+    {
+      "row": 151,
+      "fixture": "parity",
+      "parameters": {
+        "kind": "derivation",
+        "seed": 1
+      },
+      "order": "shuffle",
+      "limit": 10000000,
+      "useDefault": true,
+      "r4": {
+        "derivation-cycle": 1007
+      },
+      "candidate": {
+        "derivation-cycle": 1039
+      }
+    }
+  ],
+  "candidateOrderPairs": 76,
+  "candidateOrderMismatches": []
+}

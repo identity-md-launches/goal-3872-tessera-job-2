@@ -1,0 +1,124 @@
+{
+  "input": [
+    {
+      "schemaVersion": "1",
+      "recordType": "model-version",
+      "modelVersionId": "urn:tessera:model-version:00000001-0000-4000-8000-000000000001",
+      "revisionId": "urn:tessera:revision:00000002-0000-4000-8000-000000000002",
+      "modelId": "urn:tessera:model:00000001-0000-4000-8000-000000000001"
+    },
+    {
+      "schemaVersion": "1",
+      "recordType": "model-version",
+      "modelVersionId": "urn:tessera:model-version:00000001-0000-4000-8000-000000000001",
+      "revisionId": "urn:tessera:revision:00000010-0000-4000-8000-000000000010",
+      "modelId": "urn:tessera:model:00000009-0000-4000-8000-000000000009",
+      "previousRevisionId": "urn:tessera:revision:00000002-0000-4000-8000-000000000002"
+    },
+    {
+      "schemaVersion": "1",
+      "recordType": "model",
+      "modelId": "urn:tessera:model:00000009-0000-4000-8000-000000000009",
+      "revisionId": "urn:tessera:revision:00000009-0000-4000-8000-000000000009",
+      "name": "Fixture Model"
+    },
+    {
+      "schemaVersion": "1",
+      "recordType": "model",
+      "modelId": "urn:tessera:model:00000001-0000-4000-8000-000000000001",
+      "revisionId": "urn:tessera:revision:00000001-0000-4000-8000-000000000001",
+      "name": "Fixture Model"
+    }
+  ],
+  "r4": {
+    "forward": {
+      "issues": [
+        {
+          "path": "/1/modelId",
+          "instancePath": "/1/modelId",
+          "schemaPath": "#/$comment",
+          "keyword": "ambiguous-model",
+          "message": "version already resolves to another model",
+          "params": {
+            "model": "urn:tessera:model:00000001-0000-4000-8000-000000000001"
+          }
+        }
+      ],
+      "recordAtIssue": {
+        "schemaVersion": "1",
+        "recordType": "model-version",
+        "modelVersionId": "urn:tessera:model-version:00000001-0000-4000-8000-000000000001",
+        "revisionId": "urn:tessera:revision:00000010-0000-4000-8000-000000000010",
+        "modelId": "urn:tessera:model:00000009-0000-4000-8000-000000000009",
+        "previousRevisionId": "urn:tessera:revision:00000002-0000-4000-8000-000000000002"
+      }
+    },
+    "reverse": {
+      "issues": [
+        {
+          "path": "/3/modelId",
+          "instancePath": "/3/modelId",
+          "schemaPath": "#/$comment",
+          "keyword": "ambiguous-model",
+          "message": "version already resolves to another model",
+          "params": {
+            "model": "urn:tessera:model:00000009-0000-4000-8000-000000000009"
+          }
+        }
+      ],
+      "recordAtIssue": {
+        "schemaVersion": "1",
+        "recordType": "model-version",
+        "modelVersionId": "urn:tessera:model-version:00000001-0000-4000-8000-000000000001",
+        "revisionId": "urn:tessera:revision:00000002-0000-4000-8000-000000000002",
+        "modelId": "urn:tessera:model:00000001-0000-4000-8000-000000000001"
+      }
+    }
+  },
+  "candidate": {
+    "forward": {
+      "issues": [
+        {
+          "path": "/1/modelId",
+          "instancePath": "/1/modelId",
+          "schemaPath": "#/$comment",
+          "keyword": "ambiguous-model",
+          "message": "version already resolves to another model",
+          "params": {
+            "model": "urn:tessera:model:00000001-0000-4000-8000-000000000001"
+          }
+        }
+      ],
+      "recordAtIssue": {
+        "schemaVersion": "1",
+        "recordType": "model-version",
+        "modelVersionId": "urn:tessera:model-version:00000001-0000-4000-8000-000000000001",
+        "revisionId": "urn:tessera:revision:00000010-0000-4000-8000-000000000010",
+        "modelId": "urn:tessera:model:00000009-0000-4000-8000-000000000009",
+        "previousRevisionId": "urn:tessera:revision:00000002-0000-4000-8000-000000000002"
+      }
+    },
+    "reverse": {
+      "issues": [
+        {
+          "path": "/2/modelId",
+          "instancePath": "/2/modelId",
+          "schemaPath": "#/$comment",
+          "keyword": "ambiguous-model",
+          "message": "version already resolves to another model",
+          "params": {
+            "model": "urn:tessera:model:00000001-0000-4000-8000-000000000001"
+          }
+        }
+      ],
+      "recordAtIssue": {
+        "schemaVersion": "1",
+        "recordType": "model-version",
+        "modelVersionId": "urn:tessera:model-version:00000001-0000-4000-8000-000000000001",
+        "revisionId": "urn:tessera:revision:00000010-0000-4000-8000-000000000010",
+        "modelId": "urn:tessera:model:00000009-0000-4000-8000-000000000009",
+        "previousRevisionId": "urn:tessera:revision:00000002-0000-4000-8000-000000000002"
+      }
+    }
+  }
+}

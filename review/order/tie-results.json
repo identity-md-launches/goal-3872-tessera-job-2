@@ -1,0 +1,298 @@
+{
+  "candidate": {
+    "kind": "summary",
+    "node": "v24.21.0",
+    "shard": 0,
+    "shards": 1,
+    "totalCalls": 1208,
+    "parseCalls": 408,
+    "checkedPointers": 14898,
+    "pointerParams": 0,
+    "callerChecks": 0,
+    "mutationChecks": 1208,
+    "rows": [
+      {
+        "name": "tie-source-property-order",
+        "records": 7,
+        "exact": 19,
+        "limits": [
+          "default",
+          18,
+          19,
+          20
+        ],
+        "exactPermutations": 200,
+        "parsePermutations": 200,
+        "randomComparisons": 800,
+        "default": {
+          "valid": false,
+          "codes": [
+            "duplicate-id",
+            "duplicate-id",
+            "dangling-reference",
+            "wrong-kind",
+            "wrong-kind",
+            "dangling-reference"
+          ],
+          "steps": 19
+        },
+        "permutations": 200,
+        "differences": 440,
+        "identityDifferences": 440,
+        "ms": 556.0861470000002
+      },
+      {
+        "name": "tie-source-property-order-minimal",
+        "records": 3,
+        "exact": 0,
+        "limits": [
+          "default",
+          1
+        ],
+        "exactPermutations": 200,
+        "parsePermutations": 200,
+        "randomComparisons": 400,
+        "default": {
+          "valid": false,
+          "codes": [
+            "duplicate-id",
+            "duplicate-id",
+            "dangling-reference",
+            "wrong-kind",
+            "wrong-kind",
+            "dangling-reference"
+          ],
+          "steps": 0
+        },
+        "permutations": 200,
+        "differences": 198,
+        "identityDifferences": 198,
+        "ms": 222.963528
+      }
+    ],
+    "differenceCount": 638,
+    "identityDifferenceCount": 638
+  },
+  "fix1": {
+    "kind": "summary",
+    "node": "v24.21.0",
+    "shard": 0,
+    "shards": 1,
+    "totalCalls": 1208,
+    "parseCalls": 408,
+    "checkedPointers": 14898,
+    "pointerParams": 0,
+    "callerChecks": 0,
+    "mutationChecks": 1208,
+    "rows": [
+      {
+        "name": "tie-source-property-order",
+        "records": 7,
+        "exact": 19,
+        "limits": [
+          "default",
+          18,
+          19,
+          20
+        ],
+        "exactPermutations": 200,
+        "parsePermutations": 200,
+        "randomComparisons": 800,
+        "default": {
+          "valid": false,
+          "codes": [
+            "duplicate-id",
+            "duplicate-id",
+            "dangling-reference",
+            "wrong-kind",
+            "wrong-kind",
+            "dangling-reference"
+          ],
+          "steps": 19
+        },
+        "permutations": 200,
+        "differences": 440,
+        "identityDifferences": 440,
+        "ms": 524.1117900000002
+      },
+      {
+        "name": "tie-source-property-order-minimal",
+        "records": 3,
+        "exact": 0,
+        "limits": [
+          "default",
+          1
+        ],
+        "exactPermutations": 200,
+        "parsePermutations": 200,
+        "randomComparisons": 400,
+        "default": {
+          "valid": false,
+          "codes": [
+            "duplicate-id",
+            "duplicate-id",
+            "dangling-reference",
+            "wrong-kind",
+            "wrong-kind",
+            "dangling-reference"
+          ],
+          "steps": 0
+        },
+        "permutations": 200,
+        "differences": 198,
+        "identityDifferences": 198,
+        "ms": 208.5307439999999
+      }
+    ],
+    "differenceCount": 638,
+    "identityDifferenceCount": 638
+  },
+  "fix2": {
+    "kind": "summary",
+    "node": "v24.21.0",
+    "shard": 0,
+    "shards": 1,
+    "totalCalls": 1208,
+    "parseCalls": 408,
+    "checkedPointers": 14898,
+    "pointerParams": 0,
+    "callerChecks": 0,
+    "mutationChecks": 1208,
+    "rows": [
+      {
+        "name": "tie-source-property-order",
+        "records": 7,
+        "exact": 19,
+        "limits": [
+          "default",
+          18,
+          19,
+          20
+        ],
+        "exactPermutations": 200,
+        "parsePermutations": 200,
+        "randomComparisons": 800,
+        "default": {
+          "valid": false,
+          "codes": [
+            "duplicate-id",
+            "duplicate-id",
+            "wrong-kind",
+            "dangling-reference",
+            "wrong-kind",
+            "dangling-reference"
+          ],
+          "steps": 19
+        },
+        "permutations": 200,
+        "differences": 0,
+        "identityDifferences": 440,
+        "ms": 540.295627
+      },
+      {
+        "name": "tie-source-property-order-minimal",
+        "records": 3,
+        "exact": 0,
+        "limits": [
+          "default",
+          1
+        ],
+        "exactPermutations": 200,
+        "parsePermutations": 200,
+        "randomComparisons": 400,
+        "default": {
+          "valid": false,
+          "codes": [
+            "duplicate-id",
+            "duplicate-id",
+            "wrong-kind",
+            "dangling-reference",
+            "wrong-kind",
+            "dangling-reference"
+          ],
+          "steps": 0
+        },
+        "permutations": 200,
+        "differences": 0,
+        "identityDifferences": 198,
+        "ms": 207.73636299999998
+      }
+    ],
+    "differenceCount": 0,
+    "identityDifferenceCount": 638
+  },
+  "combined": {
+    "kind": "summary",
+    "node": "v24.21.0",
+    "shard": 0,
+    "shards": 1,
+    "totalCalls": 1208,
+    "parseCalls": 408,
+    "checkedPointers": 14898,
+    "pointerParams": 0,
+    "callerChecks": 0,
+    "mutationChecks": 1208,
+    "rows": [
+      {
+        "name": "tie-source-property-order",
+        "records": 7,
+        "exact": 19,
+        "limits": [
+          "default",
+          18,
+          19,
+          20
+        ],
+        "exactPermutations": 200,
+        "parsePermutations": 200,
+        "randomComparisons": 800,
+        "default": {
+          "valid": false,
+          "codes": [
+            "duplicate-id",
+            "duplicate-id",
+            "wrong-kind",
+            "dangling-reference",
+            "wrong-kind",
+            "dangling-reference"
+          ],
+          "steps": 19
+        },
+        "permutations": 200,
+        "differences": 0,
+        "identityDifferences": 440,
+        "ms": 506.65166
+      },
+      {
+        "name": "tie-source-property-order-minimal",
+        "records": 3,
+        "exact": 0,
+        "limits": [
+          "default",
+          1
+        ],
+        "exactPermutations": 200,
+        "parsePermutations": 200,
+        "randomComparisons": 400,
+        "default": {
+          "valid": false,
+          "codes": [
+            "duplicate-id",
+            "duplicate-id",
+            "wrong-kind",
+            "dangling-reference",
+            "wrong-kind",
+            "dangling-reference"
+          ],
+          "steps": 0
+        },
+        "permutations": 200,
+        "differences": 0,
+        "identityDifferences": 198,
+        "ms": 207.5486659999999
+      }
+    ],
+    "differenceCount": 0,
+    "identityDifferenceCount": 638
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "tie-source-property-order": [
+    {
+      "schemaVersion": "1",
+      "recordType": "lineage-assertion",
+      "lineageAssertionId": "urn:tessera:lineage-assertion:00000001-0000-4000-8000-000000000001",
+      "revisionId": "urn:tessera:revision:00000001-0000-4000-8000-000000000001",
+      "sourceId": "urn:tessera:source:00000099-0000-4000-8000-000000000099",
+      "status": "asserted",
+      "assertedAt": {
+        "sourceId": "urn:tessera:source:00000098-0000-4000-8000-000000000098",
+        "value": null,
+        "qualifier": "unknown"
+      },
+      "relation": "fork",
+      "child": {
+        "kind": "model",
+        "modelId": "urn:tessera:model:00000001-0000-4000-8000-000000000001"
+      },
+      "parents": [
+        {
+          "kind": "model",
+          "modelId": "urn:tessera:model:00000002-0000-4000-8000-000000000002"
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1",
+      "recordType": "model",
+      "modelId": "urn:tessera:model:00000001-0000-4000-8000-000000000001",
+      "revisionId": "urn:tessera:revision:00100001-0000-4000-8000-000000100001",
+      "name": "Fixture Model"
+    },
+    {
+      "schemaVersion": "1",
+      "recordType": "model",
+      "modelId": "urn:tessera:model:00000002-0000-4000-8000-000000000002",
+      "revisionId": "urn:tessera:revision:00100002-0000-4000-8000-000000100002",
+      "name": "Fixture Model"
+    },
+    {
+      "schemaVersion": "1",
+      "recordType": "source",
+      "sourceId": "urn:tessera:source:00000001-0000-4000-8000-000000000001",
+      "revisionId": "urn:tessera:revision:00900001-0000-4000-8000-000000900001",
+      "sourceType": "unknown"
+    },
+    {
+      "schemaVersion": "1",
+      "recordType": "source",
+      "sourceId": "urn:tessera:source:00000002-0000-4000-8000-000000000002",
+      "revisionId": "urn:tessera:revision:00900002-0000-4000-8000-000000900002",
+      "sourceType": "unknown"
+    },
+    {
+      "parents": [
+        {
+          "kind": "model",
+          "modelId": "urn:tessera:model:00000002-0000-4000-8000-000000000002"
+        }
+      ],
+      "child": {
+        "kind": "model",
+        "modelId": "urn:tessera:model:00000001-0000-4000-8000-000000000001"
+      },
+      "relation": "fork",
+      "assertedAt": {
+        "sourceId": "urn:tessera:source:00000098-0000-4000-8000-000000000098",
+        "value": null,
+        "qualifier": "unknown"
+      },
+      "status": "asserted",
+      "sourceId": "urn:tessera:source:00000099-0000-4000-8000-000000000099",
+      "revisionId": "urn:tessera:revision:00000001-0000-4000-8000-000000000001",
+      "lineageAssertionId": "urn:tessera:lineage-assertion:00000001-0000-4000-8000-000000000001",
+      "recordType": "lineage-assertion",
+      "schemaVersion": "1"
+    },
+    {
+      "schemaVersion": "1",
+      "recordType": "artifact",
+      "artifactId": "urn:tessera:source:00000098-0000-4000-8000-000000000098",
+      "revisionId": "urn:tessera:revision:00000777-0000-4000-8000-000000000777",
+      "scope": "whole-file",
+      "fingerprints": [
+        {
+          "algorithm": "sha-256",
+          "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        }
+      ],
+      "byteLength": 3,
+      "memberships": [],
+      "derivation": "unknown",
+      "derivedFrom": [],
+      "disclosureClassification": "unknown"
+    }
+  ],
+  "tie-source-property-order-minimal": [
+    {
+      "schemaVersion": "1",
+      "recordType": "change",
+      "changeId": "urn:tessera:change:00000001-0000-4000-8000-000000000001",
+      "revisionId": "urn:tessera:revision:00000001-0000-4000-8000-000000000001",
+      "action": "dispute",
+      "targetRevisionId": "urn:tessera:revision:00000777-0000-4000-8000-000000000777",
+      "scope": "whole-record",
+      "sourceId": "urn:tessera:source:00000099-0000-4000-8000-000000000099",
+      "assertedAt": {
+        "sourceId": "urn:tessera:source:00000098-0000-4000-8000-000000000098",
+        "value": null,
+        "qualifier": "unknown"
+      },
+      "disclosure": "unknown"
+    },
+    {
+      "disclosure": "unknown",
+      "assertedAt": {
+        "sourceId": "urn:tessera:source:00000098-0000-4000-8000-000000000098",
+        "value": null,
+        "qualifier": "unknown"
+      },
+      "sourceId": "urn:tessera:source:00000099-0000-4000-8000-000000000099",
+      "scope": "whole-record",
+      "targetRevisionId": "urn:tessera:revision:00000777-0000-4000-8000-000000000777",
+      "action": "dispute",
+      "revisionId": "urn:tessera:revision:00000001-0000-4000-8000-000000000001",
+      "changeId": "urn:tessera:change:00000001-0000-4000-8000-000000000001",
+      "recordType": "change",
+      "schemaVersion": "1"
+    },
+    {
+      "schemaVersion": "1",
+      "recordType": "artifact",
+      "artifactId": "urn:tessera:source:00000098-0000-4000-8000-000000000098",
+      "revisionId": "urn:tessera:revision:00000777-0000-4000-8000-000000000777",
+      "scope": "whole-file",
+      "fingerprints": [
+        {
+          "algorithm": "sha-256",
+          "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        }
+      ],
+      "byteLength": 3,
+      "memberships": [],
+      "derivation": "unknown",
+      "derivedFrom": [],
+      "disclosureClassification": "unknown"
+    }
+  ]
+}

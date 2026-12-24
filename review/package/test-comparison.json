@@ -1,0 +1,67 @@
+{
+  "r4": {
+    "exit": 0,
+    "wallSeconds": 61.768871103879064,
+    "tap": {
+      "tests": 765,
+      "suites": 13,
+      "pass": 765,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 53347.633637
+    }
+  },
+  "candidate": {
+    "exit": 0,
+    "wallSeconds": 63.509434272069484,
+    "tap": {
+      "tests": 794,
+      "suites": 13,
+      "pass": 794,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 55325.970072
+    }
+  },
+  "nameComparison": {
+    "r4Tests": 765,
+    "candidateTests": 794,
+    "missingWithMultiplicity": {},
+    "addedWithMultiplicity": {
+      "permutations: diamondChain(1)": 1,
+      "permutations: diamondChain(2)": 1,
+      "permutations: diamondChain(4)": 1,
+      "permutations: diamondChain(6)": 1,
+      "permutations: diamondChain(8)": 1,
+      "permutations: diamondChain(12)": 1,
+      "permutations: interlocked(1)": 1,
+      "permutations: interlocked(2)": 1,
+      "permutations: interlocked(3)": 1,
+      "permutations: interlocked(4)": 1,
+      "permutations: interlocked(5)": 1,
+      "permutations: interlocked(6)": 1,
+      "permutations: interlocked(8)": 1,
+      "permutations: interlocked(2, 2)": 1,
+      "permutations: interlocked(4, 4)": 1,
+      "permutations: interlocked(6, 6)": 1,
+      "permutations: independent forks preserve the caller array": 1,
+      "permutations: generated lineage": 1,
+      "permutations: generated derivation": 1,
+      "permutations: single lineage heads and dangling predecessor": 1,
+      "permutations: derivation loop and optional fork": 1,
+      "permutations: duplicate revision competes with the root of a fork": 1,
+      "permutations: distinct heads tied on both revision and subject": 1,
+      "permutations: nested non-cycle findings survive exhaustion": 1,
+      "permutations: a missing nested property points to its containing instance": 1,
+      "budget: grouping work alone exhausts the budget and never accepts": 1,
+      "budget: shortcut95 exhausts the default during cycle explanation": 1,
+      "budget: lineage exhaustion rolls back a completed derivation cycle in a mixed set": 1,
+      "budget: omitted options, {} and { workLimit: undefined } select the same default": 1
+    },
+    "suiteNamesEqual": true
+  }
+}

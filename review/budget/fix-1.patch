@@ -1,0 +1,28 @@
+diff --git a/test/canonical-lineage-budget.test.mjs b/test/canonical-lineage-budget.test.mjs
+index 362893f..e9b3a8b 100644
+--- a/test/canonical-lineage-budget.test.mjs
++++ b/test/canonical-lineage-budget.test.mjs
+@@ -474,6 +474,23 @@ test("budget: grouping work alone exhausts the budget and never accepts", async
+   });
+ });
+ 
++test("budget: exact step costs cover every grouping charge", () => {
++  const pair = (n) => [2 * n + 1, 2 * n + 2];
++  const loops = (count) => range(count).flatMap((n) => [[pair(n)], [pair(n).toReversed()]]);
++  // Dropping any grouping charge, joining large groups under small ones or not compressing a path changes a cost.
++  // Two single heads: 4 union, 4 projection, 4 components, 2 members, 4 heads and parents, 2 projected heads,
++  // 4 roots, 2 joins, 2 first heads, 2 roots, 1 group, then 4 union and 4 traversal steps to explain the cycle.
++  const twoCycle = lineageSet([[[1, 2]], [[2, 1]]]);
++  // Equal groups join into a tree of depth two whose leaf is looked up again. Then a lone pair joins the large group.
++  const joined = lineageSet([...loops(5), ...[[0, 1], [2, 3], [1, 3], [3, 0], [4, 3], [3, 4]].map((ends) => ends.map(pair))]);
++  // Both heads of the fork have parents outside every cycle.
++  const outside = lineageSet([[[1, 2, 5, 6], [4, 3, 5, 6]], [[2, 1]], [[3, 4]]]);
++  for (const [name, set, cost] of [["two-cycle", twoCycle, 39], ["joined", joined, 626], ["outside", outside, 167]]) {
++    assert.deepEqual(validateRecordSet(set, { workLimit: cost }), validateRecordSet(set), `${name} needs more than ${cost}`);
++    assertExceeded(validateRecordSet(set, { workLimit: cost - 1 }), cost - 1);
++  }
++});
++
+ test("budget: shortcut95 exhausts the default during cycle explanation", async () => {
+   const { default: assertions } = await import("./support/canonical/shortcut95.json", { with: { type: "json" } });
+   const { checkLineage } = await import("../dist/contracts/canonical/lineage.js");

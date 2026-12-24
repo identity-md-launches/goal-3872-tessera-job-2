@@ -1,0 +1,34 @@
+{
+  "r4": {
+    "pairs": 600,
+    "inputsSha256": "a43d1fe1074bc5c037453d6a76a1e2a468e6833fb5a1665613c7d9762ae1fde8",
+    "goldenLiterals": [
+      "c9281b79044ce9cb",
+      "adb05e0c93c0078d",
+      "709c457914d081f4",
+      "4ee96d85eda642a6",
+      "5885367ec6249096",
+      "bea3c5e3d1b7040a",
+      "5b18b78c673f4d94",
+      "a7b54944c10ad2f3",
+      "f77338de61912129"
+    ]
+  },
+  "candidate": {
+    "pairs": 600,
+    "inputsSha256": "a43d1fe1074bc5c037453d6a76a1e2a468e6833fb5a1665613c7d9762ae1fde8",
+    "goldenLiterals": [
+      "c9281b79044ce9cb",
+      "adb05e0c93c0078d",
+      "709c457914d081f4",
+      "4ee96d85eda642a6",
+      "5885367ec6249096",
+      "bea3c5e3d1b7040a",
+      "5b18b78c673f4d94",
+      "a7b54944c10ad2f3",
+      "f77338de61912129"
+    ]
+  },
+  "exactOrderedInputsEqual": true,
+  "allNineGoldenLiteralsUnchanged": true
+}

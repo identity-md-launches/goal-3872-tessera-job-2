@@ -1,0 +1,4697 @@
+TAP version 13
+# Subtest: AC-1: reproducible install and build inputs
+    # Subtest: required scripts exist and every locked package resolves to a vendored file
+    ok 1 - required scripts exist and every locked package resolves to a vendored file
+      ---
+      duration_ms: 2.95059
+      type: 'test'
+      ...
+    1..1
+ok 1 - AC-1: reproducible install and build inputs
+  ---
+  duration_ms: 4.657906
+  type: 'suite'
+  ...
+# Subtest: AC-2: offline checks refuse outbound connections
+    # Subtest: the suite runs under the runner's guard and outbound TCP is refused
+    ok 1 - the suite runs under the runner's guard and outbound TCP is refused
+      ---
+      duration_ms: 2.386143
+      type: 'test'
+      ...
+    # Subtest: CLI subprocess launch settings carry the guard into children
+    ok 2 - CLI subprocess launch settings carry the guard into children
+      ---
+      duration_ms: 113.69132
+      type: 'test'
+      ...
+    1..2
+ok 2 - AC-2: offline checks refuse outbound connections
+  ---
+  duration_ms: 116.435118
+  type: 'suite'
+  ...
+# Subtest: AC-3: malformed references are invalid with exit 4
+    # Subtest: malformed fixtures/files/malformed.reference.json
+    ok 1 - malformed fixtures/files/malformed.reference.json
+      ---
+      duration_ms: 370.990392
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/cli/broken.txt
+    ok 2 - malformed fixtures/cli/broken.txt
+      ---
+      duration_ms: 433.988294
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/cli/null.json
+    ok 3 - malformed fixtures/cli/null.json
+      ---
+      duration_ms: 512.89163
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/acceptance/invalid-utf8.reference.json
+    ok 4 - malformed fixtures/acceptance/invalid-utf8.reference.json
+      ---
+      duration_ms: 467.079484
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/bad-hex.json
+    ok 5 - malformed fixtures/references/invalid/bad-hex.json
+      ---
+      duration_ms: 446.437654
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/missing-field.json
+    ok 6 - malformed fixtures/references/invalid/missing-field.json
+      ---
+      duration_ms: 530.010899
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/negative-length.json
+    ok 7 - malformed fixtures/references/invalid/negative-length.json
+      ---
+      duration_ms: 423.030154
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/odd-hex.json
+    ok 8 - malformed fixtures/references/invalid/odd-hex.json
+      ---
+      duration_ms: 354.371458
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/short-sha256.json
+    ok 9 - malformed fixtures/references/invalid/short-sha256.json
+      ---
+      duration_ms: 378.40849
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/unknown-fingerprint-property.json
+    ok 10 - malformed fixtures/references/invalid/unknown-fingerprint-property.json
+      ---
+      duration_ms: 344.507183
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/unknown-property.json
+    ok 11 - malformed fixtures/references/invalid/unknown-property.json
+      ---
+      duration_ms: 411.230761
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/unsafe-length.json
+    ok 12 - malformed fixtures/references/invalid/unsafe-length.json
+      ---
+      duration_ms: 395.119837
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/wrong-type.json
+    ok 13 - malformed fixtures/references/invalid/wrong-type.json
+      ---
+      duration_ms: 327.027584
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/wrong-version.json
+    ok 14 - malformed fixtures/references/invalid/wrong-version.json
+      ---
+      duration_ms: 288.93508
+      type: 'test'
+      ...
+    1..14
+ok 3 - AC-3: malformed references are invalid with exit 4
+  ---
+  duration_ms: 5688.382458
+  type: 'suite'
+  ...
+# Subtest: AC-4: matching original bytes exit 0
+    # Subtest: original abc
+    ok 1 - original abc
+      ---
+      duration_ms: 385.116161
+      type: 'test'
+      ...
+    # Subtest: empty original
+    ok 2 - empty original
+      ---
+      duration_ms: 417.389295
+      type: 'test'
+      ...
+    # Subtest: original binary bytes
+    ok 3 - original binary bytes
+      ---
+      duration_ms: 390.094362
+      type: 'test'
+      ...
+    1..3
+ok 4 - AC-4: matching original bytes exit 0
+  ---
+  duration_ms: 1193.065571
+  type: 'suite'
+  ...
+# Subtest: AC-5: modified or excess bytes mismatch with exit 1
+    # Subtest: modified abc
+    ok 1 - modified abc
+      ---
+      duration_ms: 401.914993
+      type: 'test'
+      ...
+    # Subtest: modified binary byte
+    ok 2 - modified binary byte
+      ---
+      duration_ms: 360.710921
+      type: 'test'
+      ...
+    # Subtest: appended byte
+    ok 3 - appended byte
+      ---
+      duration_ms: 414.591157
+      type: 'test'
+      ...
+    # Subtest: overrun despite equal digest
+    ok 4 - overrun despite equal digest
+      ---
+      duration_ms: 467.819723
+      type: 'test'
+      ...
+    # Subtest: nonempty file against empty reference
+    ok 5 - nonempty file against empty reference
+      ---
+      duration_ms: 352.719826
+      type: 'test'
+      ...
+    1..5
+ok 5 - AC-5: modified or excess bytes mismatch with exit 1
+  ---
+  duration_ms: 1998.327669
+  type: 'suite'
+  ...
+# Subtest: AC-6: truncated input is partial with exit 2, never match
+    # Subtest: truncated abc
+    ok 1 - truncated abc
+      ---
+      duration_ms: 358.234538
+      type: 'test'
+      ...
+    # Subtest: truncated binary bytes
+    ok 2 - truncated binary bytes
+      ---
+      duration_ms: 328.960285
+      type: 'test'
+      ...
+    # Subtest: empty prefix of nonempty file
+    ok 3 - empty prefix of nonempty file
+      ---
+      duration_ms: 381.389559
+      type: 'test'
+      ...
+    # Subtest: truncated despite equal digest
+    ok 4 - truncated despite equal digest
+      ---
+      duration_ms: 343.779518
+      type: 'test'
+      ...
+    1..4
+ok 6 - AC-6: truncated input is partial with exit 2, never match
+  ---
+  duration_ms: 1412.878818
+  type: 'suite'
+  ...
+# Subtest: AC-7: absent references and unsupported algorithms are unverifiable with exit 3
+    # Subtest: omitted reference
+    ok 1 - omitted reference
+      ---
+      duration_ms: 318.167283
+      type: 'test'
+      ...
+    # Subtest: missing reference path
+    ok 2 - missing reference path
+      ---
+      duration_ms: 333.734432
+      type: 'test'
+      ...
+    # Subtest: missing reference and file
+    ok 3 - missing reference and file
+      ---
+      duration_ms: 371.020643
+      type: 'test'
+      ...
+    # Subtest: unsupported sha-512
+    ok 4 - unsupported sha-512
+      ---
+      duration_ms: 353.401612
+      type: 'test'
+      ...
+    # Subtest: algorithm alias with equal digest
+    ok 5 - algorithm alias with equal digest
+      ---
+      duration_ms: 382.164149
+      type: 'test'
+      ...
+    # Subtest: uppercase algorithm with equal digest
+    ok 6 - uppercase algorithm with equal digest
+      ---
+      duration_ms: 368.073702
+      type: 'test'
+      ...
+    # Subtest: unsupported algorithm with equal digest
+    ok 7 - unsupported algorithm with equal digest
+      ---
+      duration_ms: 332.915148
+      type: 'test'
+      ...
+    # Subtest: unsupported algorithm and missing file
+    ok 8 - unsupported algorithm and missing file
+      ---
+      duration_ms: 374.172935
+      type: 'test'
+      ...
+    1..8
+ok 7 - AC-7: absent references and unsupported algorithms are unverifiable with exit 3
+  ---
+  duration_ms: 2834.86411
+  type: 'suite'
+  ...
+# Subtest: AC-8: scope mismatches are invalid with exit 4 before artifact I/O
+    # Subtest: the I/O observer detects an attempted artifact read
+    ok 1 - the I/O observer detects an attempted artifact read
+      ---
+      duration_ms: 297.339263
+      type: 'test'
+      ...
+    # Subtest: reference scope differs
+    ok 2 - reference scope differs
+      ---
+      duration_ms: 354.92191
+      type: 'test'
+      ...
+    # Subtest: requested scope differs
+    ok 3 - requested scope differs
+      ---
+      duration_ms: 309.145217
+      type: 'test'
+      ...
+    # Subtest: equal unsupported scopes
+    ok 4 - equal unsupported scopes
+      ---
+      duration_ms: 289.94897
+      type: 'test'
+      ...
+    # Subtest: scope mismatch and missing file
+    ok 5 - scope mismatch and missing file
+      ---
+      duration_ms: 283.173934
+      type: 'test'
+      ...
+    1..5
+ok 8 - AC-8: scope mismatches are invalid with exit 4 before artifact I/O
+  ---
+  duration_ms: 1535.203157
+  type: 'suite'
+  ...
+# Subtest: AC-9: artifact identity is separate from byte equivalence and location
+    # Subtest: equal bytes retain distinct IDs; an unchanged ID cannot make changed bytes match
+    ok 1 - equal bytes retain distinct IDs; an unchanged ID cannot make changed bytes match
+      ---
+      duration_ms: 805.228075
+      type: 'test'
+      ...
+    1..1
+ok 9 - AC-9: artifact identity is separate from byte equivalence and location
+  ---
+  duration_ms: 805.615529
+  type: 'suite'
+  ...
+# Subtest: AC-10: human and JSON reports carry identical semantics
+    # Subtest: original abc
+    ok 1 - original abc
+      ---
+      duration_ms: 497.940718
+      type: 'test'
+      ...
+    # Subtest: empty original
+    ok 2 - empty original
+      ---
+      duration_ms: 549.690351
+      type: 'test'
+      ...
+    # Subtest: original binary bytes
+    ok 3 - original binary bytes
+      ---
+      duration_ms: 591.027444
+      type: 'test'
+      ...
+    # Subtest: second artifact identity
+    ok 4 - second artifact identity
+      ---
+      duration_ms: 495.61728
+      type: 'test'
+      ...
+    # Subtest: quoted opaque identity
+    ok 5 - quoted opaque identity
+      ---
+      duration_ms: 489.225313
+      type: 'test'
+      ...
+    # Subtest: numeric opaque identity
+    ok 6 - numeric opaque identity
+      ---
+      duration_ms: 485.454614
+      type: 'test'
+      ...
+    # Subtest: literal null identity
+    ok 7 - literal null identity
+      ---
+      duration_ms: 504.108619
+      type: 'test'
+      ...
+    # Subtest: modified abc
+    ok 8 - modified abc
+      ---
+      duration_ms: 520.997325
+      type: 'test'
+      ...
+    # Subtest: modified binary byte
+    ok 9 - modified binary byte
+      ---
+      duration_ms: 524.89605
+      type: 'test'
+      ...
+    # Subtest: appended byte
+    ok 10 - appended byte
+      ---
+      duration_ms: 493.026733
+      type: 'test'
+      ...
+    # Subtest: overrun despite equal digest
+    ok 11 - overrun despite equal digest
+      ---
+      duration_ms: 448.444879
+      type: 'test'
+      ...
+    # Subtest: nonempty file against empty reference
+    ok 12 - nonempty file against empty reference
+      ---
+      duration_ms: 456.892298
+      type: 'test'
+      ...
+    # Subtest: truncated abc
+    ok 13 - truncated abc
+      ---
+      duration_ms: 495.85523
+      type: 'test'
+      ...
+    # Subtest: truncated binary bytes
+    ok 14 - truncated binary bytes
+      ---
+      duration_ms: 486.204765
+      type: 'test'
+      ...
+    # Subtest: empty prefix of nonempty file
+    ok 15 - empty prefix of nonempty file
+      ---
+      duration_ms: 518.302806
+      type: 'test'
+      ...
+    # Subtest: truncated despite equal digest
+    ok 16 - truncated despite equal digest
+      ---
+      duration_ms: 472.800351
+      type: 'test'
+      ...
+    # Subtest: omitted reference
+    ok 17 - omitted reference
+      ---
+      duration_ms: 482.649221
+      type: 'test'
+      ...
+    # Subtest: missing reference path
+    ok 18 - missing reference path
+      ---
+      duration_ms: 456.749695
+      type: 'test'
+      ...
+    # Subtest: missing reference and file
+    ok 19 - missing reference and file
+      ---
+      duration_ms: 442.740118
+      type: 'test'
+      ...
+    # Subtest: unsupported sha-512
+    ok 20 - unsupported sha-512
+      ---
+      duration_ms: 450.310208
+      type: 'test'
+      ...
+    # Subtest: algorithm alias with equal digest
+    ok 21 - algorithm alias with equal digest
+      ---
+      duration_ms: 471.026859
+      type: 'test'
+      ...
+    # Subtest: uppercase algorithm with equal digest
+    ok 22 - uppercase algorithm with equal digest
+      ---
+      duration_ms: 434.562617
+      type: 'test'
+      ...
+    # Subtest: unsupported algorithm with equal digest
+    ok 23 - unsupported algorithm with equal digest
+      ---
+      duration_ms: 458.26865
+      type: 'test'
+      ...
+    # Subtest: unsupported algorithm and missing file
+    ok 24 - unsupported algorithm and missing file
+      ---
+      duration_ms: 505.524195
+      type: 'test'
+      ...
+    # Subtest: reference scope differs
+    ok 25 - reference scope differs
+      ---
+      duration_ms: 469.393241
+      type: 'test'
+      ...
+    # Subtest: requested scope differs
+    ok 26 - requested scope differs
+      ---
+      duration_ms: 476.993773
+      type: 'test'
+      ...
+    # Subtest: equal unsupported scopes
+    ok 27 - equal unsupported scopes
+      ---
+      duration_ms: 452.224858
+      type: 'test'
+      ...
+    # Subtest: scope mismatch and missing file
+    ok 28 - scope mismatch and missing file
+      ---
+      duration_ms: 477.138793
+      type: 'test'
+      ...
+    # Subtest: missing artifact
+    ok 29 - missing artifact
+      ---
+      duration_ms: 428.913819
+      type: 'test'
+      ...
+    # Subtest: reference is a directory
+    ok 30 - reference is a directory
+      ---
+      duration_ms: 455.420299
+      type: 'test'
+      ...
+    # Subtest: missing file flag
+    ok 31 - missing file flag
+      ---
+      duration_ms: 470.292552
+      type: 'test'
+      ...
+    # Subtest: unknown flag
+    ok 32 - unknown flag
+      ---
+      duration_ms: 456.5966
+      type: 'test'
+      ...
+    # Subtest: repeated file flag
+    ok 33 - repeated file flag
+      ---
+      duration_ms: 494.822341
+      type: 'test'
+      ...
+    # Subtest: missing flag value
+    ok 34 - missing flag value
+      ---
+      duration_ms: 460.069176
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/files/malformed.reference.json
+    ok 35 - malformed fixtures/files/malformed.reference.json
+      ---
+      duration_ms: 467.852988
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/cli/broken.txt
+    ok 36 - malformed fixtures/cli/broken.txt
+      ---
+      duration_ms: 488.627796
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/cli/null.json
+    ok 37 - malformed fixtures/cli/null.json
+      ---
+      duration_ms: 430.99795
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/acceptance/invalid-utf8.reference.json
+    ok 38 - malformed fixtures/acceptance/invalid-utf8.reference.json
+      ---
+      duration_ms: 460.441426
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/bad-hex.json
+    ok 39 - malformed fixtures/references/invalid/bad-hex.json
+      ---
+      duration_ms: 442.012559
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/missing-field.json
+    ok 40 - malformed fixtures/references/invalid/missing-field.json
+      ---
+      duration_ms: 447.997022
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/negative-length.json
+    ok 41 - malformed fixtures/references/invalid/negative-length.json
+      ---
+      duration_ms: 484.604412
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/odd-hex.json
+    ok 42 - malformed fixtures/references/invalid/odd-hex.json
+      ---
+      duration_ms: 486.540596
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/short-sha256.json
+    ok 43 - malformed fixtures/references/invalid/short-sha256.json
+      ---
+      duration_ms: 492.327247
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/unknown-fingerprint-property.json
+    ok 44 - malformed fixtures/references/invalid/unknown-fingerprint-property.json
+      ---
+      duration_ms: 473.504341
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/unknown-property.json
+    ok 45 - malformed fixtures/references/invalid/unknown-property.json
+      ---
+      duration_ms: 470.817136
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/unsafe-length.json
+    ok 46 - malformed fixtures/references/invalid/unsafe-length.json
+      ---
+      duration_ms: 443.34584
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/wrong-type.json
+    ok 47 - malformed fixtures/references/invalid/wrong-type.json
+      ---
+      duration_ms: 457.64618
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/wrong-version.json
+    ok 48 - malformed fixtures/references/invalid/wrong-version.json
+      ---
+      duration_ms: 453.102484
+      type: 'test'
+      ...
+    1..48
+ok 10 - AC-10: human and JSON reports carry identical semantics
+  ---
+  duration_ms: 22879.839789
+  type: 'suite'
+  ...
+# Subtest: AC-11: every fixture has its specified exit code; only a match exits 0
+    # Subtest: the fixture matrix covers every outcome and every added data fixture
+    ok 1 - the fixture matrix covers every outcome and every added data fixture
+      ---
+      duration_ms: 1.577059
+      type: 'test'
+      ...
+    # Subtest: original abc
+    ok 2 - original abc
+      ---
+      duration_ms: 283.232231
+      type: 'test'
+      ...
+    # Subtest: empty original
+    ok 3 - empty original
+      ---
+      duration_ms: 261.372468
+      type: 'test'
+      ...
+    # Subtest: original binary bytes
+    ok 4 - original binary bytes
+      ---
+      duration_ms: 249.641431
+      type: 'test'
+      ...
+    # Subtest: second artifact identity
+    ok 5 - second artifact identity
+      ---
+      duration_ms: 249.599128
+      type: 'test'
+      ...
+    # Subtest: quoted opaque identity
+    ok 6 - quoted opaque identity
+      ---
+      duration_ms: 240.707059
+      type: 'test'
+      ...
+    # Subtest: numeric opaque identity
+    ok 7 - numeric opaque identity
+      ---
+      duration_ms: 232.392062
+      type: 'test'
+      ...
+    # Subtest: literal null identity
+    ok 8 - literal null identity
+      ---
+      duration_ms: 223.548977
+      type: 'test'
+      ...
+    # Subtest: modified abc
+    ok 9 - modified abc
+      ---
+      duration_ms: 223.75897
+      type: 'test'
+      ...
+    # Subtest: modified binary byte
+    ok 10 - modified binary byte
+      ---
+      duration_ms: 232.202893
+      type: 'test'
+      ...
+    # Subtest: appended byte
+    ok 11 - appended byte
+      ---
+      duration_ms: 232.274233
+      type: 'test'
+      ...
+    # Subtest: overrun despite equal digest
+    ok 12 - overrun despite equal digest
+      ---
+      duration_ms: 230.824413
+      type: 'test'
+      ...
+    # Subtest: nonempty file against empty reference
+    ok 13 - nonempty file against empty reference
+      ---
+      duration_ms: 218.684143
+      type: 'test'
+      ...
+    # Subtest: truncated abc
+    ok 14 - truncated abc
+      ---
+      duration_ms: 229.058952
+      type: 'test'
+      ...
+    # Subtest: truncated binary bytes
+    ok 15 - truncated binary bytes
+      ---
+      duration_ms: 243.112721
+      type: 'test'
+      ...
+    # Subtest: empty prefix of nonempty file
+    ok 16 - empty prefix of nonempty file
+      ---
+      duration_ms: 242.735954
+      type: 'test'
+      ...
+    # Subtest: truncated despite equal digest
+    ok 17 - truncated despite equal digest
+      ---
+      duration_ms: 228.165318
+      type: 'test'
+      ...
+    # Subtest: omitted reference
+    ok 18 - omitted reference
+      ---
+      duration_ms: 218.210348
+      type: 'test'
+      ...
+    # Subtest: missing reference path
+    ok 19 - missing reference path
+      ---
+      duration_ms: 219.675924
+      type: 'test'
+      ...
+    # Subtest: missing reference and file
+    ok 20 - missing reference and file
+      ---
+      duration_ms: 215.606239
+      type: 'test'
+      ...
+    # Subtest: unsupported sha-512
+    ok 21 - unsupported sha-512
+      ---
+      duration_ms: 213.581619
+      type: 'test'
+      ...
+    # Subtest: algorithm alias with equal digest
+    ok 22 - algorithm alias with equal digest
+      ---
+      duration_ms: 230.155302
+      type: 'test'
+      ...
+    # Subtest: uppercase algorithm with equal digest
+    ok 23 - uppercase algorithm with equal digest
+      ---
+      duration_ms: 245.125689
+      type: 'test'
+      ...
+    # Subtest: unsupported algorithm with equal digest
+    ok 24 - unsupported algorithm with equal digest
+      ---
+      duration_ms: 222.728334
+      type: 'test'
+      ...
+    # Subtest: unsupported algorithm and missing file
+    ok 25 - unsupported algorithm and missing file
+      ---
+      duration_ms: 232.957539
+      type: 'test'
+      ...
+    # Subtest: reference scope differs
+    ok 26 - reference scope differs
+      ---
+      duration_ms: 229.397023
+      type: 'test'
+      ...
+    # Subtest: requested scope differs
+    ok 27 - requested scope differs
+      ---
+      duration_ms: 233.14903
+      type: 'test'
+      ...
+    # Subtest: equal unsupported scopes
+    ok 28 - equal unsupported scopes
+      ---
+      duration_ms: 234.797195
+      type: 'test'
+      ...
+    # Subtest: scope mismatch and missing file
+    ok 29 - scope mismatch and missing file
+      ---
+      duration_ms: 224.398321
+      type: 'test'
+      ...
+    # Subtest: missing artifact
+    ok 30 - missing artifact
+      ---
+      duration_ms: 218.494787
+      type: 'test'
+      ...
+    # Subtest: reference is a directory
+    ok 31 - reference is a directory
+      ---
+      duration_ms: 221.142317
+      type: 'test'
+      ...
+    # Subtest: missing file flag
+    ok 32 - missing file flag
+      ---
+      duration_ms: 214.516337
+      type: 'test'
+      ...
+    # Subtest: unknown flag
+    ok 33 - unknown flag
+      ---
+      duration_ms: 232.675564
+      type: 'test'
+      ...
+    # Subtest: repeated file flag
+    ok 34 - repeated file flag
+      ---
+      duration_ms: 240.804704
+      type: 'test'
+      ...
+    # Subtest: missing flag value
+    ok 35 - missing flag value
+      ---
+      duration_ms: 262.042448
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/files/malformed.reference.json
+    ok 36 - malformed fixtures/files/malformed.reference.json
+      ---
+      duration_ms: 248.459789
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/cli/broken.txt
+    ok 37 - malformed fixtures/cli/broken.txt
+      ---
+      duration_ms: 233.172538
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/cli/null.json
+    ok 38 - malformed fixtures/cli/null.json
+      ---
+      duration_ms: 241.346942
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/acceptance/invalid-utf8.reference.json
+    ok 39 - malformed fixtures/acceptance/invalid-utf8.reference.json
+      ---
+      duration_ms: 222.709727
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/bad-hex.json
+    ok 40 - malformed fixtures/references/invalid/bad-hex.json
+      ---
+      duration_ms: 222.556822
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/missing-field.json
+    ok 41 - malformed fixtures/references/invalid/missing-field.json
+      ---
+      duration_ms: 246.662317
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/negative-length.json
+    ok 42 - malformed fixtures/references/invalid/negative-length.json
+      ---
+      duration_ms: 281.899358
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/odd-hex.json
+    ok 43 - malformed fixtures/references/invalid/odd-hex.json
+      ---
+      duration_ms: 240.666808
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/short-sha256.json
+    ok 44 - malformed fixtures/references/invalid/short-sha256.json
+      ---
+      duration_ms: 228.31175
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/unknown-fingerprint-property.json
+    ok 45 - malformed fixtures/references/invalid/unknown-fingerprint-property.json
+      ---
+      duration_ms: 234.569781
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/unknown-property.json
+    ok 46 - malformed fixtures/references/invalid/unknown-property.json
+      ---
+      duration_ms: 251.312473
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/unsafe-length.json
+    ok 47 - malformed fixtures/references/invalid/unsafe-length.json
+      ---
+      duration_ms: 260.886176
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/wrong-type.json
+    ok 48 - malformed fixtures/references/invalid/wrong-type.json
+      ---
+      duration_ms: 252.198986
+      type: 'test'
+      ...
+    # Subtest: malformed fixtures/references/invalid/wrong-version.json
+    ok 49 - malformed fixtures/references/invalid/wrong-version.json
+      ---
+      duration_ms: 238.612055
+      type: 'test'
+      ...
+    1..49
+ok 11 - AC-11: every fixture has its specified exit code; only a match exits 0
+  ---
+  duration_ms: 11340.852225
+  type: 'suite'
+  ...
+# Subtest: AC-12: a generated 32 MiB artifact matches under a 32 MiB child heap cap
+    # Subtest: stream the generated bytes through the built CLI
+    ok 1 - stream the generated bytes through the built CLI
+      ---
+      duration_ms: 635.407891
+      type: 'test'
+      ...
+    1..1
+ok 12 - AC-12: a generated 32 MiB artifact matches under a 32 MiB child heap cap
+  ---
+  duration_ms: 635.602028
+  type: 'suite'
+  ...
+# Subtest: AC-13: help documents the complete exit vocabulary
+    # Subtest: --help lists all six outcome/code pairs
+    ok 1 - --help lists all six outcome/code pairs
+      ---
+      duration_ms: 245.58931
+      type: 'test'
+      ...
+    1..1
+ok 13 - AC-13: help documents the complete exit vocabulary
+  ---
+  duration_ms: 245.775728
+  type: 'suite'
+  ...
+# Subtest: AC-3: reject numeric rounding before artifact I/O
+ok 14 - AC-3: reject numeric rounding before artifact I/O
+  ---
+  duration_ms: 1231.29922
+  type: 'test'
+  ...
+# Subtest: AC-3: integer values allow decimal and exponent notation
+ok 15 - AC-3: integer values allow decimal and exponent notation
+  ---
+  duration_ms: 1027.217639
+  type: 'test'
+  ...
+# Subtest: every valid occurrence and transformation fixture validates; no fixture is unclassified
+ok 16 - every valid occurrence and transformation fixture validates; no fixture is unclassified
+  ---
+  duration_ms: 14.171861
+  type: 'test'
+  ...
+# Subtest: occurrence invalid fixtures are rejected for the stated reason
+ok 17 - occurrence invalid fixtures are rejected for the stated reason
+  ---
+  duration_ms: 4.767656
+  type: 'test'
+  ...
+# Subtest: transformation invalid fixtures are rejected for the stated reason
+ok 18 - transformation invalid fixtures are rejected for the stated reason
+  ---
+  duration_ms: 3.734231
+  type: 'test'
+  ...
+# Subtest: repeated acquisition keys stay distinct occurrences with conflicting observations
+ok 19 - repeated acquisition keys stay distinct occurrences with conflicting observations
+  ---
+  duration_ms: 0.730365
+  type: 'test'
+  ...
+# Subtest: partial capture keeps extent partial with a stated scope and explicit gaps
+ok 20 - partial capture keeps extent partial with a stated scope and explicit gaps
+  ---
+  duration_ms: 0.572608
+  type: 'test'
+  ...
+# Subtest: unknown time has null value; the inferred status is an event status, not verification
+ok 21 - unknown time has null value; the inferred status is an event status, not verification
+  ---
+  duration_ms: 2.573387
+  type: 'test'
+  ...
+# Subtest: unresolved transformation inputs are accepted only with a reason and no inferred pin
+ok 22 - unresolved transformation inputs are accepted only with a reason and no inferred pin
+  ---
+  duration_ms: 0.550789
+  type: 'test'
+  ...
+# Subtest: reconstruction is labeled reconstructed and never represented as the original
+ok 23 - reconstruction is labeled reconstructed and never represented as the original
+  ---
+  duration_ms: 0.512507
+  type: 'test'
+  ...
+# Subtest: self-output is rejected by artifactId or revision; a distinct output is accepted
+ok 24 - self-output is rejected by artifactId or revision; a distinct output is accepted
+  ---
+  duration_ms: 0.802352
+  type: 'test'
+  ...
+# Subtest: malformed pins are rejected: blank opaque artifactId, non-UUIDv4 revision
+ok 25 - malformed pins are rejected: blank opaque artifactId, non-UUIDv4 revision
+  ---
+  duration_ms: 0.802182
+  type: 'test'
+  ...
+# Subtest: occurrence pins and time are validated; a complete extent needs no scope qualifier beyond observedScope
+ok 26 - occurrence pins and time are validated; a complete extent needs no scope qualifier beyond observedScope
+  ---
+  duration_ms: 0.588742
+  type: 'test'
+  ...
+# Subtest: validators never change the input value
+ok 27 - validators never change the input value
+  ---
+  duration_ms: 0.699393
+  type: 'test'
+  ...
+# Subtest: parse functions throw ArtifactEventValidationError naming the contract
+ok 28 - parse functions throw ArtifactEventValidationError naming the contract
+  ---
+  duration_ms: 1.145781
+  type: 'test'
+  ...
+# Subtest: the shared $defs blocks of the two schemas are identical
+ok 29 - the shared $defs blocks of the two schemas are identical
+  ---
+  duration_ms: 0.654197
+  type: 'test'
+  ...
+# Subtest: both schemas are closed and verified is excluded from event attribution
+ok 30 - both schemas are closed and verified is excluded from event attribution
+  ---
+  duration_ms: 0.473607
+  type: 'test'
+  ...
+# Subtest: a transformation fixture is not an occurrence and the reverse
+ok 31 - a transformation fixture is not an occurrence and the reverse
+  ---
+  duration_ms: 0.625991
+  type: 'test'
+  ...
+# Subtest: observed digests require whole lowercase hex bytes and exactly 32 bytes for sha-256
+ok 32 - observed digests require whole lowercase hex bytes and exactly 32 bytes for sha-256
+  ---
+  duration_ms: 65.146837
+  type: 'test'
+  ...
+# Subtest: transformation evidence cites unique external IDs without changing pins or attribution
+ok 33 - transformation evidence cites unique external IDs without changing pins or attribution
+  ---
+  duration_ms: 123.408373
+  type: 'test'
+  ...
+# Subtest: both event schemas and validators require null time exactly for unknown
+ok 34 - both event schemas and validators require null time exactly for unknown
+  ---
+  duration_ms: 96.588193
+  type: 'test'
+  ...
+# Subtest: EventTime narrows by qualifier in the built TypeScript declarations
+ok 35 - EventTime narrows by qualifier in the built TypeScript declarations
+  ---
+  duration_ms: 3672.333958
+  type: 'test'
+  ...
+# Subtest: accepts independently attributable, append-preserving corrections, disputes and supersessions
+ok 36 - accepts independently attributable, append-preserving corrections, disputes and supersessions
+  ---
+  duration_ms: 6.10914
+  type: 'test'
+  ...
+# Subtest: a dispute without grounds remains a valid challenge, not an inferred false claim
+ok 37 - a dispute without grounds remains a valid challenge, not an inferred false claim
+  ---
+  duration_ms: 0.449289
+  type: 'test'
+  ...
+# Subtest: requires a reason for every non-dispute action
+ok 38 - requires a reason for every non-dispute action
+  ---
+  duration_ms: 1.90468
+  type: 'test'
+  ...
+# Subtest: supersession identifies a replacement and purpose; dispute and withdrawal cannot
+ok 39 - supersession identifies a replacement and purpose; dispute and withdrawal cannot
+  ---
+  duration_ms: 1.066138
+  type: 'test'
+  ...
+# Subtest: time null is valid if and only if qualified unknown
+ok 40 - time null is valid if and only if qualified unknown
+  ---
+  duration_ms: 0.630558
+  type: 'test'
+  ...
+# Subtest: validates exact revision/source reference shapes without resolving them
+ok 41 - validates exact revision/source reference shapes without resolving them
+  ---
+  duration_ms: 0.992056
+  type: 'test'
+  ...
+# Subtest: accepts only whole-record or unique, RFC 6901 escaped pointer scopes
+ok 42 - accepts only whole-record or unique, RFC 6901 escaped pointer scopes
+  ---
+  duration_ms: 7.922001
+  type: 'test'
+  ...
+# Subtest: rejects predecessor links and direct self-targets
+ok 43 - rejects predecessor links and direct self-targets
+  ---
+  duration_ms: 1.011192
+  type: 'test'
+  ...
+# Subtest: validates linked changes independently
+ok 44 - validates linked changes independently
+  ---
+  duration_ms: 0.923985
+  type: 'test'
+  ...
+# Subtest: keeps a groundless dispute linked to the exact earlier correction
+ok 45 - keeps a groundless dispute linked to the exact earlier correction
+  ---
+  duration_ms: 0.966612
+  type: 'test'
+  ...
+# Subtest: resolves non-root pointers through own JSON properties, including null leaves
+ok 46 - resolves non-root pointers through own JSON properties, including null leaves
+  ---
+  duration_ms: 0.602201
+  type: 'test'
+  ...
+# Subtest: requires canonical, in-bounds own array indices
+ok 47 - requires canonical, in-bounds own array indices
+  ---
+  duration_ms: 0.243737
+  type: 'test'
+  ...
+# Subtest: requires independent issuer and time attribution and limits purpose to supersession
+ok 48 - requires independent issuer and time attribution and limits purpose to supersession
+  ---
+  duration_ms: 2.044311
+  type: 'test'
+  ...
+# Subtest: published types narrow by action and time qualifier
+ok 49 - published types narrow by action and time qualifier
+  ---
+  duration_ms: 3067.516004
+  type: 'test'
+  ...
+# Subtest: Job 1 fixtures/references/valid is judged as before and decodes the same
+ok 50 - Job 1 fixtures/references/valid is judged as before and decodes the same
+  ---
+  duration_ms: 6.284797
+  type: 'test'
+  ...
+# Subtest: Job 1 fixtures/references/invalid is judged as before and decodes the same
+ok 51 - Job 1 fixtures/references/invalid is judged as before and decodes the same
+  ---
+  duration_ms: 2.411958
+  type: 'test'
+  ...
+# Subtest: Job 1 fixtures/references/results/valid is judged as before and decodes the same
+ok 52 - Job 1 fixtures/references/results/valid is judged as before and decodes the same
+  ---
+  duration_ms: 5.459059
+  type: 'test'
+  ...
+# Subtest: Job 1 fixtures/references/results/invalid is judged as before and decodes the same
+ok 53 - Job 1 fixtures/references/results/invalid is judged as before and decodes the same
+  ---
+  duration_ms: 3.180256
+  type: 'test'
+  ...
+# Subtest: Job 1 reference empty-file.json is recovered exactly from an artifact record
+ok 54 - Job 1 reference empty-file.json is recovered exactly from an artifact record
+  ---
+  duration_ms: 4.718016
+  type: 'test'
+  ...
+# Subtest: Job 1 reference other-scope.json is recovered exactly from an artifact record
+ok 55 - Job 1 reference other-scope.json is recovered exactly from an artifact record
+  ---
+  duration_ms: 0.444585
+  type: 'test'
+  ...
+# Subtest: Job 1 reference same-bytes-distinct-identity.json is recovered exactly from an artifact record
+ok 56 - Job 1 reference same-bytes-distinct-identity.json is recovered exactly from an artifact record
+  ---
+  duration_ms: 3.218597
+  type: 'test'
+  ...
+# Subtest: Job 1 reference sha256-abc.json is recovered exactly from an artifact record
+ok 57 - Job 1 reference sha256-abc.json is recovered exactly from an artifact record
+  ---
+  duration_ms: 0.374298
+  type: 'test'
+  ...
+# Subtest: Job 1 reference unsupported-algorithm.json is recovered exactly from an artifact record
+ok 58 - Job 1 reference unsupported-algorithm.json is recovered exactly from an artifact record
+  ---
+  duration_ms: 0.332016
+  type: 'test'
+  ...
+# Subtest: projection selects one exact algorithm and carries no record-only fields
+ok 59 - projection selects one exact algorithm and carries no record-only fields
+  ---
+  duration_ms: 2.792963
+  type: 'test'
+  ...
+# Subtest: projection refuses an unknown length and an invalid record
+ok 60 - projection refuses an unknown length and an invalid record
+  ---
+  duration_ms: 3.4385
+  type: 'test'
+  ...
+# Subtest: every Job 1 result about the record is accepted, whatever its outcome
+ok 61 - every Job 1 result about the record is accepted, whatever its outcome
+  ---
+  duration_ms: 2.619603
+  type: 'test'
+  ...
+# Subtest: a result about anything but the record's own assertion is rejected
+ok 62 - a result about anything but the record's own assertion is rejected
+  ---
+  duration_ms: 1.518478
+  type: 'test'
+  ...
+# Subtest: a result cannot supply a length the record does not know
+ok 63 - a result cannot supply a length the record does not know
+  ---
+  duration_ms: 0.409739
+  type: 'test'
+  ...
+# Subtest: Job 1's validator decides first, with its own errors
+ok 64 - Job 1's validator decides first, with its own errors
+  ---
+  duration_ms: 4.662222
+  type: 'test'
+  ...
+# Subtest: equal bytes under another artifactId do not share a finding
+ok 65 - equal bytes under another artifactId do not share a finding
+  ---
+  duration_ms: 0.605421
+  type: 'test'
+  ...
+# Subtest: versions use exactly one model ID or the explicit unresolved literal
+ok 66 - versions use exactly one model ID or the explicit unresolved literal
+  ---
+  duration_ms: 15.926612
+  type: 'test'
+  ...
+# Subtest: a single version identity cannot resolve to two different models across revisions
+ok 67 - a single version identity cannot resolve to two different models across revisions
+  ---
+  duration_ms: 0.477386
+  type: 'test'
+  ...
+# Subtest: sources can disagree on a shared membership and on a parent, independently of identical bytes
+ok 68 - sources can disagree on a shared membership and on a parent, independently of identical bytes
+  ---
+  duration_ms: 7.568184
+  type: 'test'
+  ...
+# Subtest: derivation cardinality, acquisition references and disclosure survive serialization
+ok 69 - derivation cardinality, acquisition references and disclosure survive serialization
+  ---
+  duration_ms: 9.047735
+  type: 'test'
+  ...
+# Subtest: schema and validator reject malformed metadata and unattributed or untyped edges
+ok 70 - schema and validator reject malformed metadata and unattributed or untyped edges
+  ---
+  duration_ms: 4.597923
+  type: 'test'
+  ...
+# Subtest: every edge and acquisition resolves its own source and typed target
+ok 71 - every edge and acquisition resolves its own source and typed target
+  ---
+  duration_ms: 6.972594
+  type: 'test'
+  ...
+# Subtest: derivation checks exact opaque IDs, forks, joins and cycles across revisions
+ok 72 - derivation checks exact opaque IDs, forks, joins and cycles across revisions
+  ---
+  duration_ms: 1.478042
+  type: 'test'
+  ...
+# Subtest: deep derivation chains and long cycles do not depend on the JS call stack
+ok 73 - deep derivation chains and long cycles do not depend on the JS call stack
+  ---
+  duration_ms: 518.228723
+  type: 'test'
+  ...
+# Subtest: scope: one source's loop over current revisions is rejected
+ok 74 - scope: one source's loop over current revisions is rejected
+  ---
+  duration_ms: 18.423207
+  type: 'test'
+  ...
+# Subtest: attribution: a loop pooled from independent sources is kept
+ok 75 - attribution: a loop pooled from independent sources is kept
+  ---
+  duration_ms: 9.982008
+  type: 'test'
+  ...
+# Subtest: attribution: another source neither hides nor joins one source's own loop
+ok 76 - attribution: another source neither hides nor joins one source's own loop
+  ---
+  duration_ms: 2.006183
+  type: 'test'
+  ...
+# Subtest: status: a loop needing a disputed edge is kept
+ok 77 - status: a loop needing a disputed edge is kept
+  ---
+  duration_ms: 2.184099
+  type: 'test'
+  ...
+# Subtest: status: every affirmative status counts, alone or mixed
+ok 78 - status: every affirmative status counts, alone or mixed
+  ---
+  duration_ms: 6.190687
+  type: 'test'
+  ...
+# Subtest: status: one source's dispute does not veto an edge another source affirms
+ok 79 - status: one source's dispute does not veto an edge another source affirms
+  ---
+  duration_ms: 0.592483
+  type: 'test'
+  ...
+# Subtest: revisions: a loop needing a superseded claim is kept
+ok 80 - revisions: a loop needing a superseded claim is kept
+  ---
+  duration_ms: 105.220714
+  type: 'test'
+  ...
+# Subtest: revisions: a later omission or dispute changes the snapshot only
+ok 81 - revisions: a later omission or dispute changes the snapshot only
+  ---
+  duration_ms: 3.205815
+  type: 'test'
+  ...
+# Subtest: revisions: S2's later dispute leaves S1's prior evidence addressable
+ok 82 - revisions: S2's later dispute leaves S1's prior evidence addressable
+  ---
+  duration_ms: 2.069439
+  type: 'test'
+  ...
+# Subtest: revisions: a true cycle involving a later revision is rejected
+ok 83 - revisions: a true cycle involving a later revision is rejected
+  ---
+  duration_ms: 2.877328
+  type: 'test'
+  ...
+# Subtest: branches: a cycle on one branch is rejected and located on that branch
+ok 84 - branches: a cycle on one branch is rejected and located on that branch
+  ---
+  duration_ms: 28.831855
+  type: 'test'
+  ...
+# Subtest: branches: a loop pooled from branches of two artifacts is kept
+ok 85 - branches: a loop pooled from branches of two artifacts is kept
+  ---
+  duration_ms: 4.599228
+  type: 'test'
+  ...
+# Subtest: branches: every choice of A and B loops, directly or through C and D
+ok 86 - branches: every choice of A and B loops, directly or through C and D
+  ---
+  duration_ms: 0.551924
+  type: 'test'
+  ...
+# Subtest: branches: three artifacts each choosing either other artifact have no acyclic reading
+ok 87 - branches: three artifacts each choosing either other artifact have no acyclic reading
+  ---
+  duration_ms: 0.558881
+  type: 'test'
+  ...
+# Subtest: branches: A's empty sibling cannot rescue its impossible head through both B choices
+ok 88 - branches: A's empty sibling cannot rescue its impossible head through both B choices
+  ---
+  duration_ms: 3.592184
+  type: 'test'
+  ...
+# Subtest: branches: all parents in a head are required, even alongside a root
+ok 89 - branches: all parents in a head are required, even alongside a root
+  ---
+  duration_ms: 27.526547
+  type: 'test'
+  ...
+# Subtest: branches: a head mentioning only another source projects to an empty choice
+ok 90 - branches: a head mentioning only another source projects to an empty choice
+  ---
+  duration_ms: 1.911967
+  type: 'test'
+  ...
+# Subtest: branches: a loop required by every reading is rejected
+ok 91 - branches: a loop required by every reading is rejected
+  ---
+  duration_ms: 6.190046
+  type: 'test'
+  ...
+# Subtest: branches: a branch edge loops through single-head edges of any length, per source
+ok 92 - branches: a branch edge loops through single-head edges of any length, per source
+  ---
+  duration_ms: 2.687312
+  type: 'test'
+  ...
+# Subtest: IDs are compared exactly
+ok 93 - IDs are compared exactly
+  ---
+  duration_ms: 4.417341
+  type: 'test'
+  ...
+# Subtest: joins and diamonds are not cycles
+ok 94 - joins and diamonds are not cycles
+  ---
+  duration_ms: 14.96872
+  type: 'test'
+  ...
+# Subtest: claims outside every scope still have their references and predecessors checked
+ok 95 - claims outside every scope still have their references and predecessors checked
+  ---
+  duration_ms: 4.286798
+  type: 'test'
+  ...
+# Subtest: deep chains are iterative on single-head edges, branches and mixed sources
+ok 96 - deep chains are iterative on single-head edges, branches and mixed sources
+  ---
+  duration_ms: 1660.357617
+  type: 'test'
+  ...
+# Subtest: accepts a scoped integrity conclusion and preserves the opaque artifact identity
+ok 97 - accepts a scoped integrity conclusion and preserves the opaque artifact identity
+  ---
+  duration_ms: 16.935578
+  type: 'test'
+  ...
+# Subtest: accepts an attributed conclusion about a referenced claim
+ok 98 - accepts an attributed conclusion about a referenced claim
+  ---
+  duration_ms: 1.684487
+  type: 'test'
+  ...
+# Subtest: requires schemaVersion
+ok 99 - requires schemaVersion
+  ---
+  duration_ms: 0.598692
+  type: 'test'
+  ...
+# Subtest: requires recordType
+ok 100 - requires recordType
+  ---
+  duration_ms: 0.575171
+  type: 'test'
+  ...
+# Subtest: requires findingId
+ok 101 - requires findingId
+  ---
+  duration_ms: 0.262887
+  type: 'test'
+  ...
+# Subtest: requires target
+ok 102 - requires target
+  ---
+  duration_ms: 0.225469
+  type: 'test'
+  ...
+# Subtest: requires scope
+ok 103 - requires scope
+  ---
+  duration_ms: 1.985904
+  type: 'test'
+  ...
+# Subtest: requires evidence
+ok 104 - requires evidence
+  ---
+  duration_ms: 0.496947
+  type: 'test'
+  ...
+# Subtest: requires method
+ok 105 - requires method
+  ---
+  duration_ms: 0.525107
+  type: 'test'
+  ...
+# Subtest: requires assessor
+ok 106 - requires assessor
+  ---
+  duration_ms: 0.509578
+  type: 'test'
+  ...
+# Subtest: requires result
+ok 107 - requires result
+  ---
+  duration_ms: 0.395842
+  type: 'test'
+  ...
+# Subtest: requires limitations
+ok 108 - requires limitations
+  ---
+  duration_ms: 0.280142
+  type: 'test'
+  ...
+# Subtest: requires assessedAt
+ok 109 - requires assessedAt
+  ---
+  duration_ms: 0.277774
+  type: 'test'
+  ...
+# Subtest: rejects invalid schemaVersion (const, case 1)
+ok 110 - rejects invalid schemaVersion (const, case 1)
+  ---
+  duration_ms: 0.389447
+  type: 'test'
+  ...
+# Subtest: rejects invalid recordType (const, case 2)
+ok 111 - rejects invalid recordType (const, case 2)
+  ---
+  duration_ms: 0.228361
+  type: 'test'
+  ...
+# Subtest: rejects invalid findingId (pattern, case 3)
+ok 112 - rejects invalid findingId (pattern, case 3)
+  ---
+  duration_ms: 0.244826
+  type: 'test'
+  ...
+# Subtest: rejects invalid findingId (pattern, case 4)
+ok 113 - rejects invalid findingId (pattern, case 4)
+  ---
+  duration_ms: 0.154204
+  type: 'test'
+  ...
+# Subtest: rejects invalid findingId (pattern, case 5)
+ok 114 - rejects invalid findingId (pattern, case 5)
+  ---
+  duration_ms: 0.13531
+  type: 'test'
+  ...
+# Subtest: rejects invalid target (pattern, case 6)
+ok 115 - rejects invalid target (pattern, case 6)
+  ---
+  duration_ms: 0.156246
+  type: 'test'
+  ...
+# Subtest: rejects invalid target (additionalProperties, case 7)
+ok 116 - rejects invalid target (additionalProperties, case 7)
+  ---
+  duration_ms: 4.969121
+  type: 'test'
+  ...
+# Subtest: rejects invalid target (pattern, case 8)
+ok 117 - rejects invalid target (pattern, case 8)
+  ---
+  duration_ms: 0.186867
+  type: 'test'
+  ...
+# Subtest: rejects invalid scope (minLength, case 9)
+ok 118 - rejects invalid scope (minLength, case 9)
+  ---
+  duration_ms: 0.191985
+  type: 'test'
+  ...
+# Subtest: rejects invalid scope (type, case 10)
+ok 119 - rejects invalid scope (type, case 10)
+  ---
+  duration_ms: 0.181403
+  type: 'test'
+  ...
+# Subtest: rejects invalid evidence (minItems, case 11)
+ok 120 - rejects invalid evidence (minItems, case 11)
+  ---
+  duration_ms: 0.153839
+  type: 'test'
+  ...
+# Subtest: rejects invalid evidence (uniqueItems, case 12)
+ok 121 - rejects invalid evidence (uniqueItems, case 12)
+  ---
+  duration_ms: 0.305499
+  type: 'test'
+  ...
+# Subtest: rejects invalid evidence (pattern, case 13)
+ok 122 - rejects invalid evidence (pattern, case 13)
+  ---
+  duration_ms: 0.145222
+  type: 'test'
+  ...
+# Subtest: rejects invalid method (required, case 14)
+ok 123 - rejects invalid method (required, case 14)
+  ---
+  duration_ms: 0.147299
+  type: 'test'
+  ...
+# Subtest: rejects invalid method (additionalProperties, case 15)
+ok 124 - rejects invalid method (additionalProperties, case 15)
+  ---
+  duration_ms: 0.12501
+  type: 'test'
+  ...
+# Subtest: rejects invalid assessor (required, case 16)
+ok 125 - rejects invalid assessor (required, case 16)
+  ---
+  duration_ms: 0.127658
+  type: 'test'
+  ...
+# Subtest: rejects invalid assessor (pattern, case 17)
+ok 126 - rejects invalid assessor (pattern, case 17)
+  ---
+  duration_ms: 0.237589
+  type: 'test'
+  ...
+# Subtest: rejects invalid activityId (pattern, case 18)
+ok 127 - rejects invalid activityId (pattern, case 18)
+  ---
+  duration_ms: 0.474107
+  type: 'test'
+  ...
+# Subtest: rejects invalid result (type, case 19)
+ok 128 - rejects invalid result (type, case 19)
+  ---
+  duration_ms: 0.20845
+  type: 'test'
+  ...
+# Subtest: rejects invalid result (enum, case 20)
+ok 129 - rejects invalid result (enum, case 20)
+  ---
+  duration_ms: 0.205439
+  type: 'test'
+  ...
+# Subtest: rejects invalid result (additionalProperties, case 21)
+ok 130 - rejects invalid result (additionalProperties, case 21)
+  ---
+  duration_ms: 0.222993
+  type: 'test'
+  ...
+# Subtest: rejects invalid limitations (type, case 22)
+ok 131 - rejects invalid limitations (type, case 22)
+  ---
+  duration_ms: 0.198634
+  type: 'test'
+  ...
+# Subtest: rejects invalid limitations (pattern, case 23)
+ok 132 - rejects invalid limitations (pattern, case 23)
+  ---
+  duration_ms: 0.179409
+  type: 'test'
+  ...
+# Subtest: rejects invalid assessedAt (format, case 24)
+ok 133 - rejects invalid assessedAt (format, case 24)
+  ---
+  duration_ms: 0.217198
+  type: 'test'
+  ...
+# Subtest: rejects invalid assessedAt (format, case 25)
+ok 134 - rejects invalid assessedAt (format, case 25)
+  ---
+  duration_ms: 0.149302
+  type: 'test'
+  ...
+# Subtest: rejects invalid extra (additionalProperties, case 26)
+ok 135 - rejects invalid extra (additionalProperties, case 26)
+  ---
+  duration_ms: 0.221309
+  type: 'test'
+  ...
+# Subtest: rejects invalid links (minItems, case 27)
+ok 136 - rejects invalid links (minItems, case 27)
+  ---
+  duration_ms: 0.223785
+  type: 'test'
+  ...
+# Subtest: rejects invalid links (required, case 28)
+ok 137 - rejects invalid links (required, case 28)
+  ---
+  duration_ms: 0.246117
+  type: 'test'
+  ...
+# Subtest: rejects invalid links (pattern, case 29)
+ok 138 - rejects invalid links (pattern, case 29)
+  ---
+  duration_ms: 0.94057
+  type: 'test'
+  ...
+# Subtest: rejects invalid links (pattern, case 30)
+ok 139 - rejects invalid links (pattern, case 30)
+  ---
+  duration_ms: 0.226098
+  type: 'test'
+  ...
+# Subtest: rejects invalid links (consistency, case 31)
+ok 140 - rejects invalid links (consistency, case 31)
+  ---
+  duration_ms: 0.297378
+  type: 'test'
+  ...
+# Subtest: accepts attributed supersession, correction and dispute response while retaining earlier content
+ok 141 - accepts attributed supersession, correction and dispute response while retaining earlier content
+  ---
+  duration_ms: 0.737747
+  type: 'test'
+  ...
+# Subtest: maps each Finding integrity result into the preservation vocabulary
+ok 142 - maps each Finding integrity result into the preservation vocabulary
+  ---
+  duration_ms: 0.456369
+  type: 'test'
+  ...
+# Subtest: maps preservation integrity statuses without inferring a positive result
+ok 143 - maps preservation integrity statuses without inferring a positive result
+  ---
+  duration_ms: 0.246555
+  type: 'test'
+  ...
+# Subtest: rejects foreign vocabularies and inherited object keys at the mapping boundaries
+ok 144 - rejects foreign vocabularies and inherited object keys at the mapping boundaries
+  ---
+  duration_ms: 0.762564
+  type: 'test'
+  ...
+# Subtest: explicit unknown and known fingerprint records survive JSON round trips
+ok 145 - explicit unknown and known fingerprint records survive JSON round trips
+  ---
+  duration_ms: 9.326669
+  type: 'test'
+  ...
+# Subtest: schema and runtime reject absent, empty, malformed and contradictory fingerprint states
+ok 146 - schema and runtime reject absent, empty, malformed and contradictory fingerprint states
+  ---
+  duration_ms: 5.079014
+  type: 'test'
+  ...
+# Subtest: known fingerprints retain duplicate-algorithm checks and exact projections
+ok 147 - known fingerprints retain duplicate-algorithm checks and exact projections
+  ---
+  duration_ms: 1.209089
+  type: 'test'
+  ...
+# Subtest: unknown fingerprint cannot be projected regardless of length or algorithm
+ok 148 - unknown fingerprint cannot be projected regardless of length or algorithm
+  ---
+  duration_ms: 0.824928
+  type: 'test'
+  ...
+# Subtest: unknown fingerprint cannot bind any result, including an otherwise matching result
+ok 149 - unknown fingerprint cannot bind any result, including an otherwise matching result
+  ---
+  duration_ms: 4.213419
+  type: 'test'
+  ...
+# Subtest: a valid unsupported-algorithm result with null expectations is unbound to the exact record assertion
+ok 150 - a valid unsupported-algorithm result with null expectations is unbound to the exact record assertion
+  ---
+  duration_ms: 0.655839
+  type: 'test'
+  ...
+# Subtest: digest and length expectations bind independently and reject each missing component
+ok 151 - digest and length expectations bind independently and reject each missing component
+  ---
+  duration_ms: 1.044688
+  type: 'test'
+  ...
+# Subtest: unknown records cannot bind even complete unverifiable results; Job 1 validation keeps precedence
+ok 152 - unknown records cannot bind even complete unverifiable results; Job 1 validation keeps precedence
+  ---
+  duration_ms: 1.276298
+  type: 'test'
+  ...
+# Subtest: integration: a set of all eleven kinds is accepted unchanged in any order
+ok 153 - integration: a set of all eleven kinds is accepted unchanged in any order
+  ---
+  duration_ms: 42.054586
+  type: 'test'
+  ...
+# Subtest: integration: conflicting and disputed records are all kept
+ok 154 - integration: conflicting and disputed records are all kept
+  ---
+  duration_ms: 6.69255
+  type: 'test'
+  ...
+# Subtest: change: correction accepts a same-kind, same-subject replacement
+ok 155 - change: correction accepts a same-kind, same-subject replacement
+  ---
+  duration_ms: 8.730337
+  type: 'test'
+  ...
+# Subtest: change: correction rejects a replacement of another kind
+ok 156 - change: correction rejects a replacement of another kind
+  ---
+  duration_ms: 2.213776
+  type: 'test'
+  ...
+# Subtest: change: clarification accepts a same-kind, same-subject replacement
+ok 157 - change: clarification accepts a same-kind, same-subject replacement
+  ---
+  duration_ms: 3.581377
+  type: 'test'
+  ...
+# Subtest: change: clarification rejects a replacement of another kind
+ok 158 - change: clarification rejects a replacement of another kind
+  ---
+  duration_ms: 4.133387
+  type: 'test'
+  ...
+# Subtest: change: reassessment accepts a same-kind, same-subject replacement
+ok 159 - change: reassessment accepts a same-kind, same-subject replacement
+  ---
+  duration_ms: 1.787104
+  type: 'test'
+  ...
+# Subtest: change: reassessment rejects a replacement of another kind
+ok 160 - change: reassessment rejects a replacement of another kind
+  ---
+  duration_ms: 1.103253
+  type: 'test'
+  ...
+# Subtest: change: supersession accepts a same-kind, same-subject replacement
+ok 161 - change: supersession accepts a same-kind, same-subject replacement
+  ---
+  duration_ms: 2.001994
+  type: 'test'
+  ...
+# Subtest: change: supersession rejects a replacement of another kind
+ok 162 - change: supersession rejects a replacement of another kind
+  ---
+  duration_ms: 1.879587
+  type: 'test'
+  ...
+# Subtest: change: correction rejects another subject of the same kind
+ok 163 - change: correction rejects another subject of the same kind
+  ---
+  duration_ms: 2.963717
+  type: 'test'
+  ...
+# Subtest: change: correction may omit the replacement
+ok 164 - change: correction may omit the replacement
+  ---
+  duration_ms: 1.803777
+  type: 'test'
+  ...
+# Subtest: change: clarification rejects another subject of the same kind
+ok 165 - change: clarification rejects another subject of the same kind
+  ---
+  duration_ms: 0.837
+  type: 'test'
+  ...
+# Subtest: change: clarification may omit the replacement
+ok 166 - change: clarification may omit the replacement
+  ---
+  duration_ms: 1.375698
+  type: 'test'
+  ...
+# Subtest: change: reassessment rejects another subject of the same kind
+ok 167 - change: reassessment rejects another subject of the same kind
+  ---
+  duration_ms: 0.683332
+  type: 'test'
+  ...
+# Subtest: change: reassessment may omit the replacement
+ok 168 - change: reassessment may omit the replacement
+  ---
+  duration_ms: 1.249073
+  type: 'test'
+  ...
+# Subtest: change: supersession may identify another subject of the same kind
+ok 169 - change: supersession may identify another subject of the same kind
+  ---
+  duration_ms: 1.462895
+  type: 'test'
+  ...
+# Subtest: change: supersession may not omit the replacement
+ok 170 - change: supersession may not omit the replacement
+  ---
+  duration_ms: 0.950151
+  type: 'test'
+  ...
+# Subtest: change: lineage assertions with identical endpoints retain distinct canonical subjects
+ok 171 - change: lineage assertions with identical endpoints retain distinct canonical subjects
+  ---
+  duration_ms: 7.415774
+  type: 'test'
+  ...
+# Subtest: change: an unresolved target retains its original pin diagnostic
+ok 172 - change: an unresolved target retains its original pin diagnostic
+  ---
+  duration_ms: 1.032851
+  type: 'test'
+  ...
+# Subtest: transformation: an occurrence can pin the exact input or the exact output
+ok 173 - transformation: an occurrence can pin the exact input or the exact output
+  ---
+  duration_ms: 4.373054
+  type: 'test'
+  ...
+# Subtest: transformation: multiple occurrences can pin exact inputs and output
+ok 174 - transformation: multiple occurrences can pin exact inputs and output
+  ---
+  duration_ms: 3.013331
+  type: 'test'
+  ...
+# Subtest: transformation: two inputs may be different revisions of one artifact, each with its own occurrence
+ok 175 - transformation: two inputs may be different revisions of one artifact, each with its own occurrence
+  ---
+  duration_ms: 3.618672
+  type: 'test'
+  ...
+# Subtest: transformation: unresolved inputs can coexist with occurrences of exact inputs and output
+ok 176 - transformation: unresolved inputs can coexist with occurrences of exact inputs and output
+  ---
+  duration_ms: 1.740934
+  type: 'test'
+  ...
+# Subtest: transformation: only the output supplies a match when all inputs are unresolved
+ok 177 - transformation: only the output supplies a match when all inputs are unresolved
+  ---
+  duration_ms: 3.591405
+  type: 'test'
+  ...
+# Subtest: transformation: mismatched artifact identity keeps the occurrence's pin diagnostic
+ok 178 - transformation: mismatched artifact identity keeps the occurrence's pin diagnostic
+  ---
+  duration_ms: 1.236904
+  type: 'test'
+  ...
+# Subtest: transformation: a different revision of the same input or output does not match
+ok 179 - transformation: a different revision of the same input or output does not match
+  ---
+  duration_ms: 1.292934
+  type: 'test'
+  ...
+# Subtest: transformation: an unrelated occurrence cannot fill even a described unresolved input
+ok 180 - transformation: an unrelated occurrence cannot fill even a described unresolved input
+  ---
+  duration_ms: 0.721208
+  type: 'test'
+  ...
+# Subtest: transformation: each occurrence must match independently
+ok 181 - transformation: each occurrence must match independently
+  ---
+  duration_ms: 2.030821
+  type: 'test'
+  ...
+# Subtest: transformation: the pinned occurrence revision is used even after it is superseded
+ok 182 - transformation: the pinned occurrence revision is used even after it is superseded
+  ---
+  duration_ms: 2.610016
+  type: 'test'
+  ...
+# Subtest: transformation: dangling or wrong-subject occurrence pins retain their diagnostics
+ok 183 - transformation: dangling or wrong-subject occurrence pins retain their diagnostics
+  ---
+  duration_ms: 1.612683
+  type: 'test'
+  ...
+# Subtest: transformation: an occurrence's unresolved artifact pin keeps its dangling-reference diagnostic
+ok 184 - transformation: an occurrence's unresolved artifact pin keeps its dangling-reference diagnostic
+  ---
+  duration_ms: 0.768961
+  type: 'test'
+  ...
+# Subtest: integration: nested source is reported at /affiliations/0/sourceId
+ok 185 - integration: nested source is reported at /affiliations/0/sourceId
+  ---
+  duration_ms: 1.499593
+  type: 'test'
+  ...
+# Subtest: integration: verifier is reported at /verifiedIdentity/verifiedBy
+ok 186 - integration: verifier is reported at /verifiedIdentity/verifiedBy
+  ---
+  duration_ms: 1.26312
+  type: 'test'
+  ...
+# Subtest: integration: time source is reported at /eventTime/sourceId
+ok 187 - integration: time source is reported at /eventTime/sourceId
+  ---
+  duration_ms: 0.805993
+  type: 'test'
+  ...
+# Subtest: integration: component source is reported at /components/0/sourceId
+ok 188 - integration: component source is reported at /components/0/sourceId
+  ---
+  duration_ms: 2.401872
+  type: 'test'
+  ...
+# Subtest: integration: context source is reported at /location/sourceId
+ok 189 - integration: context source is reported at /location/sourceId
+  ---
+  duration_ms: 0.892651
+  type: 'test'
+  ...
+# Subtest: integration: origin source is reported at /originSourceId
+ok 190 - integration: origin source is reported at /originSourceId
+  ---
+  duration_ms: 0.74198
+  type: 'test'
+  ...
+# Subtest: integration: release artifact is reported at /artifactIds/0
+ok 191 - integration: release artifact is reported at /artifactIds/0
+  ---
+  duration_ms: 0.750074
+  type: 'test'
+  ...
+# Subtest: integration: release version kind is reported at /modelVersionId
+ok 192 - integration: release version kind is reported at /modelVersionId
+  ---
+  duration_ms: 0.865784
+  type: 'test'
+  ...
+# Subtest: integration: lineage parent is reported at /parents/0/modelId
+ok 193 - integration: lineage parent is reported at /parents/0/modelId
+  ---
+  duration_ms: 0.992911
+  type: 'test'
+  ...
+# Subtest: integration: manifest component is reported at /components/0/reference/artifactId
+ok 194 - integration: manifest component is reported at /components/0/reference/artifactId
+  ---
+  duration_ms: 1.010893
+  type: 'test'
+  ...
+# Subtest: integration: manifest version is reported at /version/modelVersionId
+ok 195 - integration: manifest version is reported at /version/modelVersionId
+  ---
+  duration_ms: 1.116768
+  type: 'test'
+  ...
+# Subtest: integration: manifest pin is reported at /manifest/manifestRevisionId
+ok 196 - integration: manifest pin is reported at /manifest/manifestRevisionId
+  ---
+  duration_ms: 0.895232
+  type: 'test'
+  ...
+# Subtest: integration: manifest pin kind is reported at /manifest/manifestRevisionId
+ok 197 - integration: manifest pin kind is reported at /manifest/manifestRevisionId
+  ---
+  duration_ms: 0.7696
+  type: 'test'
+  ...
+# Subtest: integration: coverage is reported at /entries/1/entryKey
+ok 198 - integration: coverage is reported at /entries/1/entryKey
+  ---
+  duration_ms: 0.923824
+  type: 'test'
+  ...
+# Subtest: integration: artifact pin is reported at /artifact/artifactRevisionId
+ok 199 - integration: artifact pin is reported at /artifact/artifactRevisionId
+  ---
+  duration_ms: 0.736669
+  type: 'test'
+  ...
+# Subtest: integration: input pin is reported at /inputs/0/pin/artifactRevisionId
+ok 200 - integration: input pin is reported at /inputs/0/pin/artifactRevisionId
+  ---
+  duration_ms: 0.836304
+  type: 'test'
+  ...
+# Subtest: integration: output pin is reported at /output/artifactRevisionId
+ok 201 - integration: output pin is reported at /output/artifactRevisionId
+  ---
+  duration_ms: 0.801407
+  type: 'test'
+  ...
+# Subtest: integration: occurrence pin is reported at /occurrences/0/occurrenceRevisionId
+ok 202 - integration: occurrence pin is reported at /occurrences/0/occurrenceRevisionId
+  ---
+  duration_ms: 0.754555
+  type: 'test'
+  ...
+# Subtest: integration: change target is reported at /targetRevisionId
+ok 203 - integration: change target is reported at /targetRevisionId
+  ---
+  duration_ms: 0.777253
+  type: 'test'
+  ...
+# Subtest: integration: change replacement is reported at /replacementRevisionId
+ok 204 - integration: change replacement is reported at /replacementRevisionId
+  ---
+  duration_ms: 1.022931
+  type: 'test'
+  ...
+# Subtest: integration: change evidence is reported at /evidenceRevisionIds/0
+ok 205 - integration: change evidence is reported at /evidenceRevisionIds/0
+  ---
+  duration_ms: 1.04363
+  type: 'test'
+  ...
+# Subtest: integration: change pointer is reported at /scope/0
+ok 206 - integration: change pointer is reported at /scope/0
+  ---
+  duration_ms: 0.794839
+  type: 'test'
+  ...
+# Subtest: integration: predecessor is reported at /previousRevisionId
+ok 207 - integration: predecessor is reported at /previousRevisionId
+  ---
+  duration_ms: 0.807318
+  type: 'test'
+  ...
+# Subtest: integration: record-local rule is reported at /parents/0/modelId
+ok 208 - integration: record-local rule is reported at /parents/0/modelId
+  ---
+  duration_ms: 0.699826
+  type: 'test'
+  ...
+# Subtest: integration: one identity cannot serve two records or two kinds
+ok 209 - integration: one identity cannot serve two records or two kinds
+  ---
+  duration_ms: 1.670541
+  type: 'test'
+  ...
+# Subtest: integration: artifact derivedFrom cycles are checked on current artifact heads
+ok 210 - integration: artifact derivedFrom cycles are checked on current artifact heads
+  ---
+  duration_ms: 0.762299
+  type: 'test'
+  ...
+# Subtest: R3 parity: the diamond chain within budget
+ok 211 - R3 parity: the diamond chain within budget
+  ---
+  duration_ms: 213.932432
+  type: 'test'
+  ...
+# Subtest: R3 parity: increasing interlocked forks within budget
+ok 212 - R3 parity: increasing interlocked forks within budget
+  ---
+  duration_ms: 555.976442
+  type: 'test'
+  ...
+# Subtest: R3 parity: 256 unrelated forks
+ok 213 - R3 parity: 256 unrelated forks
+  ---
+  duration_ms: 64.472799
+  type: 'test'
+  ...
+# Subtest: R3 parity: generated lineage and derivation sets
+ok 214 - R3 parity: generated lineage and derivation sets
+  ---
+  duration_ms: 813.510161
+  type: 'test'
+  ...
+# Subtest: budget: the 95-record diamond chain is undecided by default, not cyclic
+ok 215 - budget: the 95-record diamond chain is undecided by default, not cyclic
+  ---
+  duration_ms: 1351.564084
+  type: 'test'
+  ...
+# Subtest: budget: densely interlocked forks run out in the search, and unrelated forks do not
+ok 216 - budget: densely interlocked forks run out in the search, and unrelated forks do not
+  ---
+  duration_ms: 483.136841
+  type: 'test'
+  ...
+# Subtest: budget: exhaustion at any point gives one issue and never accepts
+ok 217 - budget: exhaustion at any point gives one issue and never accepts
+  ---
+  duration_ms: 374.471259
+  type: 'test'
+  ...
+# Subtest: budget: exhaustion replaces cycle findings only
+ok 218 - budget: exhaustion replaces cycle findings only
+  ---
+  duration_ms: 1.486838
+  type: 'test'
+  ...
+# Subtest: budget: callers may change the limit but not remove it
+ok 219 - budget: callers may change the limit but not remove it
+  ---
+  duration_ms: 1.604942
+  type: 'test'
+  ...
+# Subtest: model lineage: one source's two- and three-assertion cycles fail
+ok 220 - model lineage: one source's two- and three-assertion cycles fail
+  ---
+  duration_ms: 18.296546
+  type: 'test'
+  ...
+# Subtest: model lineage: every affirmative status participates
+ok 221 - model lineage: every affirmative status participates
+  ---
+  duration_ms: 2.738107
+  type: 'test'
+  ...
+# Subtest: model lineage: independently attributed cycles and disputed edges are preserved
+ok 222 - model lineage: independently attributed cycles and disputed edges are preserved
+  ---
+  duration_ms: 4.759463
+  type: 'test'
+  ...
+# Subtest: model lineage: all distinct assertions about the same child participate
+ok 223 - model lineage: all distinct assertions about the same child participate
+  ---
+  duration_ms: 0.655181
+  type: 'test'
+  ...
+# Subtest: model lineage: a superseded loop remains history
+ok 224 - model lineage: a superseded loop remains history
+  ---
+  duration_ms: 9.246964
+  type: 'test'
+  ...
+# Subtest: model lineage: a predecessor from another assertion supersedes nothing
+ok 225 - model lineage: a predecessor from another assertion supersedes nothing
+  ---
+  duration_ms: 0.878393
+  type: 'test'
+  ...
+# Subtest: model lineage: history and disputes still require valid endpoint references
+ok 226 - model lineage: history and disputes still require valid endpoint references
+  ---
+  duration_ms: 0.683878
+  type: 'test'
+  ...
+# Subtest: model lineage: a fork sibling cannot hide an impossible affirmative head
+ok 227 - model lineage: a fork sibling cannot hide an impossible affirmative head
+  ---
+  duration_ms: 4.09288
+  type: 'test'
+  ...
+# Subtest: model lineage: a cycle pooled only across alternatives of forked assertions is preserved
+ok 228 - model lineage: a cycle pooled only across alternatives of forked assertions is preserved
+  ---
+  duration_ms: 6.75109
+  type: 'test'
+  ...
+# Subtest: model lineage: forks with no acyclic reading fail on cycle edges
+ok 229 - model lineage: forks with no acyclic reading fail on cycle edges
+  ---
+  duration_ms: 3.006167
+  type: 'test'
+  ...
+# Subtest: model lineage: every merge parent is required even on a fork
+ok 230 - model lineage: every merge parent is required even on a fork
+  ---
+  duration_ms: 1.698187
+  type: 'test'
+  ...
+# Subtest: model lineage: acyclic joins, diamonds and distinct assertions are preserved
+ok 231 - model lineage: acyclic joins, diamonds and distinct assertions are preserved
+  ---
+  duration_ms: 1.497137
+  type: 'test'
+  ...
+# Subtest: model lineage: changing-child heads remain alternatives of one assertion
+ok 232 - model lineage: changing-child heads remain alternatives of one assertion
+  ---
+  duration_ms: 9.057111
+  type: 'test'
+  ...
+# Subtest: model lineage: every impossible head of a changing-child fork is reported
+ok 233 - model lineage: every impossible head of a changing-child fork is reported
+  ---
+  duration_ms: 3.031438
+  type: 'test'
+  ...
+# Subtest: model-version lineage: one source's two- and three-assertion cycles fail
+ok 234 - model-version lineage: one source's two- and three-assertion cycles fail
+  ---
+  duration_ms: 2.673636
+  type: 'test'
+  ...
+# Subtest: model-version lineage: every affirmative status participates
+ok 235 - model-version lineage: every affirmative status participates
+  ---
+  duration_ms: 2.673726
+  type: 'test'
+  ...
+# Subtest: model-version lineage: independently attributed cycles and disputed edges are preserved
+ok 236 - model-version lineage: independently attributed cycles and disputed edges are preserved
+  ---
+  duration_ms: 7.083892
+  type: 'test'
+  ...
+# Subtest: model-version lineage: all distinct assertions about the same child participate
+ok 237 - model-version lineage: all distinct assertions about the same child participate
+  ---
+  duration_ms: 0.71454
+  type: 'test'
+  ...
+# Subtest: model-version lineage: a superseded loop remains history
+ok 238 - model-version lineage: a superseded loop remains history
+  ---
+  duration_ms: 4.311198
+  type: 'test'
+  ...
+# Subtest: model-version lineage: a predecessor from another assertion supersedes nothing
+ok 239 - model-version lineage: a predecessor from another assertion supersedes nothing
+  ---
+  duration_ms: 0.511989
+  type: 'test'
+  ...
+# Subtest: model-version lineage: history and disputes still require valid endpoint references
+ok 240 - model-version lineage: history and disputes still require valid endpoint references
+  ---
+  duration_ms: 0.313433
+  type: 'test'
+  ...
+# Subtest: model-version lineage: a fork sibling cannot hide an impossible affirmative head
+ok 241 - model-version lineage: a fork sibling cannot hide an impossible affirmative head
+  ---
+  duration_ms: 1.360504
+  type: 'test'
+  ...
+# Subtest: model-version lineage: a cycle pooled only across alternatives of forked assertions is preserved
+ok 242 - model-version lineage: a cycle pooled only across alternatives of forked assertions is preserved
+  ---
+  duration_ms: 4.045768
+  type: 'test'
+  ...
+# Subtest: model-version lineage: forks with no acyclic reading fail on cycle edges
+ok 243 - model-version lineage: forks with no acyclic reading fail on cycle edges
+  ---
+  duration_ms: 1.2497
+  type: 'test'
+  ...
+# Subtest: model-version lineage: every merge parent is required even on a fork
+ok 244 - model-version lineage: every merge parent is required even on a fork
+  ---
+  duration_ms: 1.602552
+  type: 'test'
+  ...
+# Subtest: model-version lineage: acyclic joins, diamonds and distinct assertions are preserved
+ok 245 - model-version lineage: acyclic joins, diamonds and distinct assertions are preserved
+  ---
+  duration_ms: 1.263793
+  type: 'test'
+  ...
+# Subtest: model-version lineage: changing-child heads remain alternatives of one assertion
+ok 246 - model-version lineage: changing-child heads remain alternatives of one assertion
+  ---
+  duration_ms: 4.287684
+  type: 'test'
+  ...
+# Subtest: model-version lineage: every impossible head of a changing-child fork is reported
+ok 247 - model-version lineage: every impossible head of a changing-child fork is reported
+  ---
+  duration_ms: 3.570235
+  type: 'test'
+  ...
+# Subtest: lineage: model and version scopes remain separate, including forks changing endpoint kind
+ok 248 - lineage: model and version scopes remain separate, including forks changing endpoint kind
+  ---
+  duration_ms: 2.486582
+  type: 'test'
+  ...
+# Subtest: lineage: many independent changing-child forks have acyclic witnesses
+ok 249 - lineage: many independent changing-child forks have acyclic witnesses
+  ---
+  duration_ms: 23.640693
+  type: 'test'
+  ...
+# Subtest: lineage: 64 unrelated changing-child forks with separate sinks, unsatisfiable fork first
+ok 250 - lineage: 64 unrelated changing-child forks with separate sinks, unsatisfiable fork first
+  ---
+  duration_ms: 37.389894
+  type: 'test'
+  ...
+# Subtest: lineage: 64 unrelated changing-child forks with shared sinks, unsatisfiable fork first
+ok 251 - lineage: 64 unrelated changing-child forks with shared sinks, unsatisfiable fork first
+  ---
+  duration_ms: 51.89385
+  type: 'test'
+  ...
+# Subtest: lineage: 64 unrelated changing-child forks with separate sinks, unsatisfiable fork middle
+ok 252 - lineage: 64 unrelated changing-child forks with separate sinks, unsatisfiable fork middle
+  ---
+  duration_ms: 32.259362
+  type: 'test'
+  ...
+# Subtest: lineage: 64 unrelated changing-child forks with shared sinks, unsatisfiable fork middle
+ok 253 - lineage: 64 unrelated changing-child forks with shared sinks, unsatisfiable fork middle
+  ---
+  duration_ms: 25.60604
+  type: 'test'
+  ...
+# Subtest: lineage: 64 unrelated changing-child forks with separate sinks, unsatisfiable fork last
+ok 254 - lineage: 64 unrelated changing-child forks with separate sinks, unsatisfiable fork last
+  ---
+  duration_ms: 18.186879
+  type: 'test'
+  ...
+# Subtest: lineage: 64 unrelated changing-child forks with shared sinks, unsatisfiable fork last
+ok 255 - lineage: 64 unrelated changing-child forks with shared sinks, unsatisfiable fork last
+  ---
+  duration_ms: 16.719704
+  type: 'test'
+  ...
+# Subtest: lineage: 64 changing-child forks whose cycles all pass through one shared ancestor
+ok 256 - lineage: 64 changing-child forks whose cycles all pass through one shared ancestor
+  ---
+  duration_ms: 41.913984
+  type: 'test'
+  ...
+# Subtest: lineage: a chain of 64 changing-child forks passes one forced choice along
+ok 257 - lineage: a chain of 64 changing-child forks passes one forced choice along
+  ---
+  duration_ms: 212.199705
+  type: 'test'
+  ...
+# Subtest: lineage: heads of a satisfiable group carry no issue for an unrelated unsatisfiable fork
+ok 258 - lineage: heads of a satisfiable group carry no issue for an unrelated unsatisfiable fork
+  ---
+  duration_ms: 0.835071
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: closed, versioned 2020-12 schema and complete fixture catalogs
+ok 259 - PackageManifestRecord: closed, versioned 2020-12 schema and complete fixture catalogs
+  ---
+  duration_ms: 4.659979
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: valid fixture full.json is accepted unchanged and round-trips
+ok 260 - PackageManifestRecord: valid fixture full.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 8.996228
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: valid fixture minimal.json is accepted unchanged and round-trips
+ok 261 - PackageManifestRecord: valid fixture minimal.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.497636
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: valid fixture no-dependencies.json is accepted unchanged and round-trips
+ok 262 - PackageManifestRecord: valid fixture no-dependencies.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.708454
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: valid fixture partial-mirror.json is accepted unchanged and round-trips
+ok 263 - PackageManifestRecord: valid fixture partial-mirror.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.834401
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture wrong-record-type.json is rejected at /recordType [const]
+ok 264 - PackageManifestRecord: invalid fixture wrong-record-type.json is rejected at /recordType [const]
+  ---
+  duration_ms: 1.108958
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture wrong-version.json is rejected at /schemaVersion [const]
+ok 265 - PackageManifestRecord: invalid fixture wrong-version.json is rejected at /schemaVersion [const]
+  ---
+  duration_ms: 3.056494
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture unknown-property.json is rejected at /trusted [additionalProperties]
+ok 266 - PackageManifestRecord: invalid fixture unknown-property.json is rejected at /trusted [additionalProperties]
+  ---
+  duration_ms: 0.494639
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture uppercase-id.json is rejected at /manifestId [pattern]
+ok 267 - PackageManifestRecord: invalid fixture uppercase-id.json is rejected at /manifestId [pattern]
+  ---
+  duration_ms: 0.490055
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture wrong-kind-id.json is rejected at /manifestId [pattern]
+ok 268 - PackageManifestRecord: invalid fixture wrong-kind-id.json is rejected at /manifestId [pattern]
+  ---
+  duration_ms: 0.443795
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture self-predecessor.json is rejected at /previousRevisionId [consistency]
+ok 269 - PackageManifestRecord: invalid fixture self-predecessor.json is rejected at /previousRevisionId [consistency]
+  ---
+  duration_ms: 0.93963
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture missing-revision-context.json is rejected at /revisionContext [dependentRequired]
+ok 270 - PackageManifestRecord: invalid fixture missing-revision-context.json is rejected at /revisionContext [dependentRequired]
+  ---
+  duration_ms: 0.64521
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture context-without-predecessor.json is rejected at /previousRevisionId [dependentRequired]
+ok 271 - PackageManifestRecord: invalid fixture context-without-predecessor.json is rejected at /previousRevisionId [dependentRequired]
+  ---
+  duration_ms: 0.714936
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture blank-revision-reason.json is rejected at /revisionContext/reason [pattern]
+ok 272 - PackageManifestRecord: invalid fixture blank-revision-reason.json is rejected at /revisionContext/reason [pattern]
+  ---
+  duration_ms: 0.55084
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture unknown-time-with-value.json is rejected at /revisionContext/time [oneOf]
+ok 273 - PackageManifestRecord: invalid fixture unknown-time-with-value.json is rejected at /revisionContext/time [oneOf]
+  ---
+  duration_ms: 0.516062
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture known-time-null.json is rejected at /revisionContext/time [oneOf]
+ok 274 - PackageManifestRecord: invalid fixture known-time-null.json is rejected at /revisionContext/time [oneOf]
+  ---
+  duration_ms: 0.536317
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture missing-version.json is rejected at /version [required]
+ok 275 - PackageManifestRecord: invalid fixture missing-version.json is rejected at /version [required]
+  ---
+  duration_ms: 0.619371
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture partial-without-qualification.json is rejected at /scope/qualification [required]
+ok 276 - PackageManifestRecord: invalid fixture partial-without-qualification.json is rejected at /scope/qualification [required]
+  ---
+  duration_ms: 0.34086
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture unknown-basis.json is rejected at /basis [enum]
+ok 277 - PackageManifestRecord: invalid fixture unknown-basis.json is rejected at /basis [enum]
+  ---
+  duration_ms: 0.252165
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture empty-dependency-state.json is rejected at /dependencyState [enum]
+ok 278 - PackageManifestRecord: invalid fixture empty-dependency-state.json is rejected at /dependencyState [enum]
+  ---
+  duration_ms: 0.262256
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture blank-artifact-id.json is rejected at /components/0/reference/artifactId [pattern]
+ok 279 - PackageManifestRecord: invalid fixture blank-artifact-id.json is rejected at /components/0/reference/artifactId [pattern]
+  ---
+  duration_ms: 0.44263
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture external-present.json is rejected at /components/0/presence [not]
+ok 280 - PackageManifestRecord: invalid fixture external-present.json is rejected at /components/0/presence [not]
+  ---
+  duration_ms: 0.33581
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture conditional-without-condition.json is rejected at /components/0/condition [required]
+ok 281 - PackageManifestRecord: invalid fixture conditional-without-condition.json is rejected at /components/0/condition [required]
+  ---
+  duration_ms: 0.349378
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture condition-without-conditional.json is rejected at /components/0 [not]
+ok 282 - PackageManifestRecord: invalid fixture condition-without-conditional.json is rejected at /components/0 [not]
+  ---
+  duration_ms: 0.749327
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture verified-presence.json is rejected at /components/0/presence [enum]
+ok 283 - PackageManifestRecord: invalid fixture verified-presence.json is rejected at /components/0/presence [enum]
+  ---
+  duration_ms: 0.42524
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture repeated-algorithm.json is rejected at /components/0/fingerprints/1/algorithm [consistency]
+ok 284 - PackageManifestRecord: invalid fixture repeated-algorithm.json is rejected at /components/0/fingerprints/1/algorithm [consistency]
+  ---
+  duration_ms: 0.3113
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture duplicate-entry-key.json is rejected at /components/1/entryKey [consistency]
+ok 285 - PackageManifestRecord: invalid fixture duplicate-entry-key.json is rejected at /components/1/entryKey [consistency]
+  ---
+  duration_ms: 0.432588
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture repeated-claim.json is rejected at /components/1 [consistency]
+ok 286 - PackageManifestRecord: invalid fixture repeated-claim.json is rejected at /components/1 [consistency]
+  ---
+  duration_ms: 0.368859
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture none-with-own-external.json is rejected at /components/0/requirement [consistency]
+ok 287 - PackageManifestRecord: invalid fixture none-with-own-external.json is rejected at /components/0/requirement [consistency]
+  ---
+  duration_ms: 0.381517
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture listed-without-external.json is rejected at /dependencyState [consistency]
+ok 288 - PackageManifestRecord: invalid fixture listed-without-external.json is rejected at /dependencyState [consistency]
+  ---
+  duration_ms: 0.365921
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: invalid fixture unknown-disclosure.json is rejected at /disclosure/classification [enum]
+ok 289 - PackageManifestRecord: invalid fixture unknown-disclosure.json is rejected at /disclosure/classification [enum]
+  ---
+  duration_ms: 0.309445
+  type: 'test'
+  ...
+# Subtest: PackageManifestRecord: rejects non-objects and inherited keys
+ok 290 - PackageManifestRecord: rejects non-objects and inherited keys
+  ---
+  duration_ms: 0.599373
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: closed, versioned 2020-12 schema and complete fixture catalogs
+ok 291 - CompletenessAssessmentRecord: closed, versioned 2020-12 schema and complete fixture catalogs
+  ---
+  duration_ms: 0.482888
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: valid fixture complete-within-scope.json is accepted unchanged and round-trips
+ok 292 - CompletenessAssessmentRecord: valid fixture complete-within-scope.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 6.821051
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: valid fixture conflicting-declarations.json is accepted unchanged and round-trips
+ok 293 - CompletenessAssessmentRecord: valid fixture conflicting-declarations.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.733936
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: valid fixture full.json is accepted unchanged and round-trips
+ok 294 - CompletenessAssessmentRecord: valid fixture full.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 1.389704
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: valid fixture incomplete.json is accepted unchanged and round-trips
+ok 295 - CompletenessAssessmentRecord: valid fixture incomplete.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.487706
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: valid fixture insufficient-evidence.json is accepted unchanged and round-trips
+ok 296 - CompletenessAssessmentRecord: valid fixture insufficient-evidence.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 2.596721
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: valid fixture minimal.json is accepted unchanged and round-trips
+ok 297 - CompletenessAssessmentRecord: valid fixture minimal.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.636768
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: valid fixture partially-assessed-implicit-gap.json is accepted unchanged and round-trips
+ok 298 - CompletenessAssessmentRecord: valid fixture partially-assessed-implicit-gap.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.376471
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: valid fixture partially-assessed.json is accepted unchanged and round-trips
+ok 299 - CompletenessAssessmentRecord: valid fixture partially-assessed.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.483986
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture wrong-record-type.json is rejected at /recordType [const]
+ok 300 - CompletenessAssessmentRecord: invalid fixture wrong-record-type.json is rejected at /recordType [const]
+  ---
+  duration_ms: 0.502752
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture wrong-version.json is rejected at /schemaVersion [const]
+ok 301 - CompletenessAssessmentRecord: invalid fixture wrong-version.json is rejected at /schemaVersion [const]
+  ---
+  duration_ms: 0.534451
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture unknown-property.json is rejected at /complete [additionalProperties]
+ok 302 - CompletenessAssessmentRecord: invalid fixture unknown-property.json is rejected at /complete [additionalProperties]
+  ---
+  duration_ms: 0.557331
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture uppercase-id.json is rejected at /assessmentId [pattern]
+ok 303 - CompletenessAssessmentRecord: invalid fixture uppercase-id.json is rejected at /assessmentId [pattern]
+  ---
+  duration_ms: 0.454899
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture self-predecessor.json is rejected at /previousRevisionId [consistency]
+ok 304 - CompletenessAssessmentRecord: invalid fixture self-predecessor.json is rejected at /previousRevisionId [consistency]
+  ---
+  duration_ms: 0.576291
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture missing-revision-context.json is rejected at /revisionContext [dependentRequired]
+ok 305 - CompletenessAssessmentRecord: invalid fixture missing-revision-context.json is rejected at /revisionContext [dependentRequired]
+  ---
+  duration_ms: 0.787305
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture context-without-predecessor.json is rejected at /previousRevisionId [dependentRequired]
+ok 306 - CompletenessAssessmentRecord: invalid fixture context-without-predecessor.json is rejected at /previousRevisionId [dependentRequired]
+  ---
+  duration_ms: 0.874102
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture missing-manifest-revision.json is rejected at /manifest/manifestRevisionId [required]
+ok 307 - CompletenessAssessmentRecord: invalid fixture missing-manifest-revision.json is rejected at /manifest/manifestRevisionId [required]
+  ---
+  duration_ms: 0.455939
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture wrong-kind-manifest.json is rejected at /manifest/manifestId [pattern]
+ok 308 - CompletenessAssessmentRecord: invalid fixture wrong-kind-manifest.json is rejected at /manifest/manifestId [pattern]
+  ---
+  duration_ms: 0.417672
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture unqualified-scope.json is rejected at /scope/qualification [required]
+ok 309 - CompletenessAssessmentRecord: invalid fixture unqualified-scope.json is rejected at /scope/qualification [required]
+  ---
+  duration_ms: 0.46643
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture unqualified-criteria.json is rejected at /criteria/qualification [required]
+ok 310 - CompletenessAssessmentRecord: invalid fixture unqualified-criteria.json is rejected at /criteria/qualification [required]
+  ---
+  duration_ms: 2.727988
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture unknown-outcome.json is rejected at /outcome [enum]
+ok 311 - CompletenessAssessmentRecord: invalid fixture unknown-outcome.json is rejected at /outcome [enum]
+  ---
+  duration_ms: 0.565798
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture unknown-entry-result.json is rejected at /entries/0/result [enum]
+ok 312 - CompletenessAssessmentRecord: invalid fixture unknown-entry-result.json is rejected at /entries/0/result [enum]
+  ---
+  duration_ms: 0.441811
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture known-time-null.json is rejected at /assessedAt [oneOf]
+ok 313 - CompletenessAssessmentRecord: invalid fixture known-time-null.json is rejected at /assessedAt [oneOf]
+  ---
+  duration_ms: 0.417738
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture unknown-time-with-value.json is rejected at /assessedAt [oneOf]
+ok 314 - CompletenessAssessmentRecord: invalid fixture unknown-time-with-value.json is rejected at /assessedAt [oneOf]
+  ---
+  duration_ms: 0.446641
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture process-without-source.json is rejected at /assessor/sourceId [required]
+ok 315 - CompletenessAssessmentRecord: invalid fixture process-without-source.json is rejected at /assessor/sourceId [required]
+  ---
+  duration_ms: 0.491984
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture duplicate-entry-key.json is rejected at /entries/1/entryKey [consistency]
+ok 316 - CompletenessAssessmentRecord: invalid fixture duplicate-entry-key.json is rejected at /entries/1/entryKey [consistency]
+  ---
+  duration_ms: 1.117172
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture complete-with-missing.json is rejected at /entries/1/result [consistency]
+ok 317 - CompletenessAssessmentRecord: invalid fixture complete-with-missing.json is rejected at /entries/1/result [consistency]
+  ---
+  duration_ms: 0.405963
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture complete-with-external.json is rejected at /entries/1/result [consistency]
+ok 318 - CompletenessAssessmentRecord: invalid fixture complete-with-external.json is rejected at /entries/1/result [consistency]
+  ---
+  duration_ms: 0.332931
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture complete-without-entries.json is rejected at /outcome [consistency]
+ok 319 - CompletenessAssessmentRecord: invalid fixture complete-without-entries.json is rejected at /outcome [consistency]
+  ---
+  duration_ms: 0.497863
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture external-outcome-without-external.json is rejected at /outcome [consistency]
+ok 320 - CompletenessAssessmentRecord: invalid fixture external-outcome-without-external.json is rejected at /outcome [consistency]
+  ---
+  duration_ms: 0.340308
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture incomplete-without-gap.json is rejected at /outcome [consistency]
+ok 321 - CompletenessAssessmentRecord: invalid fixture incomplete-without-gap.json is rejected at /outcome [consistency]
+  ---
+  duration_ms: 3.440989
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture not-assessed-with-result.json is rejected at /outcome [consistency]
+ok 322 - CompletenessAssessmentRecord: invalid fixture not-assessed-with-result.json is rejected at /outcome [consistency]
+  ---
+  duration_ms: 0.40572
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: invalid fixture conflicting-without-conflict.json is rejected at /outcome [consistency]
+ok 323 - CompletenessAssessmentRecord: invalid fixture conflicting-without-conflict.json is rejected at /outcome [consistency]
+  ---
+  duration_ms: 0.290348
+  type: 'test'
+  ...
+# Subtest: CompletenessAssessmentRecord: rejects non-objects and inherited keys
+ok 324 - CompletenessAssessmentRecord: rejects non-objects and inherited keys
+  ---
+  duration_ms: 1.375464
+  type: 'test'
+  ...
+# Subtest: the literal package-manifest record type leaves the unsupported 'manifest' type rejected
+ok 325 - the literal package-manifest record type leaves the unsupported 'manifest' type rejected
+  ---
+  duration_ms: 0.851465
+  type: 'test'
+  ...
+# Subtest: conflicting declarations from different sources and bases are retained, not resolved
+ok 326 - conflicting declarations from different sources and bases are retained, not resolved
+  ---
+  duration_ms: 0.670369
+  type: 'test'
+  ...
+# Subtest: an external-dependency component from another source does not contradict the manifest source's 'none'
+ok 327 - an external-dependency component from another source does not contradict the manifest source's 'none'
+  ---
+  duration_ms: 0.334197
+  type: 'test'
+  ...
+# Subtest: explicit unknown dependency state is distinct from none
+ok 328 - explicit unknown dependency state is distinct from none
+  ---
+  duration_ms: 0.375826
+  type: 'test'
+  ...
+# Subtest: external dependencies are never present bytes, for every non-present presence they are accepted
+ok 329 - external dependencies are never present bytes, for every non-present presence they are accepted
+  ---
+  duration_ms: 0.611272
+  type: 'test'
+  ...
+# Subtest: presence carries no integrity status and fingerprints stay assertions
+ok 330 - presence carries no integrity status and fingerprints stay assertions
+  ---
+  duration_ms: 0.55769
+  type: 'test'
+  ...
+# Subtest: time context: null value if and only if the qualifier is unknown
+ok 331 - time context: null value if and only if the qualifier is unknown
+  ---
+  duration_ms: 1.348154
+  type: 'test'
+  ...
+# Subtest: an assessment pins an exact manifest revision and is validated without the manifest
+ok 332 - an assessment pins an exact manifest revision and is validated without the manifest
+  ---
+  duration_ms: 0.260677
+  type: 'test'
+  ...
+# Subtest: every permitted outcome has an accepted fixture
+ok 333 - every permitted outcome has an accepted fixture
+  ---
+  duration_ms: 0.574656
+  type: 'test'
+  ...
+# Subtest: coverage defaults to every key, including independent observations; prose does not narrow it
+ok 334 - coverage defaults to every key, including independent observations; prose does not narrow it
+  ---
+  duration_ms: 1.430807
+  type: 'test'
+  ...
+# Subtest: coverage rejects absent and wrong-revision entry keys without affecting local validation
+ok 335 - coverage rejects absent and wrong-revision entry keys without affecting local validation
+  ---
+  duration_ms: 0.877613
+  type: 'test'
+  ...
+# Subtest: qualified subsets are nonempty, unique text keys in both schema and runtime
+ok 336 - qualified subsets are nonempty, unique text keys in both schema and runtime
+  ---
+  duration_ms: 38.834203
+  type: 'test'
+  ...
+# Subtest: subset members must exist and assessment entries must stay inside the subset
+ok 337 - subset members must exist and assessment entries must stay inside the subset
+  ---
+  duration_ms: 0.585696
+  type: 'test'
+  ...
+# Subtest: all five non-partial outcomes require coverage of every scoped key
+ok 338 - all five non-partial outcomes require coverage of every scoped key
+  ---
+  duration_ms: 4.499892
+  type: 'test'
+  ...
+# Subtest: partial omissions mean not assessed; a fully covered partial claim needs an explicit gap
+ok 339 - partial omissions mean not assessed; a fully covered partial claim needs an explicit gap
+  ---
+  duration_ms: 1.052564
+  type: 'test'
+  ...
+# Subtest: not-assessed permits empty, omitted and explicit entries, but never out-of-scope keys
+ok 340 - not-assessed permits empty, omitted and explicit entries, but never out-of-scope keys
+  ---
+  duration_ms: 1.034674
+  type: 'test'
+  ...
+# Subtest: conflicting assessments remain independent and do not adjudicate manifest presence
+ok 341 - conflicting assessments remain independent and do not adjudicate manifest presence
+  ---
+  duration_ms: 0.794635
+  type: 'test'
+  ...
+# Subtest: ModelRecord: closed, versioned 2020-12 schema and complete fixture catalogs
+ok 342 - ModelRecord: closed, versioned 2020-12 schema and complete fixture catalogs
+  ---
+  duration_ms: 4.613003
+  type: 'test'
+  ...
+# Subtest: ModelRecord: valid fixture full.json is accepted unchanged and round-trips
+ok 343 - ModelRecord: valid fixture full.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 2.823869
+  type: 'test'
+  ...
+# Subtest: ModelRecord: valid fixture minimal.json is accepted unchanged and round-trips
+ok 344 - ModelRecord: valid fixture minimal.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.375595
+  type: 'test'
+  ...
+# Subtest: ModelRecord: invalid fixture blank-name.json is rejected by path and keyword
+ok 345 - ModelRecord: invalid fixture blank-name.json is rejected by path and keyword
+  ---
+  duration_ms: 1.098547
+  type: 'test'
+  ...
+# Subtest: ModelRecord: invalid fixture empty-sources.json is rejected by path and keyword
+ok 346 - ModelRecord: invalid fixture empty-sources.json is rejected by path and keyword
+  ---
+  duration_ms: 0.393084
+  type: 'test'
+  ...
+# Subtest: ModelRecord: invalid fixture missing-revision.json is rejected by path and keyword
+ok 347 - ModelRecord: invalid fixture missing-revision.json is rejected by path and keyword
+  ---
+  duration_ms: 0.425848
+  type: 'test'
+  ...
+# Subtest: ModelRecord: invalid fixture missing-subject.json is rejected by path and keyword
+ok 348 - ModelRecord: invalid fixture missing-subject.json is rejected by path and keyword
+  ---
+  duration_ms: 2.422349
+  type: 'test'
+  ...
+# Subtest: ModelRecord: invalid fixture null-optional.json is rejected by path and keyword
+ok 349 - ModelRecord: invalid fixture null-optional.json is rejected by path and keyword
+  ---
+  duration_ms: 0.34486
+  type: 'test'
+  ...
+# Subtest: ModelRecord: invalid fixture self-predecessor.json is rejected by path and keyword
+ok 350 - ModelRecord: invalid fixture self-predecessor.json is rejected by path and keyword
+  ---
+  duration_ms: 0.449504
+  type: 'test'
+  ...
+# Subtest: ModelRecord: invalid fixture trailing-newline-id.json is rejected by path and keyword
+ok 351 - ModelRecord: invalid fixture trailing-newline-id.json is rejected by path and keyword
+  ---
+  duration_ms: 0.555952
+  type: 'test'
+  ...
+# Subtest: ModelRecord: invalid fixture unknown-property.json is rejected by path and keyword
+ok 352 - ModelRecord: invalid fixture unknown-property.json is rejected by path and keyword
+  ---
+  duration_ms: 0.502344
+  type: 'test'
+  ...
+# Subtest: ModelRecord: invalid fixture unknown-relation.json is rejected by path and keyword
+ok 353 - ModelRecord: invalid fixture unknown-relation.json is rejected by path and keyword
+  ---
+  duration_ms: 0.651744
+  type: 'test'
+  ...
+# Subtest: ModelRecord: invalid fixture uppercase-id.json is rejected by path and keyword
+ok 354 - ModelRecord: invalid fixture uppercase-id.json is rejected by path and keyword
+  ---
+  duration_ms: 0.435868
+  type: 'test'
+  ...
+# Subtest: ModelRecord: invalid fixture wrong-record-type.json is rejected by path and keyword
+ok 355 - ModelRecord: invalid fixture wrong-record-type.json is rejected by path and keyword
+  ---
+  duration_ms: 3.060451
+  type: 'test'
+  ...
+# Subtest: ModelRecord: invalid fixture wrong-version.json is rejected by path and keyword
+ok 356 - ModelRecord: invalid fixture wrong-version.json is rejected by path and keyword
+  ---
+  duration_ms: 0.385144
+  type: 'test'
+  ...
+# Subtest: ModelRecord: every required field is required, and own
+ok 357 - ModelRecord: every required field is required, and own
+  ---
+  duration_ms: 1.160261
+  type: 'test'
+  ...
+# Subtest: ModelRecord: every field rejects null and a wrong type, except an unknown byteLength
+ok 358 - ModelRecord: every field rejects null and a wrong type, except an unknown byteLength
+  ---
+  duration_ms: 1.000804
+  type: 'test'
+  ...
+# Subtest: ModelRecord: only schemaVersion "1" is supported
+ok 359 - ModelRecord: only schemaVersion "1" is supported
+  ---
+  duration_ms: 0.750706
+  type: 'test'
+  ...
+# Subtest: ModelRecord: unknown fields are reported at any name, without changing the input
+ok 360 - ModelRecord: unknown fields are reported at any name, without changing the input
+  ---
+  duration_ms: 0.49986
+  type: 'test'
+  ...
+# Subtest: ModelRecord: revision identifiers are canonical
+ok 361 - ModelRecord: revision identifiers are canonical
+  ---
+  duration_ms: 4.539234
+  type: 'test'
+  ...
+# Subtest: ModelRecord: modelId is canonical, never trimmed or case-folded
+ok 362 - ModelRecord: modelId is canonical, never trimmed or case-folded
+  ---
+  duration_ms: 2.020951
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: closed, versioned 2020-12 schema and complete fixture catalogs
+ok 363 - ModelVersionRecord: closed, versioned 2020-12 schema and complete fixture catalogs
+  ---
+  duration_ms: 0.330639
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: valid fixture full.json is accepted unchanged and round-trips
+ok 364 - ModelVersionRecord: valid fixture full.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 1.888833
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: valid fixture minimal.json is accepted unchanged and round-trips
+ok 365 - ModelVersionRecord: valid fixture minimal.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.31099
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: valid fixture unresolved.json is accepted unchanged and round-trips
+ok 366 - ModelVersionRecord: valid fixture unresolved.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.249638
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: invalid fixture missing-model.json is rejected by path and keyword
+ok 367 - ModelVersionRecord: invalid fixture missing-model.json is rejected by path and keyword
+  ---
+  duration_ms: 0.801497
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: invalid fixture missing-revision.json is rejected by path and keyword
+ok 368 - ModelVersionRecord: invalid fixture missing-revision.json is rejected by path and keyword
+  ---
+  duration_ms: 0.349635
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: invalid fixture missing-subject.json is rejected by path and keyword
+ok 369 - ModelVersionRecord: invalid fixture missing-subject.json is rejected by path and keyword
+  ---
+  duration_ms: 0.399458
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: invalid fixture null-optional.json is rejected by path and keyword
+ok 370 - ModelVersionRecord: invalid fixture null-optional.json is rejected by path and keyword
+  ---
+  duration_ms: 0.331174
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: invalid fixture self-predecessor.json is rejected by path and keyword
+ok 371 - ModelVersionRecord: invalid fixture self-predecessor.json is rejected by path and keyword
+  ---
+  duration_ms: 0.243452
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: invalid fixture trailing-newline-id.json is rejected by path and keyword
+ok 372 - ModelVersionRecord: invalid fixture trailing-newline-id.json is rejected by path and keyword
+  ---
+  duration_ms: 0.289784
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: invalid fixture unknown-property.json is rejected by path and keyword
+ok 373 - ModelVersionRecord: invalid fixture unknown-property.json is rejected by path and keyword
+  ---
+  duration_ms: 0.305084
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: invalid fixture uppercase-id.json is rejected by path and keyword
+ok 374 - ModelVersionRecord: invalid fixture uppercase-id.json is rejected by path and keyword
+  ---
+  duration_ms: 0.232647
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: invalid fixture wrong-kind-model.json is rejected by path and keyword
+ok 375 - ModelVersionRecord: invalid fixture wrong-kind-model.json is rejected by path and keyword
+  ---
+  duration_ms: 0.313252
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: invalid fixture wrong-record-type.json is rejected by path and keyword
+ok 376 - ModelVersionRecord: invalid fixture wrong-record-type.json is rejected by path and keyword
+  ---
+  duration_ms: 0.282354
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: invalid fixture wrong-version.json is rejected by path and keyword
+ok 377 - ModelVersionRecord: invalid fixture wrong-version.json is rejected by path and keyword
+  ---
+  duration_ms: 0.256619
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: every required field is required, and own
+ok 378 - ModelVersionRecord: every required field is required, and own
+  ---
+  duration_ms: 0.70428
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: every field rejects null and a wrong type, except an unknown byteLength
+ok 379 - ModelVersionRecord: every field rejects null and a wrong type, except an unknown byteLength
+  ---
+  duration_ms: 0.715644
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: only schemaVersion "1" is supported
+ok 380 - ModelVersionRecord: only schemaVersion "1" is supported
+  ---
+  duration_ms: 0.430002
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: unknown fields are reported at any name, without changing the input
+ok 381 - ModelVersionRecord: unknown fields are reported at any name, without changing the input
+  ---
+  duration_ms: 0.22855
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: revision identifiers are canonical
+ok 382 - ModelVersionRecord: revision identifiers are canonical
+  ---
+  duration_ms: 2.513764
+  type: 'test'
+  ...
+# Subtest: ModelVersionRecord: modelVersionId is canonical, never trimmed or case-folded
+ok 383 - ModelVersionRecord: modelVersionId is canonical, never trimmed or case-folded
+  ---
+  duration_ms: 1.324572
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: closed, versioned 2020-12 schema and complete fixture catalogs
+ok 384 - ArtifactRecord: closed, versioned 2020-12 schema and complete fixture catalogs
+  ---
+  duration_ms: 0.318888
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: valid fixture empty-file.json is accepted unchanged and round-trips
+ok 385 - ArtifactRecord: valid fixture empty-file.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 4.650435
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: valid fixture full.json is accepted unchanged and round-trips
+ok 386 - ArtifactRecord: valid fixture full.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 2.114413
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: valid fixture minimal.json is accepted unchanged and round-trips
+ok 387 - ArtifactRecord: valid fixture minimal.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.981233
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: valid fixture unknown-length.json is accepted unchanged and round-trips
+ok 388 - ArtifactRecord: valid fixture unknown-length.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.35074
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture blank-id.json is rejected by path and keyword
+ok 389 - ArtifactRecord: invalid fixture blank-id.json is rejected by path and keyword
+  ---
+  duration_ms: 0.349666
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture duplicate-membership.json is rejected by path and keyword
+ok 390 - ArtifactRecord: invalid fixture duplicate-membership.json is rejected by path and keyword
+  ---
+  duration_ms: 0.40504
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture missing-length.json is rejected by path and keyword
+ok 391 - ArtifactRecord: invalid fixture missing-length.json is rejected by path and keyword
+  ---
+  duration_ms: 0.432908
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture missing-revision.json is rejected by path and keyword
+ok 392 - ArtifactRecord: invalid fixture missing-revision.json is rejected by path and keyword
+  ---
+  duration_ms: 0.361647
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture missing-subject.json is rejected by path and keyword
+ok 393 - ArtifactRecord: invalid fixture missing-subject.json is rejected by path and keyword
+  ---
+  duration_ms: 0.366215
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture negative-length.json is rejected by path and keyword
+ok 394 - ArtifactRecord: invalid fixture negative-length.json is rejected by path and keyword
+  ---
+  duration_ms: 1.698074
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture no-fingerprints.json is rejected by path and keyword
+ok 395 - ArtifactRecord: invalid fixture no-fingerprints.json is rejected by path and keyword
+  ---
+  duration_ms: 0.37389
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture null-optional.json is rejected by path and keyword
+ok 396 - ArtifactRecord: invalid fixture null-optional.json is rejected by path and keyword
+  ---
+  duration_ms: 2.0333
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture repeated-algorithm.json is rejected by path and keyword
+ok 397 - ArtifactRecord: invalid fixture repeated-algorithm.json is rejected by path and keyword
+  ---
+  duration_ms: 0.495683
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture self-predecessor.json is rejected by path and keyword
+ok 398 - ArtifactRecord: invalid fixture self-predecessor.json is rejected by path and keyword
+  ---
+  duration_ms: 0.413809
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture short-sha256.json is rejected by path and keyword
+ok 399 - ArtifactRecord: invalid fixture short-sha256.json is rejected by path and keyword
+  ---
+  duration_ms: 0.361394
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture unknown-property.json is rejected by path and keyword
+ok 400 - ArtifactRecord: invalid fixture unknown-property.json is rejected by path and keyword
+  ---
+  duration_ms: 0.304591
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture uppercase-media-type.json is rejected by path and keyword
+ok 401 - ArtifactRecord: invalid fixture uppercase-media-type.json is rejected by path and keyword
+  ---
+  duration_ms: 0.322715
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture wrong-record-type.json is rejected by path and keyword
+ok 402 - ArtifactRecord: invalid fixture wrong-record-type.json is rejected by path and keyword
+  ---
+  duration_ms: 0.390321
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: invalid fixture wrong-version.json is rejected by path and keyword
+ok 403 - ArtifactRecord: invalid fixture wrong-version.json is rejected by path and keyword
+  ---
+  duration_ms: 0.277868
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: every required field is required, and own
+ok 404 - ArtifactRecord: every required field is required, and own
+  ---
+  duration_ms: 2.183693
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: every field rejects null and a wrong type, except an unknown byteLength
+ok 405 - ArtifactRecord: every field rejects null and a wrong type, except an unknown byteLength
+  ---
+  duration_ms: 4.089193
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: only schemaVersion "1" is supported
+ok 406 - ArtifactRecord: only schemaVersion "1" is supported
+  ---
+  duration_ms: 0.981185
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: unknown fields are reported at any name, without changing the input
+ok 407 - ArtifactRecord: unknown fields are reported at any name, without changing the input
+  ---
+  duration_ms: 0.513802
+  type: 'test'
+  ...
+# Subtest: ArtifactRecord: revision identifiers are canonical
+ok 408 - ArtifactRecord: revision identifiers are canonical
+  ---
+  duration_ms: 5.701691
+  type: 'test'
+  ...
+# Subtest: SourceRecord: closed, versioned 2020-12 schema and complete fixture catalogs
+ok 409 - SourceRecord: closed, versioned 2020-12 schema and complete fixture catalogs
+  ---
+  duration_ms: 0.469906
+  type: 'test'
+  ...
+# Subtest: SourceRecord: valid fixture full.json is accepted unchanged and round-trips
+ok 410 - SourceRecord: valid fixture full.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 5.579804
+  type: 'test'
+  ...
+# Subtest: SourceRecord: valid fixture legacy-full.json is accepted unchanged and round-trips
+ok 411 - SourceRecord: valid fixture legacy-full.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.378902
+  type: 'test'
+  ...
+# Subtest: SourceRecord: valid fixture minimal.json is accepted unchanged and round-trips
+ok 412 - SourceRecord: valid fixture minimal.json is accepted unchanged and round-trips
+  ---
+  duration_ms: 0.244728
+  type: 'test'
+  ...
+# Subtest: SourceRecord: invalid fixture missing-revision.json is rejected by path and keyword
+ok 413 - SourceRecord: invalid fixture missing-revision.json is rejected by path and keyword
+  ---
+  duration_ms: 0.396593
+  type: 'test'
+  ...
+# Subtest: SourceRecord: invalid fixture missing-subject.json is rejected by path and keyword
+ok 414 - SourceRecord: invalid fixture missing-subject.json is rejected by path and keyword
+  ---
+  duration_ms: 0.325741
+  type: 'test'
+  ...
+# Subtest: SourceRecord: invalid fixture null-optional.json is rejected by path and keyword
+ok 415 - SourceRecord: invalid fixture null-optional.json is rejected by path and keyword
+  ---
+  duration_ms: 0.296179
+  type: 'test'
+  ...
+# Subtest: SourceRecord: invalid fixture self-predecessor.json is rejected by path and keyword
+ok 416 - SourceRecord: invalid fixture self-predecessor.json is rejected by path and keyword
+  ---
+  duration_ms: 0.387905
+  type: 'test'
+  ...
+# Subtest: SourceRecord: invalid fixture trailing-newline-id.json is rejected by path and keyword
+ok 417 - SourceRecord: invalid fixture trailing-newline-id.json is rejected by path and keyword
+  ---
+  duration_ms: 0.310287
+  type: 'test'
+  ...
+# Subtest: SourceRecord: invalid fixture unknown-property.json is rejected by path and keyword
+ok 418 - SourceRecord: invalid fixture unknown-property.json is rejected by path and keyword
+  ---
+  duration_ms: 0.951673
+  type: 'test'
+  ...
+# Subtest: SourceRecord: invalid fixture unknown-source-type.json is rejected by path and keyword
+ok 419 - SourceRecord: invalid fixture unknown-source-type.json is rejected by path and keyword
+  ---
+  duration_ms: 0.359683
+  type: 'test'
+  ...
+# Subtest: SourceRecord: invalid fixture uppercase-id.json is rejected by path and keyword
+ok 420 - SourceRecord: invalid fixture uppercase-id.json is rejected by path and keyword
+  ---
+  duration_ms: 0.2167
+  type: 'test'
+  ...
+# Subtest: SourceRecord: invalid fixture wrong-record-type.json is rejected by path and keyword
+ok 421 - SourceRecord: invalid fixture wrong-record-type.json is rejected by path and keyword
+  ---
+  duration_ms: 0.267918
+  type: 'test'
+  ...
+# Subtest: SourceRecord: invalid fixture wrong-version.json is rejected by path and keyword
+ok 422 - SourceRecord: invalid fixture wrong-version.json is rejected by path and keyword
+  ---
+  duration_ms: 0.335635
+  type: 'test'
+  ...
+# Subtest: SourceRecord: every required field is required, and own
+ok 423 - SourceRecord: every required field is required, and own
+  ---
+  duration_ms: 1.111156
+  type: 'test'
+  ...
+# Subtest: SourceRecord: every field rejects null and a wrong type, except an unknown byteLength
+ok 424 - SourceRecord: every field rejects null and a wrong type, except an unknown byteLength
+  ---
+  duration_ms: 1.747926
+  type: 'test'
+  ...
+# Subtest: SourceRecord: only schemaVersion "1" is supported
+ok 425 - SourceRecord: only schemaVersion "1" is supported
+  ---
+  duration_ms: 0.400114
+  type: 'test'
+  ...
+# Subtest: SourceRecord: unknown fields are reported at any name, without changing the input
+ok 426 - SourceRecord: unknown fields are reported at any name, without changing the input
+  ---
+  duration_ms: 0.241
+  type: 'test'
+  ...
+# Subtest: SourceRecord: revision identifiers are canonical
+ok 427 - SourceRecord: revision identifiers are canonical
+  ---
+  duration_ms: 3.288187
+  type: 'test'
+  ...
+# Subtest: SourceRecord: sourceId is canonical, never trimmed or case-folded
+ok 428 - SourceRecord: sourceId is canonical, never trimmed or case-folded
+  ---
+  duration_ms: 2.832157
+  type: 'test'
+  ...
+# Subtest: references use the same canonical identifiers as subjects
+ok 429 - references use the same canonical identifiers as subjects
+  ---
+  duration_ms: 4.652559
+  type: 'test'
+  ...
+# Subtest: source references are closed, typed, unique and may repeat a source under another relation
+ok 430 - source references are closed, typed, unique and may repeat a source under another relation
+  ---
+  duration_ms: 1.530003
+  type: 'test'
+  ...
+# Subtest: every published enum value is accepted exactly, and no variant is
+ok 431 - every published enum value is accepted exactly, and no variant is
+  ---
+  duration_ms: 4.456958
+  type: 'test'
+  ...
+# Subtest: descriptive text is preserved verbatim but never blank
+ok 432 - descriptive text is preserved verbatim but never blank
+  ---
+  duration_ms: 4.799623
+  type: 'test'
+  ...
+# Subtest: artifactId stays opaque
+ok 433 - artifactId stays opaque
+  ---
+  duration_ms: 0.39594
+  type: 'test'
+  ...
+# Subtest: byteLength distinguishes unknown from empty and rejects inexact counts
+ok 434 - byteLength distinguishes unknown from empty and rejects inexact counts
+  ---
+  duration_ms: 0.777053
+  type: 'test'
+  ...
+# Subtest: mediaType is a lowercase type/subtype without parameters
+ok 435 - mediaType is a lowercase type/subtype without parameters
+  ---
+  duration_ms: 0.970126
+  type: 'test'
+  ...
+# Subtest: fingerprints are closed and keep Job 1's algorithm and digest rules
+ok 436 - fingerprints are closed and keep Job 1's algorithm and digest rules
+  ---
+  duration_ms: 0.777605
+  type: 'test'
+  ...
+# Subtest: a record of any kind is selected only by an own, supported recordType
+ok 437 - a record of any kind is selected only by an own, supported recordType
+  ---
+  duration_ms: 0.73689
+  type: 'test'
+  ...
+# Subtest: the JSON decoder rejects every text fixture that JSON.parse would accept
+ok 438 - the JSON decoder rejects every text fixture that JSON.parse would accept
+  ---
+  duration_ms: 1.104007
+  type: 'test'
+  ...
+# Subtest: the JSON decoder compares decoded names within one object only
+ok 439 - the JSON decoder compares decoded names within one object only
+  ---
+  duration_ms: 1.045931
+  type: 'test'
+  ...
+# Subtest: the guide names every field, enum value and export, and its example is a valid set
+ok 440 - the guide names every field, enum value and export, and its example is a valid set
+  ---
+  duration_ms: 4.402705
+  type: 'test'
+  ...
+# Subtest: public declarations narrow valid records and discriminate by recordType
+ok 441 - public declarations narrow valid records and discriminate by recordType
+  ---
+  duration_ms: 3221.352525
+  type: 'test'
+  ...
+# Subtest: record set: valid fixture empty.json is accepted unchanged in any order and round-trips
+ok 442 - record set: valid fixture empty.json is accepted unchanged in any order and round-trips
+  ---
+  duration_ms: 5.419435
+  type: 'test'
+  ...
+# Subtest: record set: valid fixture forked-revisions.json is accepted unchanged in any order and round-trips
+ok 443 - record set: valid fixture forked-revisions.json is accepted unchanged in any order and round-trips
+  ---
+  duration_ms: 4.188
+  type: 'test'
+  ...
+# Subtest: record set: valid fixture related.json is accepted unchanged in any order and round-trips
+ok 444 - record set: valid fixture related.json is accepted unchanged in any order and round-trips
+  ---
+  duration_ms: 15.302264
+  type: 'test'
+  ...
+# Subtest: record set: valid fixture unattached-artifact.json is accepted unchanged in any order and round-trips
+ok 445 - record set: valid fixture unattached-artifact.json is accepted unchanged in any order and round-trips
+  ---
+  duration_ms: 0.749126
+  type: 'test'
+  ...
+# Subtest: record set: every invalid fixture has listed findings
+ok 446 - record set: every invalid fixture has listed findings
+  ---
+  duration_ms: 2.191546
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture duplicate-revision-id.json has exactly the listed findings
+ok 447 - record set: invalid fixture duplicate-revision-id.json has exactly the listed findings
+  ---
+  duration_ms: 1.224442
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture duplicate-subject-id.json has exactly the listed findings
+ok 448 - record set: invalid fixture duplicate-subject-id.json has exactly the listed findings
+  ---
+  duration_ms: 0.416436
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture subject-of-two-kinds.json has exactly the listed findings
+ok 449 - record set: invalid fixture subject-of-two-kinds.json has exactly the listed findings
+  ---
+  duration_ms: 5.464748
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture artifact-id-is-revision-id.json has exactly the listed findings
+ok 450 - record set: invalid fixture artifact-id-is-revision-id.json has exactly the listed findings
+  ---
+  duration_ms: 0.569244
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture dangling-model.json has exactly the listed findings
+ok 451 - record set: invalid fixture dangling-model.json has exactly the listed findings
+  ---
+  duration_ms: 0.456687
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture dangling-model-version.json has exactly the listed findings
+ok 452 - record set: invalid fixture dangling-model-version.json has exactly the listed findings
+  ---
+  duration_ms: 0.58714
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture dangling-source.json has exactly the listed findings
+ok 453 - record set: invalid fixture dangling-source.json has exactly the listed findings
+  ---
+  duration_ms: 1.896679
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture dangling-predecessor.json has exactly the listed findings
+ok 454 - record set: invalid fixture dangling-predecessor.json has exactly the listed findings
+  ---
+  duration_ms: 0.323827
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture wrong-kind-model.json has exactly the listed findings
+ok 455 - record set: invalid fixture wrong-kind-model.json has exactly the listed findings
+  ---
+  duration_ms: 2.100273
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture wrong-kind-predecessor.json has exactly the listed findings
+ok 456 - record set: invalid fixture wrong-kind-predecessor.json has exactly the listed findings
+  ---
+  duration_ms: 0.888721
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture predecessor-is-subject.json has exactly the listed findings
+ok 457 - record set: invalid fixture predecessor-is-subject.json has exactly the listed findings
+  ---
+  duration_ms: 0.359312
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture predecessor-of-other-subject.json has exactly the listed findings
+ok 458 - record set: invalid fixture predecessor-of-other-subject.json has exactly the listed findings
+  ---
+  duration_ms: 0.489322
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture predecessor-cycle.json has exactly the listed findings
+ok 459 - record set: invalid fixture predecessor-cycle.json has exactly the listed findings
+  ---
+  duration_ms: 0.793245
+  type: 'test'
+  ...
+# Subtest: record set: invalid fixture invalid-member.json has exactly the listed findings
+ok 460 - record set: invalid fixture invalid-member.json has exactly the listed findings
+  ---
+  duration_ms: 0.844067
+  type: 'test'
+  ...
+# Subtest: record set: one identifier cannot name subjects of two kinds
+ok 461 - record set: one identifier cannot name subjects of two kinds
+  ---
+  duration_ms: 1.479017
+  type: 'test'
+  ...
+# Subtest: record set: removing any referenced record leaves a dangling reference
+ok 462 - record set: removing any referenced record leaves a dangling reference
+  ---
+  duration_ms: 3.319647
+  type: 'test'
+  ...
+# Subtest: record set: equal names, labels and fingerprints never merge identities
+ok 463 - record set: equal names, labels and fingerprints never merge identities
+  ---
+  duration_ms: 0.627744
+  type: 'test'
+  ...
+# Subtest: record set: membership is many to many
+ok 464 - record set: membership is many to many
+  ---
+  duration_ms: 0.424639
+  type: 'test'
+  ...
+# Subtest: record set: references resolve to the subject, whichever revisions are present
+ok 465 - record set: references resolve to the subject, whichever revisions are present
+  ---
+  duration_ms: 2.164039
+  type: 'test'
+  ...
+# Subtest: record set: artifactId comparison is exact
+ok 466 - record set: artifactId comparison is exact
+  ---
+  duration_ms: 2.997074
+  type: 'test'
+  ...
+# Subtest: record set: a branch leading into a cycle is not itself reported as a member
+ok 467 - record set: a branch leading into a cycle is not itself reported as a member
+  ---
+  duration_ms: 0.548918
+  type: 'test'
+  ...
+# Subtest: record set: a revision naming itself is rejected as an invalid record
+ok 468 - record set: a revision naming itself is rejected as an invalid record
+  ---
+  duration_ms: 0.220469
+  type: 'test'
+  ...
+# Subtest: record set: long histories are checked without recursion
+ok 469 - record set: long histories are checked without recursion
+  ---
+  duration_ms: 441.495438
+  type: 'test'
+  ...
+# Subtest: record set: only a dense array of records is a set
+ok 470 - record set: only a dense array of records is a set
+  ---
+  duration_ms: 0.876608
+  type: 'test'
+  ...
+# Subtest: release claims retain identity when their label, artifact, version and event time coincide
+ok 471 - release claims retain identity when their label, artifact, version and event time coincide
+  ---
+  duration_ms: 6.802448
+  type: 'test'
+  ...
+# Subtest: release accepts artifact-only and version-only targets
+ok 472 - release accepts artifact-only and version-only targets
+  ---
+  duration_ms: 1.180341
+  type: 'test'
+  ...
+# Subtest: release rejects bad targets, identity, and extra fields
+ok 473 - release rejects bad targets, identity, and extra fields
+  ---
+  duration_ms: 1.682468
+  type: 'test'
+  ...
+# Subtest: lineage accepts fork with attributed, same-kind endpoints
+ok 474 - lineage accepts fork with attributed, same-kind endpoints
+  ---
+  duration_ms: 4.325529
+  type: 'test'
+  ...
+# Subtest: lineage accepts continuation with attributed, same-kind endpoints
+ok 475 - lineage accepts continuation with attributed, same-kind endpoints
+  ---
+  duration_ms: 0.434943
+  type: 'test'
+  ...
+# Subtest: lineage accepts fine-tune with attributed, same-kind endpoints
+ok 476 - lineage accepts fine-tune with attributed, same-kind endpoints
+  ---
+  duration_ms: 0.52104
+  type: 'test'
+  ...
+# Subtest: lineage accepts adapter-of with attributed, same-kind endpoints
+ok 477 - lineage accepts adapter-of with attributed, same-kind endpoints
+  ---
+  duration_ms: 0.525462
+  type: 'test'
+  ...
+# Subtest: lineage accepts merge-of with attributed, same-kind endpoints
+ok 478 - lineage accepts merge-of with attributed, same-kind endpoints
+  ---
+  duration_ms: 1.056849
+  type: 'test'
+  ...
+# Subtest: lineage accepts reimplementation with attributed, same-kind endpoints
+ok 479 - lineage accepts reimplementation with attributed, same-kind endpoints
+  ---
+  duration_ms: 0.53411
+  type: 'test'
+  ...
+# Subtest: competing lineage relations remain separately attributed
+ok 480 - competing lineage relations remain separately attributed
+  ---
+  duration_ms: 0.942963
+  type: 'test'
+  ...
+# Subtest: lineage rejects invalid relations, multiplicities and endpoint tags or IDs
+ok 481 - lineage rejects invalid relations, multiplicities and endpoint tags or IDs
+  ---
+  duration_ms: 1.337803
+  type: 'test'
+  ...
+# Subtest: lineage runtime rejects the child as a parent for either endpoint kind
+ok 482 - lineage runtime rejects the child as a parent for either endpoint kind
+  ---
+  duration_ms: 0.520459
+  type: 'test'
+  ...
+# Subtest: release-assertion requires valid attribution, assertion status and revision IDs
+ok 483 - release-assertion requires valid attribution, assertion status and revision IDs
+  ---
+  duration_ms: 0.922616
+  type: 'test'
+  ...
+# Subtest: release-assertion assertedAt requires an attributed qualifier and a valid instant or explicit null
+ok 484 - release-assertion assertedAt requires an attributed qualifier and a valid instant or explicit null
+  ---
+  duration_ms: 1.337063
+  type: 'test'
+  ...
+# Subtest: release-assertion eventTime requires an attributed qualifier and a valid instant or explicit null
+ok 485 - release-assertion eventTime requires an attributed qualifier and a valid instant or explicit null
+  ---
+  duration_ms: 1.062591
+  type: 'test'
+  ...
+# Subtest: lineage-assertion requires valid attribution, assertion status and revision IDs
+ok 486 - lineage-assertion requires valid attribution, assertion status and revision IDs
+  ---
+  duration_ms: 0.976124
+  type: 'test'
+  ...
+# Subtest: lineage-assertion assertedAt requires an attributed qualifier and a valid instant or explicit null
+ok 487 - lineage-assertion assertedAt requires an attributed qualifier and a valid instant or explicit null
+  ---
+  duration_ms: 1.648621
+  type: 'test'
+  ...
+# Subtest: v1 minimal, legacy and extended examples preserve their distinct revision contents
+ok 488 - v1 minimal, legacy and extended examples preserve their distinct revision contents
+  ---
+  duration_ms: 10.841227
+  type: 'test'
+  ...
+# Subtest: identity claims and control evidence are independent and preserve withheld references
+ok 489 - identity claims and control evidence are independent and preserve withheld references
+  ---
+  duration_ms: 2.634412
+  type: 'test'
+  ...
+# Subtest: affiliations preserve distinct attributions and require typed targets
+ok 490 - affiliations preserve distinct attributions and require typed targets
+  ---
+  duration_ms: 0.8908
+  type: 'test'
+  ...
+# Subtest: context and disclosure metadata reject blank, empty or repeated entries
+ok 491 - context and disclosure metadata reject blank, empty or repeated entries
+  ---
+  duration_ms: 1.338672
+  type: 'test'
+  ...
+# Subtest: validityPeriod accepts explicit uncertainty and inclusive calendar bounds without a clock
+ok 492 - validityPeriod accepts explicit uncertainty and inclusive calendar bounds without a clock
+  ---
+  duration_ms: 1.166323
+  type: 'test'
+  ...
+# Subtest: observationPeriod accepts explicit uncertainty and inclusive calendar bounds without a clock
+ok 493 - observationPeriod accepts explicit uncertainty and inclusive calendar bounds without a clock
+  ---
+  duration_ms: 0.785136
+  type: 'test'
+  ...
+# Subtest: SourceRecord declarations require attribution, typed IDs and evidence
+ok 494 - SourceRecord declarations require attribution, typed IDs and evidence
+  ---
+  duration_ms: 3221.746496
+  type: 'test'
+  ...
+# Subtest: v1 exports and reusable schema definitions agree with the vocabulary
+ok 495 - v1 exports and reusable schema definitions agree with the vocabulary
+  ---
+  duration_ms: 2.475565
+  type: 'test'
+  ...
+# Subtest: intakeDisposition accepts accepted-for-review alone and other dimensions reject it
+ok 496 - intakeDisposition accepts accepted-for-review alone and other dimensions reject it
+  ---
+  duration_ms: 0.874647
+  type: 'test'
+  ...
+# Subtest: intakeDisposition accepts needs-information alone and other dimensions reject it
+ok 497 - intakeDisposition accepts needs-information alone and other dimensions reject it
+  ---
+  duration_ms: 0.307976
+  type: 'test'
+  ...
+# Subtest: intakeDisposition accepts rejected-at-intake alone and other dimensions reject it
+ok 498 - intakeDisposition accepts rejected-at-intake alone and other dimensions reject it
+  ---
+  duration_ms: 0.426605
+  type: 'test'
+  ...
+# Subtest: intakeDisposition accepts withdrawn-closed alone and other dimensions reject it
+ok 499 - intakeDisposition accepts withdrawn-closed alone and other dimensions reject it
+  ---
+  duration_ms: 0.271134
+  type: 'test'
+  ...
+# Subtest: intakeDisposition rejects unknown, mistyped and claim-only values
+ok 500 - intakeDisposition rejects unknown, mistyped and claim-only values
+  ---
+  duration_ms: 0.669766
+  type: 'test'
+  ...
+# Subtest: archiveClass accepts core alone and other dimensions reject it
+ok 501 - archiveClass accepts core alone and other dimensions reject it
+  ---
+  duration_ms: 0.367257
+  type: 'test'
+  ...
+# Subtest: archiveClass accepts historical-registry alone and other dimensions reject it
+ok 502 - archiveClass accepts historical-registry alone and other dimensions reject it
+  ---
+  duration_ms: 0.245297
+  type: 'test'
+  ...
+# Subtest: archiveClass rejects unknown, mistyped and claim-only values
+ok 503 - archiveClass rejects unknown, mistyped and claim-only values
+  ---
+  duration_ms: 0.375511
+  type: 'test'
+  ...
+# Subtest: custodyState accepts declared alone and other dimensions reject it
+ok 504 - custodyState accepts declared alone and other dimensions reject it
+  ---
+  duration_ms: 0.345999
+  type: 'test'
+  ...
+# Subtest: custodyState accepts observed alone and other dimensions reject it
+ok 505 - custodyState accepts observed alone and other dimensions reject it
+  ---
+  duration_ms: 0.210775
+  type: 'test'
+  ...
+# Subtest: custodyState accepts integrity-checked alone and other dimensions reject it
+ok 506 - custodyState accepts integrity-checked alone and other dimensions reject it
+  ---
+  duration_ms: 0.186221
+  type: 'test'
+  ...
+# Subtest: custodyState accepts recently-retrievable alone and other dimensions reject it
+ok 507 - custodyState accepts recently-retrievable alone and other dimensions reject it
+  ---
+  duration_ms: 0.183275
+  type: 'test'
+  ...
+# Subtest: custodyState rejects unknown, mistyped and claim-only values
+ok 508 - custodyState rejects unknown, mistyped and claim-only values
+  ---
+  duration_ms: 0.331352
+  type: 'test'
+  ...
+# Subtest: all pairs and triples are independent, including registry with explicit custody
+ok 509 - all pairs and triples are independent, including registry with explicit custody
+  ---
+  duration_ms: 2.447353
+  type: 'test'
+  ...
+# Subtest: closed object requires version 1 and at least one dimension
+ok 510 - closed object requires version 1 and at least one dimension
+  ---
+  duration_ms: 0.535351
+  type: 'test'
+  ...
+# Subtest: 0 bytes-match --reference fixtures/files/sample.reference.json --file fixtures/files/sample.bin
+ok 511 - 0 bytes-match --reference fixtures/files/sample.reference.json --file fixtures/files/sample.bin
+  ---
+  duration_ms: 765.227793
+  type: 'test'
+  ...
+# Subtest: 0 bytes-match --reference fixtures/cli/quoted.json --file fixtures/files/sample.bin
+ok 512 - 0 bytes-match --reference fixtures/cli/quoted.json --file fixtures/files/sample.bin
+  ---
+  duration_ms: 741.771479
+  type: 'test'
+  ...
+# Subtest: 0 bytes-match --reference fixtures/files/empty.reference.json --file fixtures/files/empty.bin --scope whole-file
+ok 513 - 0 bytes-match --reference fixtures/files/empty.reference.json --file fixtures/files/empty.bin --scope whole-file
+  ---
+  duration_ms: 690.284517
+  type: 'test'
+  ...
+# Subtest: 1 digest-mismatch --reference fixtures/files/sample.reference.json --file fixtures/files/modified.bin
+ok 514 - 1 digest-mismatch --reference fixtures/files/sample.reference.json --file fixtures/files/modified.bin
+  ---
+  duration_ms: 677.358699
+  type: 'test'
+  ...
+# Subtest: 1 length-exceeded --reference fixtures/files/sample.reference.json --file fixtures/files/appended.bin
+ok 515 - 1 length-exceeded --reference fixtures/files/sample.reference.json --file fixtures/files/appended.bin
+  ---
+  duration_ms: 583.13848
+  type: 'test'
+  ...
+# Subtest: 2 truncated --reference fixtures/files/sample.reference.json --file fixtures/files/truncated.bin
+ok 516 - 2 truncated --reference fixtures/files/sample.reference.json --file fixtures/files/truncated.bin
+  ---
+  duration_ms: 736.175244
+  type: 'test'
+  ...
+# Subtest: 3 missing-reference --file fixtures/files/sample.bin
+ok 517 - 3 missing-reference --file fixtures/files/sample.bin
+  ---
+  duration_ms: 724.741359
+  type: 'test'
+  ...
+# Subtest: 3 missing-reference --reference fixtures/files/absent.reference.json --file fixtures/files/absent.bin
+ok 518 - 3 missing-reference --reference fixtures/files/absent.reference.json --file fixtures/files/absent.bin
+  ---
+  duration_ms: 760.988606
+  type: 'test'
+  ...
+# Subtest: 3 unsupported-algorithm --reference fixtures/files/unsupported-algorithm.reference.json --file fixtures/files/absent.bin
+ok 519 - 3 unsupported-algorithm --reference fixtures/files/unsupported-algorithm.reference.json --file fixtures/files/absent.bin
+  ---
+  duration_ms: 629.827038
+  type: 'test'
+  ...
+# Subtest: 4 malformed-reference --reference fixtures/files/malformed.reference.json --file fixtures/files/absent.bin
+ok 520 - 4 malformed-reference --reference fixtures/files/malformed.reference.json --file fixtures/files/absent.bin
+  ---
+  duration_ms: 566.280117
+  type: 'test'
+  ...
+# Subtest: 4 malformed-reference --reference fixtures/cli/broken.txt --file fixtures/files/sample.bin
+ok 521 - 4 malformed-reference --reference fixtures/cli/broken.txt --file fixtures/files/sample.bin
+  ---
+  duration_ms: 519.0928
+  type: 'test'
+  ...
+# Subtest: 4 malformed-reference --reference fixtures/cli/null.json --file fixtures/files/sample.bin
+ok 522 - 4 malformed-reference --reference fixtures/cli/null.json --file fixtures/files/sample.bin
+  ---
+  duration_ms: 523.133329
+  type: 'test'
+  ...
+# Subtest: 4 scope-mismatch --reference fixtures/files/scope-mismatch.reference.json --file fixtures/files/absent.bin
+ok 523 - 4 scope-mismatch --reference fixtures/files/scope-mismatch.reference.json --file fixtures/files/absent.bin
+  ---
+  duration_ms: 525.25187
+  type: 'test'
+  ...
+# Subtest: 4 scope-mismatch --reference fixtures/files/sample.reference.json --file fixtures/files/absent.bin --scope component
+ok 524 - 4 scope-mismatch --reference fixtures/files/sample.reference.json --file fixtures/files/absent.bin --scope component
+  ---
+  duration_ms: 518.940341
+  type: 'test'
+  ...
+# Subtest: 4 scope-mismatch --reference fixtures/files/scope-mismatch.reference.json --file fixtures/files/absent.bin --scope component
+ok 525 - 4 scope-mismatch --reference fixtures/files/scope-mismatch.reference.json --file fixtures/files/absent.bin --scope component
+  ---
+  duration_ms: 544.216237
+  type: 'test'
+  ...
+# Subtest: 4 bad-usage --reference fixtures/files/sample.reference.json
+ok 526 - 4 bad-usage --reference fixtures/files/sample.reference.json
+  ---
+  duration_ms: 545.12289
+  type: 'test'
+  ...
+# Subtest: 4 bad-usage --reference fixtures/files/sample.reference.json --file fixtures/files/sample.bin --unknown
+ok 527 - 4 bad-usage --reference fixtures/files/sample.reference.json --file fixtures/files/sample.bin --unknown
+  ---
+  duration_ms: 478.129103
+  type: 'test'
+  ...
+# Subtest: 4 bad-usage --reference fixtures/files/sample.reference.json --file fixtures/files/sample.bin --file fixtures/files/sample.bin
+ok 528 - 4 bad-usage --reference fixtures/files/sample.reference.json --file fixtures/files/sample.bin --file fixtures/files/sample.bin
+  ---
+  duration_ms: 483.476616
+  type: 'test'
+  ...
+# Subtest: 4 bad-usage --reference fixtures/files/sample.reference.json --file
+ok 529 - 4 bad-usage --reference fixtures/files/sample.reference.json --file
+  ---
+  duration_ms: 519.961248
+  type: 'test'
+  ...
+# Subtest: 5 io-error --reference fixtures/files/sample.reference.json --file fixtures/files/absent.bin
+ok 530 - 5 io-error --reference fixtures/files/sample.reference.json --file fixtures/files/absent.bin
+  ---
+  duration_ms: 493.993577
+  type: 'test'
+  ...
+# Subtest: 5 io-error --reference fixtures/cli --file fixtures/files/sample.bin
+ok 531 - 5 io-error --reference fixtures/cli --file fixtures/files/sample.bin
+  ---
+  duration_ms: 565.703054
+  type: 'test'
+  ...
+# Subtest: built bin, help and version
+ok 532 - built bin, help and version
+  ---
+  duration_ms: 479.657313
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: versioned 2020-12 schema and nonempty fixture catalogs
+ok 533 - ArtifactReference: versioned 2020-12 schema and nonempty fixture catalogs
+  ---
+  duration_ms: 4.739072
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: valid fixture empty-file.json
+ok 534 - ArtifactReference: valid fixture empty-file.json
+  ---
+  duration_ms: 2.000838
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: valid fixture other-scope.json
+ok 535 - ArtifactReference: valid fixture other-scope.json
+  ---
+  duration_ms: 0.359756
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: valid fixture same-bytes-distinct-identity.json
+ok 536 - ArtifactReference: valid fixture same-bytes-distinct-identity.json
+  ---
+  duration_ms: 0.289348
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: valid fixture sha256-abc.json
+ok 537 - ArtifactReference: valid fixture sha256-abc.json
+  ---
+  duration_ms: 0.392022
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: valid fixture unsupported-algorithm.json
+ok 538 - ArtifactReference: valid fixture unsupported-algorithm.json
+  ---
+  duration_ms: 0.258406
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: invalid fixture bad-hex.json has named, located errors
+ok 539 - ArtifactReference: invalid fixture bad-hex.json has named, located errors
+  ---
+  duration_ms: 1.130619
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: invalid fixture missing-field.json has named, located errors
+ok 540 - ArtifactReference: invalid fixture missing-field.json has named, located errors
+  ---
+  duration_ms: 0.47891
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: invalid fixture negative-length.json has named, located errors
+ok 541 - ArtifactReference: invalid fixture negative-length.json has named, located errors
+  ---
+  duration_ms: 0.446476
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: invalid fixture odd-hex.json has named, located errors
+ok 542 - ArtifactReference: invalid fixture odd-hex.json has named, located errors
+  ---
+  duration_ms: 0.419036
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: invalid fixture short-sha256.json has named, located errors
+ok 543 - ArtifactReference: invalid fixture short-sha256.json has named, located errors
+  ---
+  duration_ms: 0.402253
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: invalid fixture unknown-fingerprint-property.json has named, located errors
+ok 544 - ArtifactReference: invalid fixture unknown-fingerprint-property.json has named, located errors
+  ---
+  duration_ms: 0.335641
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: invalid fixture unknown-property.json has named, located errors
+ok 545 - ArtifactReference: invalid fixture unknown-property.json has named, located errors
+  ---
+  duration_ms: 0.296299
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: invalid fixture unsafe-length.json has named, located errors
+ok 546 - ArtifactReference: invalid fixture unsafe-length.json has named, located errors
+  ---
+  duration_ms: 0.328163
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: invalid fixture wrong-type.json has named, located errors
+ok 547 - ArtifactReference: invalid fixture wrong-type.json has named, located errors
+  ---
+  duration_ms: 0.392222
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: invalid fixture wrong-version.json has named, located errors
+ok 548 - ArtifactReference: invalid fixture wrong-version.json has named, located errors
+  ---
+  duration_ms: 0.391838
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: every required field is required and root values have paths
+ok 549 - ArtifactReference: every required field is required and root values have paths
+  ---
+  duration_ms: 0.739865
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: no coercion, defaults, removal or inherited required properties
+ok 550 - ArtifactReference: no coercion, defaults, removal or inherited required properties
+  ---
+  duration_ms: 0.344075
+  type: 'test'
+  ...
+# Subtest: ArtifactReference: errors snapshot all failures and escape JSON Pointer tokens
+ok 551 - ArtifactReference: errors snapshot all failures and escape JSON Pointer tokens
+  ---
+  duration_ms: 0.384574
+  type: 'test'
+  ...
+# Subtest: VerificationResult: versioned 2020-12 schema and nonempty fixture catalogs
+ok 552 - VerificationResult: versioned 2020-12 schema and nonempty fixture catalogs
+  ---
+  duration_ms: 0.321539
+  type: 'test'
+  ...
+# Subtest: VerificationResult: valid fixture bad-usage.json
+ok 553 - VerificationResult: valid fixture bad-usage.json
+  ---
+  duration_ms: 5.701096
+  type: 'test'
+  ...
+# Subtest: VerificationResult: valid fixture io-error-after-read.json
+ok 554 - VerificationResult: valid fixture io-error-after-read.json
+  ---
+  duration_ms: 0.4736
+  type: 'test'
+  ...
+# Subtest: VerificationResult: valid fixture io-error-unknown-reference.json
+ok 555 - VerificationResult: valid fixture io-error-unknown-reference.json
+  ---
+  duration_ms: 0.341966
+  type: 'test'
+  ...
+# Subtest: VerificationResult: valid fixture io-error.json
+ok 556 - VerificationResult: valid fixture io-error.json
+  ---
+  duration_ms: 0.479851
+  type: 'test'
+  ...
+# Subtest: VerificationResult: valid fixture length-exceeded.json
+ok 557 - VerificationResult: valid fixture length-exceeded.json
+  ---
+  duration_ms: 0.447181
+  type: 'test'
+  ...
+# Subtest: VerificationResult: valid fixture malformed-reference.json
+ok 558 - VerificationResult: valid fixture malformed-reference.json
+  ---
+  duration_ms: 0.302682
+  type: 'test'
+  ...
+# Subtest: VerificationResult: valid fixture match.json
+ok 559 - VerificationResult: valid fixture match.json
+  ---
+  duration_ms: 0.394399
+  type: 'test'
+  ...
+# Subtest: VerificationResult: valid fixture mismatch.json
+ok 560 - VerificationResult: valid fixture mismatch.json
+  ---
+  duration_ms: 0.461513
+  type: 'test'
+  ...
+# Subtest: VerificationResult: valid fixture missing-reference.json
+ok 561 - VerificationResult: valid fixture missing-reference.json
+  ---
+  duration_ms: 0.246892
+  type: 'test'
+  ...
+# Subtest: VerificationResult: valid fixture partial-empty.json
+ok 562 - VerificationResult: valid fixture partial-empty.json
+  ---
+  duration_ms: 0.275111
+  type: 'test'
+  ...
+# Subtest: VerificationResult: valid fixture partial.json
+ok 563 - VerificationResult: valid fixture partial.json
+  ---
+  duration_ms: 0.248276
+  type: 'test'
+  ...
+# Subtest: VerificationResult: valid fixture scope-mismatch.json
+ok 564 - VerificationResult: valid fixture scope-mismatch.json
+  ---
+  duration_ms: 0.241664
+  type: 'test'
+  ...
+# Subtest: VerificationResult: valid fixture unsupported-algorithm.json
+ok 565 - VerificationResult: valid fixture unsupported-algorithm.json
+  ---
+  duration_ms: 0.192995
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture bad-hex.json has named, located errors
+ok 566 - VerificationResult: invalid fixture bad-hex.json has named, located errors
+  ---
+  duration_ms: 0.381905
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture missing-field.json has named, located errors
+ok 567 - VerificationResult: invalid fixture missing-field.json has named, located errors
+  ---
+  duration_ms: 0.379087
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture missing-measurement-field.json has named, located errors
+ok 568 - VerificationResult: invalid fixture missing-measurement-field.json has named, located errors
+  ---
+  duration_ms: 0.37594
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture negative-length.json has named, located errors
+ok 569 - VerificationResult: invalid fixture negative-length.json has named, located errors
+  ---
+  duration_ms: 1.700244
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture short-sha256.json has named, located errors
+ok 570 - VerificationResult: invalid fixture short-sha256.json has named, located errors
+  ---
+  duration_ms: 0.568181
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture unknown-match-measurement.json has named, located errors
+ok 571 - VerificationResult: invalid fixture unknown-match-measurement.json has named, located errors
+  ---
+  duration_ms: 0.391031
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture unknown-measurement-property.json has named, located errors
+ok 572 - VerificationResult: invalid fixture unknown-measurement-property.json has named, located errors
+  ---
+  duration_ms: 0.531652
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture unknown-outcome.json has named, located errors
+ok 573 - VerificationResult: invalid fixture unknown-outcome.json has named, located errors
+  ---
+  duration_ms: 0.569763
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture unknown-property.json has named, located errors
+ok 574 - VerificationResult: invalid fixture unknown-property.json has named, located errors
+  ---
+  duration_ms: 0.468572
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture wrong-exit-code.json has named, located errors
+ok 575 - VerificationResult: invalid fixture wrong-exit-code.json has named, located errors
+  ---
+  duration_ms: 0.540534
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture wrong-reason.json has named, located errors
+ok 576 - VerificationResult: invalid fixture wrong-reason.json has named, located errors
+  ---
+  duration_ms: 0.530756
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture wrong-tool.json has named, located errors
+ok 577 - VerificationResult: invalid fixture wrong-tool.json has named, located errors
+  ---
+  duration_ms: 0.343633
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture wrong-type.json has named, located errors
+ok 578 - VerificationResult: invalid fixture wrong-type.json has named, located errors
+  ---
+  duration_ms: 0.371038
+  type: 'test'
+  ...
+# Subtest: VerificationResult: invalid fixture wrong-version.json has named, located errors
+ok 579 - VerificationResult: invalid fixture wrong-version.json has named, located errors
+  ---
+  duration_ms: 0.300544
+  type: 'test'
+  ...
+# Subtest: VerificationResult: every required field is required and root values have paths
+ok 580 - VerificationResult: every required field is required and root values have paths
+  ---
+  duration_ms: 1.413539
+  type: 'test'
+  ...
+# Subtest: VerificationResult: no coercion, defaults, removal or inherited required properties
+ok 581 - VerificationResult: no coercion, defaults, removal or inherited required properties
+  ---
+  duration_ms: 0.341192
+  type: 'test'
+  ...
+# Subtest: VerificationResult: errors snapshot all failures and escape JSON Pointer tokens
+ok 582 - VerificationResult: errors snapshot all failures and escape JSON Pointer tokens
+  ---
+  duration_ms: 0.320305
+  type: 'test'
+  ...
+# Subtest: known original bytes and independent artifact identities
+ok 583 - known original bytes and independent artifact identities
+  ---
+  duration_ms: 0.982213
+  type: 'test'
+  ...
+# Subtest: unknown algorithm and scope names are valid data, preserved without normalization
+ok 584 - unknown algorithm and scope names are valid data, preserved without normalization
+  ---
+  duration_ms: 0.411571
+  type: 'test'
+  ...
+# Subtest: names must be nonblank; opaque artifact IDs need no URL resolution or format
+ok 585 - names must be nonblank; opaque artifact IDs need no URL resolution or format
+  ---
+  duration_ms: 0.425888
+  type: 'test'
+  ...
+# Subtest: hex encodes bytes strictly, including unsupported algorithms and trailing newlines
+ok 586 - hex encodes bytes strictly, including unsupported algorithms and trailing newlines
+  ---
+  duration_ms: 2.111881
+  type: 'test'
+  ...
+# Subtest: byte counts are safe nonnegative integers; zero and unknown stay distinct
+ok 587 - byte counts are safe nonnegative integers; zero and unknown stay distinct
+  ---
+  duration_ms: 1.279183
+  type: 'test'
+  ...
+# Subtest: all outcome, reason and exit-code combinations are checked; only match exits zero
+ok 588 - all outcome, reason and exit-code combinations are checked; only match exits zero
+  ---
+  duration_ms: 8.027555
+  type: 'test'
+  ...
+# Subtest: assessed results require known identity and measurements; unknown is never a match
+ok 589 - assessed results require known identity and measurements; unknown is never a match
+  ---
+  duration_ms: 0.855174
+  type: 'test'
+  ...
+# Subtest: compiled validators read schemas at runtime relative to the module, not cwd
+ok 590 - compiled validators read schemas at runtime relative to the module, not cwd
+  ---
+  duration_ms: 291.637941
+  type: 'test'
+  ...
+# Subtest: public declarations narrow valid inputs and discriminate verification outcomes
+ok 591 - public declarations narrow valid inputs and discriminate verification outcomes
+  ---
+  duration_ms: 3208.248406
+  type: 'test'
+  ...
+# Subtest: AC-3: imported matches must agree on both measurements
+ok 592 - AC-3: imported matches must agree on both measurements
+  ---
+  duration_ms: 0.869158
+  type: 'test'
+  ...
+# Subtest: AC-3: other byte findings must agree with the reported observations
+ok 593 - AC-3: other byte findings must agree with the reported observations
+  ---
+  duration_ms: 0.699046
+  type: 'test'
+  ...
+# Subtest: AC-8: result schema binds assessed evidence to whole-file SHA-256
+ok 594 - AC-8: result schema binds assessed evidence to whole-file SHA-256
+  ---
+  duration_ms: 81.492348
+  type: 'test'
+  ...
+# Subtest: AC-3: byteLength tokens agree with exact rational arithmetic
+ok 595 - AC-3: byteLength tokens agree with exact rational arithmetic
+  ---
+  duration_ms: 102.894769
+  type: 'test'
+  ...
+# Subtest: guide outcomes and reasons agree with the contracts
+ok 596 - guide outcomes and reasons agree with the contracts
+  ---
+  duration_ms: 2.50405
+  type: 'test'
+  ...
+# Subtest: replay every documented verification and compare stdout and status
+ok 597 - replay every documented verification and compare stdout and status
+  ---
+  duration_ms: 1857.617022
+  type: 'test'
+  ...
+# Subtest: each acceptance criterion names a test in its rerun suite
+ok 598 - each acceptance criterion names a test in its rerun suite
+  ---
+  duration_ms: 5.766463
+  type: 'test'
+  ...
+# AC-12: fresh child per file, --max-old-space-size=32; maxRSS from process.resourceUsage()
+# file size        outcome   exit  peak RSS (MiB)  peak RSS (KiB)
+# 1 MiB            match        0           76.90           78744
+# 16 MiB           match        0           84.36           86380
+# 128 MiB          match        0           94.05           96308
+# 128 MiB - 1 B    partial      2           93.67           95916
+# Subtest: AC-12: 1, 16 and 128 MiB stream under a 32 MiB heap with bounded RSS growth
+ok 599 - AC-12: 1, 16 and 128 MiB stream under a 32 MiB heap with bounded RSS growth
+  ---
+  duration_ms: 4359.124318
+  type: 'test'
+  ...
+# Subtest: Node.js LTS is pinned to an exact patch in .nvmrc and engines
+ok 600 - Node.js LTS is pinned to an exact patch in .nvmrc and engines
+  ---
+  duration_ms: 2.317369
+  type: 'test'
+  ...
+# Subtest: running Node.js matches the pin (exact under TESSERA_STRICT_RUNTIME, same major otherwise)
+ok 601 - running Node.js matches the pin (exact under TESSERA_STRICT_RUNTIME, same major otherwise)
+  ---
+  duration_ms: 0.357498
+  type: 'test'
+  ...
+# Subtest: npm is pinned via packageManager and engines
+ok 602 - npm is pinned via packageManager and engines
+  ---
+  duration_ms: 234.721217
+  type: 'test'
+  ...
+# Subtest: package is private ESM with the required scripts and bin wiring
+ok 603 - package is private ESM with the required scripts and bin wiring
+  ---
+  duration_ms: 1.480135
+  type: 'test'
+  ...
+# Subtest: every dependency is pinned to a vendored tarball (direct and transitive)
+ok 604 - every dependency is pinned to a vendored tarball (direct and transitive)
+  ---
+  duration_ms: 3.162233
+  type: 'test'
+  ...
+# Subtest: lockfile is complete, integrity-pinned, offline-resolvable and hook-free
+ok 605 - lockfile is complete, integrity-pinned, offline-resolvable and hook-free
+  ---
+  duration_ms: 29.649235
+  type: 'test'
+  ...
+# Subtest: vendor/npm holds exactly the locked tarballs, with origins, integrity and licenses
+ok 606 - vendor/npm holds exactly the locked tarballs, with origins, integrity and licenses
+  ---
+  duration_ms: 4.602766
+  type: 'test'
+  ...
+# Subtest: installed node_modules match the lock exactly
+ok 607 - installed node_modules match the lock exactly
+  ---
+  duration_ms: 2.142999
+  type: 'test'
+  ...
+# Subtest: tsconfig enforces strict NodeNext compilation from src to dist
+ok 608 - tsconfig enforces strict NodeNext compilation from src to dist
+  ---
+  duration_ms: 0.494635
+  type: 'test'
+  ...
+# Subtest: built dist exports tool identity equal to package.json
+ok 609 - built dist exports tool identity equal to package.json
+  ---
+  duration_ms: 2.671975
+  type: 'test'
+  ...
+# Subtest: pinned compiler builds strict code against Ajv 2020-12 + ajv-formats, and refuses to emit on error
+ok 610 - pinned compiler builds strict code against Ajv 2020-12 + ajv-formats, and refuses to emit on error
+  ---
+  duration_ms: 5784.976643
+  type: 'test'
+  ...
+# Subtest: check script fails fast on a missing suite before installing
+ok 611 - check script fails fast on a missing suite before installing
+  ---
+  duration_ms: 87.147631
+  type: 'test'
+  ...
+# Subtest: check script runs install:offline, typecheck, build and node:test offline
+ok 612 - check script runs install:offline, typecheck, build and node:test offline
+  ---
+  duration_ms: 0.399681
+  type: 'test'
+  ...
+# Subtest: test processes run with network disabled under npm run check
+ok 613 - test processes run with network disabled under npm run check
+  ---
+  duration_ms: 24.442783
+  type: 'test'
+  ...
+# Subtest: Azure pipeline: branch pushes, main PRs, clean checkout, pinned Node/npm, npm run check
+ok 614 - Azure pipeline: branch pushes, main PRs, clean checkout, pinned Node/npm, npm run check
+  ---
+  duration_ms: 0.509569
+  type: 'test'
+  ...
+# Subtest: .gitignore ignores only generated output and installs
+ok 615 - .gitignore ignores only generated output and installs
+  ---
+  duration_ms: 0.477755
+  type: 'test'
+  ...
+# Subtest: FIPS 180 SHA-256 digest of 'abc' matches the known vector and the sample fixture
+ok 616 - FIPS 180 SHA-256 digest of 'abc' matches the known vector and the sample fixture
+  ---
+  duration_ms: 6.137356
+  type: 'test'
+  ...
+# Subtest: AC-4: matching bytes exit 0 with outcome match / bytes-match
+ok 617 - AC-4: matching bytes exit 0 with outcome match / bytes-match
+  ---
+  duration_ms: 16.591736
+  type: 'test'
+  ...
+# Subtest: AC-5: a byte changed in place is mismatch / digest-mismatch, non-zero exit
+ok 618 - AC-5: a byte changed in place is mismatch / digest-mismatch, non-zero exit
+  ---
+  duration_ms: 2.684451
+  type: 'test'
+  ...
+# Subtest: AC-5: bytes appended past byteLength are mismatch / length-exceeded, and the digest is never finalized
+ok 619 - AC-5: bytes appended past byteLength are mismatch / length-exceeded, and the digest is never finalized
+  ---
+  duration_ms: 2.388838
+  type: 'test'
+  ...
+# Subtest: AC-6: a truncated file is partial / truncated and never match, across chunk sizes
+ok 620 - AC-6: a truncated file is partial / truncated and never match, across chunk sizes
+  ---
+  duration_ms: 10.621548
+  type: 'test'
+  ...
+# Subtest: AC-6: an empty observation of a nonempty reference is partial, not a zero-length match
+ok 621 - AC-6: an empty observation of a nonempty reference is partial, not a zero-length match
+  ---
+  duration_ms: 3.114737
+  type: 'test'
+  ...
+# Subtest: AC-7: a missing reference is unverifiable / missing-reference, with no file access
+ok 622 - AC-7: a missing reference is unverifiable / missing-reference, with no file access
+  ---
+  duration_ms: 2.506237
+  type: 'test'
+  ...
+# Subtest: AC-7: an unsupported algorithm is unverifiable / unsupported-algorithm, and no other digest is computed
+ok 623 - AC-7: an unsupported algorithm is unverifiable / unsupported-algorithm, and no other digest is computed
+  ---
+  duration_ms: 0.420974
+  type: 'test'
+  ...
+# Subtest: AC-8: a scope mismatch is invalid / scope-mismatch, decided before the file is opened
+ok 624 - AC-8: a scope mismatch is invalid / scope-mismatch, decided before the file is opened
+  ---
+  duration_ms: 1.575375
+  type: 'test'
+  ...
+# Subtest: AC-8/AC-3: a malformed reference is invalid / malformed-reference without reading a null context
+ok 625 - AC-8/AC-3: a malformed reference is invalid / malformed-reference without reading a null context
+  ---
+  duration_ms: 0.545115
+  type: 'test'
+  ...
+# Subtest: AC-11: bad usage (blank path, blank scope) is invalid / bad-usage, exit 4
+ok 626 - AC-11: bad usage (blank path, blank scope) is invalid / bad-usage, exit 4
+  ---
+  duration_ms: 0.441599
+  type: 'test'
+  ...
+# Subtest: AC-9: two artifactIds over the same bytes each match and stay distinct
+ok 627 - AC-9: two artifactIds over the same bytes each match and stay distinct
+  ---
+  duration_ms: 6.524705
+  type: 'test'
+  ...
+# Subtest: AC-9: one artifactId over different bytes is mismatch, not a merged identity
+ok 628 - AC-9: one artifactId over different bytes is mismatch, not a merged identity
+  ---
+  duration_ms: 1.444104
+  type: 'test'
+  ...
+# Subtest: an unreadable (missing) path is error / io-error with no finalized digest
+ok 629 - an unreadable (missing) path is error / io-error with no finalized digest
+  ---
+  duration_ms: 2.089274
+  type: 'test'
+  ...
+# Subtest: a known empty byte sequence matches an empty-file reference
+ok 630 - a known empty byte sequence matches an empty-file reference
+  ---
+  duration_ms: 1.343235
+  type: 'test'
+  ...
+# Subtest: AC-10: human and JSON renderings of a result carry the same semantics
+ok 631 - AC-10: human and JSON renderings of a result carry the same semantics
+  ---
+  duration_ms: 1.395542
+  type: 'test'
+  ...
+# Subtest: AC-12: bounded-memory streaming yields identical outcomes regardless of chunk size
+ok 632 - AC-12: bounded-memory streaming yields identical outcomes regardless of chunk size
+  ---
+  duration_ms: 16.467248
+  type: 'test'
+  ...
+# Subtest: AC-13: verifyArtifact uses only node:crypto SHA-256 over a readable stream, counting real bytes
+ok 633 - AC-13: verifyArtifact uses only node:crypto SHA-256 over a readable stream, counting real bytes
+  ---
+  duration_ms: 0.571917
+  type: 'test'
+  ...
+# Subtest: AC-8: equal unsupported scopes are rejected before reading bytes
+ok 634 - AC-8: equal unsupported scopes are rejected before reading bytes
+  ---
+  duration_ms: 0.747523
+  type: 'test'
+  ...
+# Subtest: AC-9: concurrent calls preserve each submitted identity
+ok 635 - AC-9: concurrent calls preserve each submitted identity
+  ---
+  duration_ms: 1.958102
+  type: 'test'
+  ...
+# Subtest: AC-9: a caller cannot change the assertion in flight
+ok 636 - AC-9: a caller cannot change the assertion in flight
+  ---
+  duration_ms: 5.956259
+  type: 'test'
+  ...
+1..636
+# tests 765
+# suites 13
+# pass 765
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53347.633637

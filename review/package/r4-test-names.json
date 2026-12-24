@@ -1,0 +1,3062 @@
+[
+  {
+    "name": "AC-1: reproducible install and build inputs / required scripts exist and every locked package resolves to a vendored file",
+    "status": "ok"
+  },
+  {
+    "name": "AC-2: offline checks refuse outbound connections / the suite runs under the runner's guard and outbound TCP is refused",
+    "status": "ok"
+  },
+  {
+    "name": "AC-2: offline checks refuse outbound connections / CLI subprocess launch settings carry the guard into children",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/files/malformed.reference.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/cli/broken.txt",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/cli/null.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/acceptance/invalid-utf8.reference.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/references/invalid/bad-hex.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/references/invalid/missing-field.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/references/invalid/negative-length.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/references/invalid/odd-hex.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/references/invalid/short-sha256.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/references/invalid/unknown-fingerprint-property.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/references/invalid/unknown-property.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/references/invalid/unsafe-length.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/references/invalid/wrong-type.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: malformed references are invalid with exit 4 / malformed fixtures/references/invalid/wrong-version.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-4: matching original bytes exit 0 / original abc",
+    "status": "ok"
+  },
+  {
+    "name": "AC-4: matching original bytes exit 0 / empty original",
+    "status": "ok"
+  },
+  {
+    "name": "AC-4: matching original bytes exit 0 / original binary bytes",
+    "status": "ok"
+  },
+  {
+    "name": "AC-5: modified or excess bytes mismatch with exit 1 / modified abc",
+    "status": "ok"
+  },
+  {
+    "name": "AC-5: modified or excess bytes mismatch with exit 1 / modified binary byte",
+    "status": "ok"
+  },
+  {
+    "name": "AC-5: modified or excess bytes mismatch with exit 1 / appended byte",
+    "status": "ok"
+  },
+  {
+    "name": "AC-5: modified or excess bytes mismatch with exit 1 / overrun despite equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-5: modified or excess bytes mismatch with exit 1 / nonempty file against empty reference",
+    "status": "ok"
+  },
+  {
+    "name": "AC-6: truncated input is partial with exit 2, never match / truncated abc",
+    "status": "ok"
+  },
+  {
+    "name": "AC-6: truncated input is partial with exit 2, never match / truncated binary bytes",
+    "status": "ok"
+  },
+  {
+    "name": "AC-6: truncated input is partial with exit 2, never match / empty prefix of nonempty file",
+    "status": "ok"
+  },
+  {
+    "name": "AC-6: truncated input is partial with exit 2, never match / truncated despite equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-7: absent references and unsupported algorithms are unverifiable with exit 3 / omitted reference",
+    "status": "ok"
+  },
+  {
+    "name": "AC-7: absent references and unsupported algorithms are unverifiable with exit 3 / missing reference path",
+    "status": "ok"
+  },
+  {
+    "name": "AC-7: absent references and unsupported algorithms are unverifiable with exit 3 / missing reference and file",
+    "status": "ok"
+  },
+  {
+    "name": "AC-7: absent references and unsupported algorithms are unverifiable with exit 3 / unsupported sha-512",
+    "status": "ok"
+  },
+  {
+    "name": "AC-7: absent references and unsupported algorithms are unverifiable with exit 3 / algorithm alias with equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-7: absent references and unsupported algorithms are unverifiable with exit 3 / uppercase algorithm with equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-7: absent references and unsupported algorithms are unverifiable with exit 3 / unsupported algorithm with equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-7: absent references and unsupported algorithms are unverifiable with exit 3 / unsupported algorithm and missing file",
+    "status": "ok"
+  },
+  {
+    "name": "AC-8: scope mismatches are invalid with exit 4 before artifact I/O / the I/O observer detects an attempted artifact read",
+    "status": "ok"
+  },
+  {
+    "name": "AC-8: scope mismatches are invalid with exit 4 before artifact I/O / reference scope differs",
+    "status": "ok"
+  },
+  {
+    "name": "AC-8: scope mismatches are invalid with exit 4 before artifact I/O / requested scope differs",
+    "status": "ok"
+  },
+  {
+    "name": "AC-8: scope mismatches are invalid with exit 4 before artifact I/O / equal unsupported scopes",
+    "status": "ok"
+  },
+  {
+    "name": "AC-8: scope mismatches are invalid with exit 4 before artifact I/O / scope mismatch and missing file",
+    "status": "ok"
+  },
+  {
+    "name": "AC-9: artifact identity is separate from byte equivalence and location / equal bytes retain distinct IDs; an unchanged ID cannot make changed bytes match",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / original abc",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / empty original",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / original binary bytes",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / second artifact identity",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / quoted opaque identity",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / numeric opaque identity",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / literal null identity",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / modified abc",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / modified binary byte",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / appended byte",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / overrun despite equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / nonempty file against empty reference",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / truncated abc",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / truncated binary bytes",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / empty prefix of nonempty file",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / truncated despite equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / omitted reference",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / missing reference path",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / missing reference and file",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / unsupported sha-512",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / algorithm alias with equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / uppercase algorithm with equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / unsupported algorithm with equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / unsupported algorithm and missing file",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / reference scope differs",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / requested scope differs",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / equal unsupported scopes",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / scope mismatch and missing file",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / missing artifact",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / reference is a directory",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / missing file flag",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / unknown flag",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / repeated file flag",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / missing flag value",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/files/malformed.reference.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/cli/broken.txt",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/cli/null.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/acceptance/invalid-utf8.reference.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/references/invalid/bad-hex.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/references/invalid/missing-field.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/references/invalid/negative-length.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/references/invalid/odd-hex.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/references/invalid/short-sha256.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/references/invalid/unknown-fingerprint-property.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/references/invalid/unknown-property.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/references/invalid/unsafe-length.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/references/invalid/wrong-type.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON reports carry identical semantics / malformed fixtures/references/invalid/wrong-version.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / the fixture matrix covers every outcome and every added data fixture",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / original abc",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / empty original",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / original binary bytes",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / second artifact identity",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / quoted opaque identity",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / numeric opaque identity",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / literal null identity",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / modified abc",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / modified binary byte",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / appended byte",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / overrun despite equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / nonempty file against empty reference",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / truncated abc",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / truncated binary bytes",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / empty prefix of nonempty file",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / truncated despite equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / omitted reference",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / missing reference path",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / missing reference and file",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / unsupported sha-512",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / algorithm alias with equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / uppercase algorithm with equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / unsupported algorithm with equal digest",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / unsupported algorithm and missing file",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / reference scope differs",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / requested scope differs",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / equal unsupported scopes",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / scope mismatch and missing file",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / missing artifact",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / reference is a directory",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / missing file flag",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / unknown flag",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / repeated file flag",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / missing flag value",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/files/malformed.reference.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/cli/broken.txt",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/cli/null.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/acceptance/invalid-utf8.reference.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/references/invalid/bad-hex.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/references/invalid/missing-field.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/references/invalid/negative-length.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/references/invalid/odd-hex.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/references/invalid/short-sha256.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/references/invalid/unknown-fingerprint-property.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/references/invalid/unknown-property.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/references/invalid/unsafe-length.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/references/invalid/wrong-type.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: every fixture has its specified exit code; only a match exits 0 / malformed fixtures/references/invalid/wrong-version.json",
+    "status": "ok"
+  },
+  {
+    "name": "AC-12: a generated 32 MiB artifact matches under a 32 MiB child heap cap / stream the generated bytes through the built CLI",
+    "status": "ok"
+  },
+  {
+    "name": "AC-13: help documents the complete exit vocabulary / --help lists all six outcome/code pairs",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: reject numeric rounding before artifact I/O",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: integer values allow decimal and exponent notation",
+    "status": "ok"
+  },
+  {
+    "name": "every valid occurrence and transformation fixture validates; no fixture is unclassified",
+    "status": "ok"
+  },
+  {
+    "name": "occurrence invalid fixtures are rejected for the stated reason",
+    "status": "ok"
+  },
+  {
+    "name": "transformation invalid fixtures are rejected for the stated reason",
+    "status": "ok"
+  },
+  {
+    "name": "repeated acquisition keys stay distinct occurrences with conflicting observations",
+    "status": "ok"
+  },
+  {
+    "name": "partial capture keeps extent partial with a stated scope and explicit gaps",
+    "status": "ok"
+  },
+  {
+    "name": "unknown time has null value; the inferred status is an event status, not verification",
+    "status": "ok"
+  },
+  {
+    "name": "unresolved transformation inputs are accepted only with a reason and no inferred pin",
+    "status": "ok"
+  },
+  {
+    "name": "reconstruction is labeled reconstructed and never represented as the original",
+    "status": "ok"
+  },
+  {
+    "name": "self-output is rejected by artifactId or revision; a distinct output is accepted",
+    "status": "ok"
+  },
+  {
+    "name": "malformed pins are rejected: blank opaque artifactId, non-UUIDv4 revision",
+    "status": "ok"
+  },
+  {
+    "name": "occurrence pins and time are validated; a complete extent needs no scope qualifier beyond observedScope",
+    "status": "ok"
+  },
+  {
+    "name": "validators never change the input value",
+    "status": "ok"
+  },
+  {
+    "name": "parse functions throw ArtifactEventValidationError naming the contract",
+    "status": "ok"
+  },
+  {
+    "name": "the shared $defs blocks of the two schemas are identical",
+    "status": "ok"
+  },
+  {
+    "name": "both schemas are closed and verified is excluded from event attribution",
+    "status": "ok"
+  },
+  {
+    "name": "a transformation fixture is not an occurrence and the reverse",
+    "status": "ok"
+  },
+  {
+    "name": "observed digests require whole lowercase hex bytes and exactly 32 bytes for sha-256",
+    "status": "ok"
+  },
+  {
+    "name": "transformation evidence cites unique external IDs without changing pins or attribution",
+    "status": "ok"
+  },
+  {
+    "name": "both event schemas and validators require null time exactly for unknown",
+    "status": "ok"
+  },
+  {
+    "name": "EventTime narrows by qualifier in the built TypeScript declarations",
+    "status": "ok"
+  },
+  {
+    "name": "accepts independently attributable, append-preserving corrections, disputes and supersessions",
+    "status": "ok"
+  },
+  {
+    "name": "a dispute without grounds remains a valid challenge, not an inferred false claim",
+    "status": "ok"
+  },
+  {
+    "name": "requires a reason for every non-dispute action",
+    "status": "ok"
+  },
+  {
+    "name": "supersession identifies a replacement and purpose; dispute and withdrawal cannot",
+    "status": "ok"
+  },
+  {
+    "name": "time null is valid if and only if qualified unknown",
+    "status": "ok"
+  },
+  {
+    "name": "validates exact revision/source reference shapes without resolving them",
+    "status": "ok"
+  },
+  {
+    "name": "accepts only whole-record or unique, RFC 6901 escaped pointer scopes",
+    "status": "ok"
+  },
+  {
+    "name": "rejects predecessor links and direct self-targets",
+    "status": "ok"
+  },
+  {
+    "name": "validates linked changes independently",
+    "status": "ok"
+  },
+  {
+    "name": "keeps a groundless dispute linked to the exact earlier correction",
+    "status": "ok"
+  },
+  {
+    "name": "resolves non-root pointers through own JSON properties, including null leaves",
+    "status": "ok"
+  },
+  {
+    "name": "requires canonical, in-bounds own array indices",
+    "status": "ok"
+  },
+  {
+    "name": "requires independent issuer and time attribution and limits purpose to supersession",
+    "status": "ok"
+  },
+  {
+    "name": "published types narrow by action and time qualifier",
+    "status": "ok"
+  },
+  {
+    "name": "Job 1 fixtures/references/valid is judged as before and decodes the same",
+    "status": "ok"
+  },
+  {
+    "name": "Job 1 fixtures/references/invalid is judged as before and decodes the same",
+    "status": "ok"
+  },
+  {
+    "name": "Job 1 fixtures/references/results/valid is judged as before and decodes the same",
+    "status": "ok"
+  },
+  {
+    "name": "Job 1 fixtures/references/results/invalid is judged as before and decodes the same",
+    "status": "ok"
+  },
+  {
+    "name": "Job 1 reference empty-file.json is recovered exactly from an artifact record",
+    "status": "ok"
+  },
+  {
+    "name": "Job 1 reference other-scope.json is recovered exactly from an artifact record",
+    "status": "ok"
+  },
+  {
+    "name": "Job 1 reference same-bytes-distinct-identity.json is recovered exactly from an artifact record",
+    "status": "ok"
+  },
+  {
+    "name": "Job 1 reference sha256-abc.json is recovered exactly from an artifact record",
+    "status": "ok"
+  },
+  {
+    "name": "Job 1 reference unsupported-algorithm.json is recovered exactly from an artifact record",
+    "status": "ok"
+  },
+  {
+    "name": "projection selects one exact algorithm and carries no record-only fields",
+    "status": "ok"
+  },
+  {
+    "name": "projection refuses an unknown length and an invalid record",
+    "status": "ok"
+  },
+  {
+    "name": "every Job 1 result about the record is accepted, whatever its outcome",
+    "status": "ok"
+  },
+  {
+    "name": "a result about anything but the record's own assertion is rejected",
+    "status": "ok"
+  },
+  {
+    "name": "a result cannot supply a length the record does not know",
+    "status": "ok"
+  },
+  {
+    "name": "Job 1's validator decides first, with its own errors",
+    "status": "ok"
+  },
+  {
+    "name": "equal bytes under another artifactId do not share a finding",
+    "status": "ok"
+  },
+  {
+    "name": "versions use exactly one model ID or the explicit unresolved literal",
+    "status": "ok"
+  },
+  {
+    "name": "a single version identity cannot resolve to two different models across revisions",
+    "status": "ok"
+  },
+  {
+    "name": "sources can disagree on a shared membership and on a parent, independently of identical bytes",
+    "status": "ok"
+  },
+  {
+    "name": "derivation cardinality, acquisition references and disclosure survive serialization",
+    "status": "ok"
+  },
+  {
+    "name": "schema and validator reject malformed metadata and unattributed or untyped edges",
+    "status": "ok"
+  },
+  {
+    "name": "every edge and acquisition resolves its own source and typed target",
+    "status": "ok"
+  },
+  {
+    "name": "derivation checks exact opaque IDs, forks, joins and cycles across revisions",
+    "status": "ok"
+  },
+  {
+    "name": "deep derivation chains and long cycles do not depend on the JS call stack",
+    "status": "ok"
+  },
+  {
+    "name": "scope: one source's loop over current revisions is rejected",
+    "status": "ok"
+  },
+  {
+    "name": "attribution: a loop pooled from independent sources is kept",
+    "status": "ok"
+  },
+  {
+    "name": "attribution: another source neither hides nor joins one source's own loop",
+    "status": "ok"
+  },
+  {
+    "name": "status: a loop needing a disputed edge is kept",
+    "status": "ok"
+  },
+  {
+    "name": "status: every affirmative status counts, alone or mixed",
+    "status": "ok"
+  },
+  {
+    "name": "status: one source's dispute does not veto an edge another source affirms",
+    "status": "ok"
+  },
+  {
+    "name": "revisions: a loop needing a superseded claim is kept",
+    "status": "ok"
+  },
+  {
+    "name": "revisions: a later omission or dispute changes the snapshot only",
+    "status": "ok"
+  },
+  {
+    "name": "revisions: S2's later dispute leaves S1's prior evidence addressable",
+    "status": "ok"
+  },
+  {
+    "name": "revisions: a true cycle involving a later revision is rejected",
+    "status": "ok"
+  },
+  {
+    "name": "branches: a cycle on one branch is rejected and located on that branch",
+    "status": "ok"
+  },
+  {
+    "name": "branches: a loop pooled from branches of two artifacts is kept",
+    "status": "ok"
+  },
+  {
+    "name": "branches: every choice of A and B loops, directly or through C and D",
+    "status": "ok"
+  },
+  {
+    "name": "branches: three artifacts each choosing either other artifact have no acyclic reading",
+    "status": "ok"
+  },
+  {
+    "name": "branches: A's empty sibling cannot rescue its impossible head through both B choices",
+    "status": "ok"
+  },
+  {
+    "name": "branches: all parents in a head are required, even alongside a root",
+    "status": "ok"
+  },
+  {
+    "name": "branches: a head mentioning only another source projects to an empty choice",
+    "status": "ok"
+  },
+  {
+    "name": "branches: a loop required by every reading is rejected",
+    "status": "ok"
+  },
+  {
+    "name": "branches: a branch edge loops through single-head edges of any length, per source",
+    "status": "ok"
+  },
+  {
+    "name": "IDs are compared exactly",
+    "status": "ok"
+  },
+  {
+    "name": "joins and diamonds are not cycles",
+    "status": "ok"
+  },
+  {
+    "name": "claims outside every scope still have their references and predecessors checked",
+    "status": "ok"
+  },
+  {
+    "name": "deep chains are iterative on single-head edges, branches and mixed sources",
+    "status": "ok"
+  },
+  {
+    "name": "accepts a scoped integrity conclusion and preserves the opaque artifact identity",
+    "status": "ok"
+  },
+  {
+    "name": "accepts an attributed conclusion about a referenced claim",
+    "status": "ok"
+  },
+  {
+    "name": "requires schemaVersion",
+    "status": "ok"
+  },
+  {
+    "name": "requires recordType",
+    "status": "ok"
+  },
+  {
+    "name": "requires findingId",
+    "status": "ok"
+  },
+  {
+    "name": "requires target",
+    "status": "ok"
+  },
+  {
+    "name": "requires scope",
+    "status": "ok"
+  },
+  {
+    "name": "requires evidence",
+    "status": "ok"
+  },
+  {
+    "name": "requires method",
+    "status": "ok"
+  },
+  {
+    "name": "requires assessor",
+    "status": "ok"
+  },
+  {
+    "name": "requires result",
+    "status": "ok"
+  },
+  {
+    "name": "requires limitations",
+    "status": "ok"
+  },
+  {
+    "name": "requires assessedAt",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid schemaVersion (const, case 1)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid recordType (const, case 2)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid findingId (pattern, case 3)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid findingId (pattern, case 4)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid findingId (pattern, case 5)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid target (pattern, case 6)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid target (additionalProperties, case 7)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid target (pattern, case 8)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid scope (minLength, case 9)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid scope (type, case 10)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid evidence (minItems, case 11)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid evidence (uniqueItems, case 12)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid evidence (pattern, case 13)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid method (required, case 14)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid method (additionalProperties, case 15)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid assessor (required, case 16)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid assessor (pattern, case 17)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid activityId (pattern, case 18)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid result (type, case 19)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid result (enum, case 20)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid result (additionalProperties, case 21)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid limitations (type, case 22)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid limitations (pattern, case 23)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid assessedAt (format, case 24)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid assessedAt (format, case 25)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid extra (additionalProperties, case 26)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid links (minItems, case 27)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid links (required, case 28)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid links (pattern, case 29)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid links (pattern, case 30)",
+    "status": "ok"
+  },
+  {
+    "name": "rejects invalid links (consistency, case 31)",
+    "status": "ok"
+  },
+  {
+    "name": "accepts attributed supersession, correction and dispute response while retaining earlier content",
+    "status": "ok"
+  },
+  {
+    "name": "maps each Finding integrity result into the preservation vocabulary",
+    "status": "ok"
+  },
+  {
+    "name": "maps preservation integrity statuses without inferring a positive result",
+    "status": "ok"
+  },
+  {
+    "name": "rejects foreign vocabularies and inherited object keys at the mapping boundaries",
+    "status": "ok"
+  },
+  {
+    "name": "explicit unknown and known fingerprint records survive JSON round trips",
+    "status": "ok"
+  },
+  {
+    "name": "schema and runtime reject absent, empty, malformed and contradictory fingerprint states",
+    "status": "ok"
+  },
+  {
+    "name": "known fingerprints retain duplicate-algorithm checks and exact projections",
+    "status": "ok"
+  },
+  {
+    "name": "unknown fingerprint cannot be projected regardless of length or algorithm",
+    "status": "ok"
+  },
+  {
+    "name": "unknown fingerprint cannot bind any result, including an otherwise matching result",
+    "status": "ok"
+  },
+  {
+    "name": "a valid unsupported-algorithm result with null expectations is unbound to the exact record assertion",
+    "status": "ok"
+  },
+  {
+    "name": "digest and length expectations bind independently and reject each missing component",
+    "status": "ok"
+  },
+  {
+    "name": "unknown records cannot bind even complete unverifiable results; Job 1 validation keeps precedence",
+    "status": "ok"
+  },
+  {
+    "name": "integration: a set of all eleven kinds is accepted unchanged in any order",
+    "status": "ok"
+  },
+  {
+    "name": "integration: conflicting and disputed records are all kept",
+    "status": "ok"
+  },
+  {
+    "name": "change: correction accepts a same-kind, same-subject replacement",
+    "status": "ok"
+  },
+  {
+    "name": "change: correction rejects a replacement of another kind",
+    "status": "ok"
+  },
+  {
+    "name": "change: clarification accepts a same-kind, same-subject replacement",
+    "status": "ok"
+  },
+  {
+    "name": "change: clarification rejects a replacement of another kind",
+    "status": "ok"
+  },
+  {
+    "name": "change: reassessment accepts a same-kind, same-subject replacement",
+    "status": "ok"
+  },
+  {
+    "name": "change: reassessment rejects a replacement of another kind",
+    "status": "ok"
+  },
+  {
+    "name": "change: supersession accepts a same-kind, same-subject replacement",
+    "status": "ok"
+  },
+  {
+    "name": "change: supersession rejects a replacement of another kind",
+    "status": "ok"
+  },
+  {
+    "name": "change: correction rejects another subject of the same kind",
+    "status": "ok"
+  },
+  {
+    "name": "change: correction may omit the replacement",
+    "status": "ok"
+  },
+  {
+    "name": "change: clarification rejects another subject of the same kind",
+    "status": "ok"
+  },
+  {
+    "name": "change: clarification may omit the replacement",
+    "status": "ok"
+  },
+  {
+    "name": "change: reassessment rejects another subject of the same kind",
+    "status": "ok"
+  },
+  {
+    "name": "change: reassessment may omit the replacement",
+    "status": "ok"
+  },
+  {
+    "name": "change: supersession may identify another subject of the same kind",
+    "status": "ok"
+  },
+  {
+    "name": "change: supersession may not omit the replacement",
+    "status": "ok"
+  },
+  {
+    "name": "change: lineage assertions with identical endpoints retain distinct canonical subjects",
+    "status": "ok"
+  },
+  {
+    "name": "change: an unresolved target retains its original pin diagnostic",
+    "status": "ok"
+  },
+  {
+    "name": "transformation: an occurrence can pin the exact input or the exact output",
+    "status": "ok"
+  },
+  {
+    "name": "transformation: multiple occurrences can pin exact inputs and output",
+    "status": "ok"
+  },
+  {
+    "name": "transformation: two inputs may be different revisions of one artifact, each with its own occurrence",
+    "status": "ok"
+  },
+  {
+    "name": "transformation: unresolved inputs can coexist with occurrences of exact inputs and output",
+    "status": "ok"
+  },
+  {
+    "name": "transformation: only the output supplies a match when all inputs are unresolved",
+    "status": "ok"
+  },
+  {
+    "name": "transformation: mismatched artifact identity keeps the occurrence's pin diagnostic",
+    "status": "ok"
+  },
+  {
+    "name": "transformation: a different revision of the same input or output does not match",
+    "status": "ok"
+  },
+  {
+    "name": "transformation: an unrelated occurrence cannot fill even a described unresolved input",
+    "status": "ok"
+  },
+  {
+    "name": "transformation: each occurrence must match independently",
+    "status": "ok"
+  },
+  {
+    "name": "transformation: the pinned occurrence revision is used even after it is superseded",
+    "status": "ok"
+  },
+  {
+    "name": "transformation: dangling or wrong-subject occurrence pins retain their diagnostics",
+    "status": "ok"
+  },
+  {
+    "name": "transformation: an occurrence's unresolved artifact pin keeps its dangling-reference diagnostic",
+    "status": "ok"
+  },
+  {
+    "name": "integration: nested source is reported at /affiliations/0/sourceId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: verifier is reported at /verifiedIdentity/verifiedBy",
+    "status": "ok"
+  },
+  {
+    "name": "integration: time source is reported at /eventTime/sourceId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: component source is reported at /components/0/sourceId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: context source is reported at /location/sourceId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: origin source is reported at /originSourceId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: release artifact is reported at /artifactIds/0",
+    "status": "ok"
+  },
+  {
+    "name": "integration: release version kind is reported at /modelVersionId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: lineage parent is reported at /parents/0/modelId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: manifest component is reported at /components/0/reference/artifactId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: manifest version is reported at /version/modelVersionId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: manifest pin is reported at /manifest/manifestRevisionId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: manifest pin kind is reported at /manifest/manifestRevisionId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: coverage is reported at /entries/1/entryKey",
+    "status": "ok"
+  },
+  {
+    "name": "integration: artifact pin is reported at /artifact/artifactRevisionId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: input pin is reported at /inputs/0/pin/artifactRevisionId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: output pin is reported at /output/artifactRevisionId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: occurrence pin is reported at /occurrences/0/occurrenceRevisionId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: change target is reported at /targetRevisionId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: change replacement is reported at /replacementRevisionId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: change evidence is reported at /evidenceRevisionIds/0",
+    "status": "ok"
+  },
+  {
+    "name": "integration: change pointer is reported at /scope/0",
+    "status": "ok"
+  },
+  {
+    "name": "integration: predecessor is reported at /previousRevisionId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: record-local rule is reported at /parents/0/modelId",
+    "status": "ok"
+  },
+  {
+    "name": "integration: one identity cannot serve two records or two kinds",
+    "status": "ok"
+  },
+  {
+    "name": "integration: artifact derivedFrom cycles are checked on current artifact heads",
+    "status": "ok"
+  },
+  {
+    "name": "R3 parity: the diamond chain within budget",
+    "status": "ok"
+  },
+  {
+    "name": "R3 parity: increasing interlocked forks within budget",
+    "status": "ok"
+  },
+  {
+    "name": "R3 parity: 256 unrelated forks",
+    "status": "ok"
+  },
+  {
+    "name": "R3 parity: generated lineage and derivation sets",
+    "status": "ok"
+  },
+  {
+    "name": "budget: the 95-record diamond chain is undecided by default, not cyclic",
+    "status": "ok"
+  },
+  {
+    "name": "budget: densely interlocked forks run out in the search, and unrelated forks do not",
+    "status": "ok"
+  },
+  {
+    "name": "budget: exhaustion at any point gives one issue and never accepts",
+    "status": "ok"
+  },
+  {
+    "name": "budget: exhaustion replaces cycle findings only",
+    "status": "ok"
+  },
+  {
+    "name": "budget: callers may change the limit but not remove it",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: one source's two- and three-assertion cycles fail",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: every affirmative status participates",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: independently attributed cycles and disputed edges are preserved",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: all distinct assertions about the same child participate",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: a superseded loop remains history",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: a predecessor from another assertion supersedes nothing",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: history and disputes still require valid endpoint references",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: a fork sibling cannot hide an impossible affirmative head",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: a cycle pooled only across alternatives of forked assertions is preserved",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: forks with no acyclic reading fail on cycle edges",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: every merge parent is required even on a fork",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: acyclic joins, diamonds and distinct assertions are preserved",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: changing-child heads remain alternatives of one assertion",
+    "status": "ok"
+  },
+  {
+    "name": "model lineage: every impossible head of a changing-child fork is reported",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: one source's two- and three-assertion cycles fail",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: every affirmative status participates",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: independently attributed cycles and disputed edges are preserved",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: all distinct assertions about the same child participate",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: a superseded loop remains history",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: a predecessor from another assertion supersedes nothing",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: history and disputes still require valid endpoint references",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: a fork sibling cannot hide an impossible affirmative head",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: a cycle pooled only across alternatives of forked assertions is preserved",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: forks with no acyclic reading fail on cycle edges",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: every merge parent is required even on a fork",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: acyclic joins, diamonds and distinct assertions are preserved",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: changing-child heads remain alternatives of one assertion",
+    "status": "ok"
+  },
+  {
+    "name": "model-version lineage: every impossible head of a changing-child fork is reported",
+    "status": "ok"
+  },
+  {
+    "name": "lineage: model and version scopes remain separate, including forks changing endpoint kind",
+    "status": "ok"
+  },
+  {
+    "name": "lineage: many independent changing-child forks have acyclic witnesses",
+    "status": "ok"
+  },
+  {
+    "name": "lineage: 64 unrelated changing-child forks with separate sinks, unsatisfiable fork first",
+    "status": "ok"
+  },
+  {
+    "name": "lineage: 64 unrelated changing-child forks with shared sinks, unsatisfiable fork first",
+    "status": "ok"
+  },
+  {
+    "name": "lineage: 64 unrelated changing-child forks with separate sinks, unsatisfiable fork middle",
+    "status": "ok"
+  },
+  {
+    "name": "lineage: 64 unrelated changing-child forks with shared sinks, unsatisfiable fork middle",
+    "status": "ok"
+  },
+  {
+    "name": "lineage: 64 unrelated changing-child forks with separate sinks, unsatisfiable fork last",
+    "status": "ok"
+  },
+  {
+    "name": "lineage: 64 unrelated changing-child forks with shared sinks, unsatisfiable fork last",
+    "status": "ok"
+  },
+  {
+    "name": "lineage: 64 changing-child forks whose cycles all pass through one shared ancestor",
+    "status": "ok"
+  },
+  {
+    "name": "lineage: a chain of 64 changing-child forks passes one forced choice along",
+    "status": "ok"
+  },
+  {
+    "name": "lineage: heads of a satisfiable group carry no issue for an unrelated unsatisfiable fork",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: closed, versioned 2020-12 schema and complete fixture catalogs",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: valid fixture full.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: valid fixture minimal.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: valid fixture no-dependencies.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: valid fixture partial-mirror.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture wrong-record-type.json is rejected at /recordType [const]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture wrong-version.json is rejected at /schemaVersion [const]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture unknown-property.json is rejected at /trusted [additionalProperties]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture uppercase-id.json is rejected at /manifestId [pattern]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture wrong-kind-id.json is rejected at /manifestId [pattern]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture self-predecessor.json is rejected at /previousRevisionId [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture missing-revision-context.json is rejected at /revisionContext [dependentRequired]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture context-without-predecessor.json is rejected at /previousRevisionId [dependentRequired]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture blank-revision-reason.json is rejected at /revisionContext/reason [pattern]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture unknown-time-with-value.json is rejected at /revisionContext/time [oneOf]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture known-time-null.json is rejected at /revisionContext/time [oneOf]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture missing-version.json is rejected at /version [required]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture partial-without-qualification.json is rejected at /scope/qualification [required]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture unknown-basis.json is rejected at /basis [enum]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture empty-dependency-state.json is rejected at /dependencyState [enum]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture blank-artifact-id.json is rejected at /components/0/reference/artifactId [pattern]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture external-present.json is rejected at /components/0/presence [not]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture conditional-without-condition.json is rejected at /components/0/condition [required]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture condition-without-conditional.json is rejected at /components/0 [not]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture verified-presence.json is rejected at /components/0/presence [enum]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture repeated-algorithm.json is rejected at /components/0/fingerprints/1/algorithm [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture duplicate-entry-key.json is rejected at /components/1/entryKey [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture repeated-claim.json is rejected at /components/1 [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture none-with-own-external.json is rejected at /components/0/requirement [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture listed-without-external.json is rejected at /dependencyState [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: invalid fixture unknown-disclosure.json is rejected at /disclosure/classification [enum]",
+    "status": "ok"
+  },
+  {
+    "name": "PackageManifestRecord: rejects non-objects and inherited keys",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: closed, versioned 2020-12 schema and complete fixture catalogs",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: valid fixture complete-within-scope.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: valid fixture conflicting-declarations.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: valid fixture full.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: valid fixture incomplete.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: valid fixture insufficient-evidence.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: valid fixture minimal.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: valid fixture partially-assessed-implicit-gap.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: valid fixture partially-assessed.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture wrong-record-type.json is rejected at /recordType [const]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture wrong-version.json is rejected at /schemaVersion [const]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture unknown-property.json is rejected at /complete [additionalProperties]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture uppercase-id.json is rejected at /assessmentId [pattern]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture self-predecessor.json is rejected at /previousRevisionId [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture missing-revision-context.json is rejected at /revisionContext [dependentRequired]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture context-without-predecessor.json is rejected at /previousRevisionId [dependentRequired]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture missing-manifest-revision.json is rejected at /manifest/manifestRevisionId [required]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture wrong-kind-manifest.json is rejected at /manifest/manifestId [pattern]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture unqualified-scope.json is rejected at /scope/qualification [required]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture unqualified-criteria.json is rejected at /criteria/qualification [required]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture unknown-outcome.json is rejected at /outcome [enum]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture unknown-entry-result.json is rejected at /entries/0/result [enum]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture known-time-null.json is rejected at /assessedAt [oneOf]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture unknown-time-with-value.json is rejected at /assessedAt [oneOf]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture process-without-source.json is rejected at /assessor/sourceId [required]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture duplicate-entry-key.json is rejected at /entries/1/entryKey [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture complete-with-missing.json is rejected at /entries/1/result [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture complete-with-external.json is rejected at /entries/1/result [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture complete-without-entries.json is rejected at /outcome [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture external-outcome-without-external.json is rejected at /outcome [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture incomplete-without-gap.json is rejected at /outcome [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture not-assessed-with-result.json is rejected at /outcome [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: invalid fixture conflicting-without-conflict.json is rejected at /outcome [consistency]",
+    "status": "ok"
+  },
+  {
+    "name": "CompletenessAssessmentRecord: rejects non-objects and inherited keys",
+    "status": "ok"
+  },
+  {
+    "name": "the literal package-manifest record type leaves the unsupported 'manifest' type rejected",
+    "status": "ok"
+  },
+  {
+    "name": "conflicting declarations from different sources and bases are retained, not resolved",
+    "status": "ok"
+  },
+  {
+    "name": "an external-dependency component from another source does not contradict the manifest source's 'none'",
+    "status": "ok"
+  },
+  {
+    "name": "explicit unknown dependency state is distinct from none",
+    "status": "ok"
+  },
+  {
+    "name": "external dependencies are never present bytes, for every non-present presence they are accepted",
+    "status": "ok"
+  },
+  {
+    "name": "presence carries no integrity status and fingerprints stay assertions",
+    "status": "ok"
+  },
+  {
+    "name": "time context: null value if and only if the qualifier is unknown",
+    "status": "ok"
+  },
+  {
+    "name": "an assessment pins an exact manifest revision and is validated without the manifest",
+    "status": "ok"
+  },
+  {
+    "name": "every permitted outcome has an accepted fixture",
+    "status": "ok"
+  },
+  {
+    "name": "coverage defaults to every key, including independent observations; prose does not narrow it",
+    "status": "ok"
+  },
+  {
+    "name": "coverage rejects absent and wrong-revision entry keys without affecting local validation",
+    "status": "ok"
+  },
+  {
+    "name": "qualified subsets are nonempty, unique text keys in both schema and runtime",
+    "status": "ok"
+  },
+  {
+    "name": "subset members must exist and assessment entries must stay inside the subset",
+    "status": "ok"
+  },
+  {
+    "name": "all five non-partial outcomes require coverage of every scoped key",
+    "status": "ok"
+  },
+  {
+    "name": "partial omissions mean not assessed; a fully covered partial claim needs an explicit gap",
+    "status": "ok"
+  },
+  {
+    "name": "not-assessed permits empty, omitted and explicit entries, but never out-of-scope keys",
+    "status": "ok"
+  },
+  {
+    "name": "conflicting assessments remain independent and do not adjudicate manifest presence",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: closed, versioned 2020-12 schema and complete fixture catalogs",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: valid fixture full.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: valid fixture minimal.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: invalid fixture blank-name.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: invalid fixture empty-sources.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: invalid fixture missing-revision.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: invalid fixture missing-subject.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: invalid fixture null-optional.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: invalid fixture self-predecessor.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: invalid fixture trailing-newline-id.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: invalid fixture unknown-property.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: invalid fixture unknown-relation.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: invalid fixture uppercase-id.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: invalid fixture wrong-record-type.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: invalid fixture wrong-version.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: every required field is required, and own",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: every field rejects null and a wrong type, except an unknown byteLength",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: only schemaVersion \"1\" is supported",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: unknown fields are reported at any name, without changing the input",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: revision identifiers are canonical",
+    "status": "ok"
+  },
+  {
+    "name": "ModelRecord: modelId is canonical, never trimmed or case-folded",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: closed, versioned 2020-12 schema and complete fixture catalogs",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: valid fixture full.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: valid fixture minimal.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: valid fixture unresolved.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: invalid fixture missing-model.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: invalid fixture missing-revision.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: invalid fixture missing-subject.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: invalid fixture null-optional.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: invalid fixture self-predecessor.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: invalid fixture trailing-newline-id.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: invalid fixture unknown-property.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: invalid fixture uppercase-id.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: invalid fixture wrong-kind-model.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: invalid fixture wrong-record-type.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: invalid fixture wrong-version.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: every required field is required, and own",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: every field rejects null and a wrong type, except an unknown byteLength",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: only schemaVersion \"1\" is supported",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: unknown fields are reported at any name, without changing the input",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: revision identifiers are canonical",
+    "status": "ok"
+  },
+  {
+    "name": "ModelVersionRecord: modelVersionId is canonical, never trimmed or case-folded",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: closed, versioned 2020-12 schema and complete fixture catalogs",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: valid fixture empty-file.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: valid fixture full.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: valid fixture minimal.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: valid fixture unknown-length.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture blank-id.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture duplicate-membership.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture missing-length.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture missing-revision.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture missing-subject.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture negative-length.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture no-fingerprints.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture null-optional.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture repeated-algorithm.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture self-predecessor.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture short-sha256.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture unknown-property.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture uppercase-media-type.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture wrong-record-type.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: invalid fixture wrong-version.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: every required field is required, and own",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: every field rejects null and a wrong type, except an unknown byteLength",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: only schemaVersion \"1\" is supported",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: unknown fields are reported at any name, without changing the input",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactRecord: revision identifiers are canonical",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: closed, versioned 2020-12 schema and complete fixture catalogs",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: valid fixture full.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: valid fixture legacy-full.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: valid fixture minimal.json is accepted unchanged and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: invalid fixture missing-revision.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: invalid fixture missing-subject.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: invalid fixture null-optional.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: invalid fixture self-predecessor.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: invalid fixture trailing-newline-id.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: invalid fixture unknown-property.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: invalid fixture unknown-source-type.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: invalid fixture uppercase-id.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: invalid fixture wrong-record-type.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: invalid fixture wrong-version.json is rejected by path and keyword",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: every required field is required, and own",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: every field rejects null and a wrong type, except an unknown byteLength",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: only schemaVersion \"1\" is supported",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: unknown fields are reported at any name, without changing the input",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: revision identifiers are canonical",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord: sourceId is canonical, never trimmed or case-folded",
+    "status": "ok"
+  },
+  {
+    "name": "references use the same canonical identifiers as subjects",
+    "status": "ok"
+  },
+  {
+    "name": "source references are closed, typed, unique and may repeat a source under another relation",
+    "status": "ok"
+  },
+  {
+    "name": "every published enum value is accepted exactly, and no variant is",
+    "status": "ok"
+  },
+  {
+    "name": "descriptive text is preserved verbatim but never blank",
+    "status": "ok"
+  },
+  {
+    "name": "artifactId stays opaque",
+    "status": "ok"
+  },
+  {
+    "name": "byteLength distinguishes unknown from empty and rejects inexact counts",
+    "status": "ok"
+  },
+  {
+    "name": "mediaType is a lowercase type/subtype without parameters",
+    "status": "ok"
+  },
+  {
+    "name": "fingerprints are closed and keep Job 1's algorithm and digest rules",
+    "status": "ok"
+  },
+  {
+    "name": "a record of any kind is selected only by an own, supported recordType",
+    "status": "ok"
+  },
+  {
+    "name": "the JSON decoder rejects every text fixture that JSON.parse would accept",
+    "status": "ok"
+  },
+  {
+    "name": "the JSON decoder compares decoded names within one object only",
+    "status": "ok"
+  },
+  {
+    "name": "the guide names every field, enum value and export, and its example is a valid set",
+    "status": "ok"
+  },
+  {
+    "name": "public declarations narrow valid records and discriminate by recordType",
+    "status": "ok"
+  },
+  {
+    "name": "record set: valid fixture empty.json is accepted unchanged in any order and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "record set: valid fixture forked-revisions.json is accepted unchanged in any order and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "record set: valid fixture related.json is accepted unchanged in any order and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "record set: valid fixture unattached-artifact.json is accepted unchanged in any order and round-trips",
+    "status": "ok"
+  },
+  {
+    "name": "record set: every invalid fixture has listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture duplicate-revision-id.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture duplicate-subject-id.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture subject-of-two-kinds.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture artifact-id-is-revision-id.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture dangling-model.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture dangling-model-version.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture dangling-source.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture dangling-predecessor.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture wrong-kind-model.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture wrong-kind-predecessor.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture predecessor-is-subject.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture predecessor-of-other-subject.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture predecessor-cycle.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: invalid fixture invalid-member.json has exactly the listed findings",
+    "status": "ok"
+  },
+  {
+    "name": "record set: one identifier cannot name subjects of two kinds",
+    "status": "ok"
+  },
+  {
+    "name": "record set: removing any referenced record leaves a dangling reference",
+    "status": "ok"
+  },
+  {
+    "name": "record set: equal names, labels and fingerprints never merge identities",
+    "status": "ok"
+  },
+  {
+    "name": "record set: membership is many to many",
+    "status": "ok"
+  },
+  {
+    "name": "record set: references resolve to the subject, whichever revisions are present",
+    "status": "ok"
+  },
+  {
+    "name": "record set: artifactId comparison is exact",
+    "status": "ok"
+  },
+  {
+    "name": "record set: a branch leading into a cycle is not itself reported as a member",
+    "status": "ok"
+  },
+  {
+    "name": "record set: a revision naming itself is rejected as an invalid record",
+    "status": "ok"
+  },
+  {
+    "name": "record set: long histories are checked without recursion",
+    "status": "ok"
+  },
+  {
+    "name": "record set: only a dense array of records is a set",
+    "status": "ok"
+  },
+  {
+    "name": "release claims retain identity when their label, artifact, version and event time coincide",
+    "status": "ok"
+  },
+  {
+    "name": "release accepts artifact-only and version-only targets",
+    "status": "ok"
+  },
+  {
+    "name": "release rejects bad targets, identity, and extra fields",
+    "status": "ok"
+  },
+  {
+    "name": "lineage accepts fork with attributed, same-kind endpoints",
+    "status": "ok"
+  },
+  {
+    "name": "lineage accepts continuation with attributed, same-kind endpoints",
+    "status": "ok"
+  },
+  {
+    "name": "lineage accepts fine-tune with attributed, same-kind endpoints",
+    "status": "ok"
+  },
+  {
+    "name": "lineage accepts adapter-of with attributed, same-kind endpoints",
+    "status": "ok"
+  },
+  {
+    "name": "lineage accepts merge-of with attributed, same-kind endpoints",
+    "status": "ok"
+  },
+  {
+    "name": "lineage accepts reimplementation with attributed, same-kind endpoints",
+    "status": "ok"
+  },
+  {
+    "name": "competing lineage relations remain separately attributed",
+    "status": "ok"
+  },
+  {
+    "name": "lineage rejects invalid relations, multiplicities and endpoint tags or IDs",
+    "status": "ok"
+  },
+  {
+    "name": "lineage runtime rejects the child as a parent for either endpoint kind",
+    "status": "ok"
+  },
+  {
+    "name": "release-assertion requires valid attribution, assertion status and revision IDs",
+    "status": "ok"
+  },
+  {
+    "name": "release-assertion assertedAt requires an attributed qualifier and a valid instant or explicit null",
+    "status": "ok"
+  },
+  {
+    "name": "release-assertion eventTime requires an attributed qualifier and a valid instant or explicit null",
+    "status": "ok"
+  },
+  {
+    "name": "lineage-assertion requires valid attribution, assertion status and revision IDs",
+    "status": "ok"
+  },
+  {
+    "name": "lineage-assertion assertedAt requires an attributed qualifier and a valid instant or explicit null",
+    "status": "ok"
+  },
+  {
+    "name": "v1 minimal, legacy and extended examples preserve their distinct revision contents",
+    "status": "ok"
+  },
+  {
+    "name": "identity claims and control evidence are independent and preserve withheld references",
+    "status": "ok"
+  },
+  {
+    "name": "affiliations preserve distinct attributions and require typed targets",
+    "status": "ok"
+  },
+  {
+    "name": "context and disclosure metadata reject blank, empty or repeated entries",
+    "status": "ok"
+  },
+  {
+    "name": "validityPeriod accepts explicit uncertainty and inclusive calendar bounds without a clock",
+    "status": "ok"
+  },
+  {
+    "name": "observationPeriod accepts explicit uncertainty and inclusive calendar bounds without a clock",
+    "status": "ok"
+  },
+  {
+    "name": "SourceRecord declarations require attribution, typed IDs and evidence",
+    "status": "ok"
+  },
+  {
+    "name": "v1 exports and reusable schema definitions agree with the vocabulary",
+    "status": "ok"
+  },
+  {
+    "name": "intakeDisposition accepts accepted-for-review alone and other dimensions reject it",
+    "status": "ok"
+  },
+  {
+    "name": "intakeDisposition accepts needs-information alone and other dimensions reject it",
+    "status": "ok"
+  },
+  {
+    "name": "intakeDisposition accepts rejected-at-intake alone and other dimensions reject it",
+    "status": "ok"
+  },
+  {
+    "name": "intakeDisposition accepts withdrawn-closed alone and other dimensions reject it",
+    "status": "ok"
+  },
+  {
+    "name": "intakeDisposition rejects unknown, mistyped and claim-only values",
+    "status": "ok"
+  },
+  {
+    "name": "archiveClass accepts core alone and other dimensions reject it",
+    "status": "ok"
+  },
+  {
+    "name": "archiveClass accepts historical-registry alone and other dimensions reject it",
+    "status": "ok"
+  },
+  {
+    "name": "archiveClass rejects unknown, mistyped and claim-only values",
+    "status": "ok"
+  },
+  {
+    "name": "custodyState accepts declared alone and other dimensions reject it",
+    "status": "ok"
+  },
+  {
+    "name": "custodyState accepts observed alone and other dimensions reject it",
+    "status": "ok"
+  },
+  {
+    "name": "custodyState accepts integrity-checked alone and other dimensions reject it",
+    "status": "ok"
+  },
+  {
+    "name": "custodyState accepts recently-retrievable alone and other dimensions reject it",
+    "status": "ok"
+  },
+  {
+    "name": "custodyState rejects unknown, mistyped and claim-only values",
+    "status": "ok"
+  },
+  {
+    "name": "all pairs and triples are independent, including registry with explicit custody",
+    "status": "ok"
+  },
+  {
+    "name": "closed object requires version 1 and at least one dimension",
+    "status": "ok"
+  },
+  {
+    "name": "0 bytes-match --reference fixtures/files/sample.reference.json --file fixtures/files/sample.bin",
+    "status": "ok"
+  },
+  {
+    "name": "0 bytes-match --reference fixtures/cli/quoted.json --file fixtures/files/sample.bin",
+    "status": "ok"
+  },
+  {
+    "name": "0 bytes-match --reference fixtures/files/empty.reference.json --file fixtures/files/empty.bin --scope whole-file",
+    "status": "ok"
+  },
+  {
+    "name": "1 digest-mismatch --reference fixtures/files/sample.reference.json --file fixtures/files/modified.bin",
+    "status": "ok"
+  },
+  {
+    "name": "1 length-exceeded --reference fixtures/files/sample.reference.json --file fixtures/files/appended.bin",
+    "status": "ok"
+  },
+  {
+    "name": "2 truncated --reference fixtures/files/sample.reference.json --file fixtures/files/truncated.bin",
+    "status": "ok"
+  },
+  {
+    "name": "3 missing-reference --file fixtures/files/sample.bin",
+    "status": "ok"
+  },
+  {
+    "name": "3 missing-reference --reference fixtures/files/absent.reference.json --file fixtures/files/absent.bin",
+    "status": "ok"
+  },
+  {
+    "name": "3 unsupported-algorithm --reference fixtures/files/unsupported-algorithm.reference.json --file fixtures/files/absent.bin",
+    "status": "ok"
+  },
+  {
+    "name": "4 malformed-reference --reference fixtures/files/malformed.reference.json --file fixtures/files/absent.bin",
+    "status": "ok"
+  },
+  {
+    "name": "4 malformed-reference --reference fixtures/cli/broken.txt --file fixtures/files/sample.bin",
+    "status": "ok"
+  },
+  {
+    "name": "4 malformed-reference --reference fixtures/cli/null.json --file fixtures/files/sample.bin",
+    "status": "ok"
+  },
+  {
+    "name": "4 scope-mismatch --reference fixtures/files/scope-mismatch.reference.json --file fixtures/files/absent.bin",
+    "status": "ok"
+  },
+  {
+    "name": "4 scope-mismatch --reference fixtures/files/sample.reference.json --file fixtures/files/absent.bin --scope component",
+    "status": "ok"
+  },
+  {
+    "name": "4 scope-mismatch --reference fixtures/files/scope-mismatch.reference.json --file fixtures/files/absent.bin --scope component",
+    "status": "ok"
+  },
+  {
+    "name": "4 bad-usage --reference fixtures/files/sample.reference.json",
+    "status": "ok"
+  },
+  {
+    "name": "4 bad-usage --reference fixtures/files/sample.reference.json --file fixtures/files/sample.bin --unknown",
+    "status": "ok"
+  },
+  {
+    "name": "4 bad-usage --reference fixtures/files/sample.reference.json --file fixtures/files/sample.bin --file fixtures/files/sample.bin",
+    "status": "ok"
+  },
+  {
+    "name": "4 bad-usage --reference fixtures/files/sample.reference.json --file",
+    "status": "ok"
+  },
+  {
+    "name": "5 io-error --reference fixtures/files/sample.reference.json --file fixtures/files/absent.bin",
+    "status": "ok"
+  },
+  {
+    "name": "5 io-error --reference fixtures/cli --file fixtures/files/sample.bin",
+    "status": "ok"
+  },
+  {
+    "name": "built bin, help and version",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: versioned 2020-12 schema and nonempty fixture catalogs",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: valid fixture empty-file.json",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: valid fixture other-scope.json",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: valid fixture same-bytes-distinct-identity.json",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: valid fixture sha256-abc.json",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: valid fixture unsupported-algorithm.json",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: invalid fixture bad-hex.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: invalid fixture missing-field.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: invalid fixture negative-length.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: invalid fixture odd-hex.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: invalid fixture short-sha256.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: invalid fixture unknown-fingerprint-property.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: invalid fixture unknown-property.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: invalid fixture unsafe-length.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: invalid fixture wrong-type.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: invalid fixture wrong-version.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: every required field is required and root values have paths",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: no coercion, defaults, removal or inherited required properties",
+    "status": "ok"
+  },
+  {
+    "name": "ArtifactReference: errors snapshot all failures and escape JSON Pointer tokens",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: versioned 2020-12 schema and nonempty fixture catalogs",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: valid fixture bad-usage.json",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: valid fixture io-error-after-read.json",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: valid fixture io-error-unknown-reference.json",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: valid fixture io-error.json",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: valid fixture length-exceeded.json",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: valid fixture malformed-reference.json",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: valid fixture match.json",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: valid fixture mismatch.json",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: valid fixture missing-reference.json",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: valid fixture partial-empty.json",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: valid fixture partial.json",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: valid fixture scope-mismatch.json",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: valid fixture unsupported-algorithm.json",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture bad-hex.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture missing-field.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture missing-measurement-field.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture negative-length.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture short-sha256.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture unknown-match-measurement.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture unknown-measurement-property.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture unknown-outcome.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture unknown-property.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture wrong-exit-code.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture wrong-reason.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture wrong-tool.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture wrong-type.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: invalid fixture wrong-version.json has named, located errors",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: every required field is required and root values have paths",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: no coercion, defaults, removal or inherited required properties",
+    "status": "ok"
+  },
+  {
+    "name": "VerificationResult: errors snapshot all failures and escape JSON Pointer tokens",
+    "status": "ok"
+  },
+  {
+    "name": "known original bytes and independent artifact identities",
+    "status": "ok"
+  },
+  {
+    "name": "unknown algorithm and scope names are valid data, preserved without normalization",
+    "status": "ok"
+  },
+  {
+    "name": "names must be nonblank; opaque artifact IDs need no URL resolution or format",
+    "status": "ok"
+  },
+  {
+    "name": "hex encodes bytes strictly, including unsupported algorithms and trailing newlines",
+    "status": "ok"
+  },
+  {
+    "name": "byte counts are safe nonnegative integers; zero and unknown stay distinct",
+    "status": "ok"
+  },
+  {
+    "name": "all outcome, reason and exit-code combinations are checked; only match exits zero",
+    "status": "ok"
+  },
+  {
+    "name": "assessed results require known identity and measurements; unknown is never a match",
+    "status": "ok"
+  },
+  {
+    "name": "compiled validators read schemas at runtime relative to the module, not cwd",
+    "status": "ok"
+  },
+  {
+    "name": "public declarations narrow valid inputs and discriminate verification outcomes",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: imported matches must agree on both measurements",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: other byte findings must agree with the reported observations",
+    "status": "ok"
+  },
+  {
+    "name": "AC-8: result schema binds assessed evidence to whole-file SHA-256",
+    "status": "ok"
+  },
+  {
+    "name": "AC-3: byteLength tokens agree with exact rational arithmetic",
+    "status": "ok"
+  },
+  {
+    "name": "guide outcomes and reasons agree with the contracts",
+    "status": "ok"
+  },
+  {
+    "name": "replay every documented verification and compare stdout and status",
+    "status": "ok"
+  },
+  {
+    "name": "each acceptance criterion names a test in its rerun suite",
+    "status": "ok"
+  },
+  {
+    "name": "AC-12: 1, 16 and 128 MiB stream under a 32 MiB heap with bounded RSS growth",
+    "status": "ok"
+  },
+  {
+    "name": "Node.js LTS is pinned to an exact patch in .nvmrc and engines",
+    "status": "ok"
+  },
+  {
+    "name": "running Node.js matches the pin (exact under TESSERA_STRICT_RUNTIME, same major otherwise)",
+    "status": "ok"
+  },
+  {
+    "name": "npm is pinned via packageManager and engines",
+    "status": "ok"
+  },
+  {
+    "name": "package is private ESM with the required scripts and bin wiring",
+    "status": "ok"
+  },
+  {
+    "name": "every dependency is pinned to a vendored tarball (direct and transitive)",
+    "status": "ok"
+  },
+  {
+    "name": "lockfile is complete, integrity-pinned, offline-resolvable and hook-free",
+    "status": "ok"
+  },
+  {
+    "name": "vendor/npm holds exactly the locked tarballs, with origins, integrity and licenses",
+    "status": "ok"
+  },
+  {
+    "name": "installed node_modules match the lock exactly",
+    "status": "ok"
+  },
+  {
+    "name": "tsconfig enforces strict NodeNext compilation from src to dist",
+    "status": "ok"
+  },
+  {
+    "name": "built dist exports tool identity equal to package.json",
+    "status": "ok"
+  },
+  {
+    "name": "pinned compiler builds strict code against Ajv 2020-12 + ajv-formats, and refuses to emit on error",
+    "status": "ok"
+  },
+  {
+    "name": "check script fails fast on a missing suite before installing",
+    "status": "ok"
+  },
+  {
+    "name": "check script runs install:offline, typecheck, build and node:test offline",
+    "status": "ok"
+  },
+  {
+    "name": "test processes run with network disabled under npm run check",
+    "status": "ok"
+  },
+  {
+    "name": "Azure pipeline: branch pushes, main PRs, clean checkout, pinned Node/npm, npm run check",
+    "status": "ok"
+  },
+  {
+    "name": ".gitignore ignores only generated output and installs",
+    "status": "ok"
+  },
+  {
+    "name": "FIPS 180 SHA-256 digest of 'abc' matches the known vector and the sample fixture",
+    "status": "ok"
+  },
+  {
+    "name": "AC-4: matching bytes exit 0 with outcome match / bytes-match",
+    "status": "ok"
+  },
+  {
+    "name": "AC-5: a byte changed in place is mismatch / digest-mismatch, non-zero exit",
+    "status": "ok"
+  },
+  {
+    "name": "AC-5: bytes appended past byteLength are mismatch / length-exceeded, and the digest is never finalized",
+    "status": "ok"
+  },
+  {
+    "name": "AC-6: a truncated file is partial / truncated and never match, across chunk sizes",
+    "status": "ok"
+  },
+  {
+    "name": "AC-6: an empty observation of a nonempty reference is partial, not a zero-length match",
+    "status": "ok"
+  },
+  {
+    "name": "AC-7: a missing reference is unverifiable / missing-reference, with no file access",
+    "status": "ok"
+  },
+  {
+    "name": "AC-7: an unsupported algorithm is unverifiable / unsupported-algorithm, and no other digest is computed",
+    "status": "ok"
+  },
+  {
+    "name": "AC-8: a scope mismatch is invalid / scope-mismatch, decided before the file is opened",
+    "status": "ok"
+  },
+  {
+    "name": "AC-8/AC-3: a malformed reference is invalid / malformed-reference without reading a null context",
+    "status": "ok"
+  },
+  {
+    "name": "AC-11: bad usage (blank path, blank scope) is invalid / bad-usage, exit 4",
+    "status": "ok"
+  },
+  {
+    "name": "AC-9: two artifactIds over the same bytes each match and stay distinct",
+    "status": "ok"
+  },
+  {
+    "name": "AC-9: one artifactId over different bytes is mismatch, not a merged identity",
+    "status": "ok"
+  },
+  {
+    "name": "an unreadable (missing) path is error / io-error with no finalized digest",
+    "status": "ok"
+  },
+  {
+    "name": "a known empty byte sequence matches an empty-file reference",
+    "status": "ok"
+  },
+  {
+    "name": "AC-10: human and JSON renderings of a result carry the same semantics",
+    "status": "ok"
+  },
+  {
+    "name": "AC-12: bounded-memory streaming yields identical outcomes regardless of chunk size",
+    "status": "ok"
+  },
+  {
+    "name": "AC-13: verifyArtifact uses only node:crypto SHA-256 over a readable stream, counting real bytes",
+    "status": "ok"
+  },
+  {
+    "name": "AC-8: equal unsupported scopes are rejected before reading bytes",
+    "status": "ok"
+  },
+  {
+    "name": "AC-9: concurrent calls preserve each submitted identity",
+    "status": "ok"
+  },
+  {
+    "name": "AC-9: a caller cannot change the assertion in flight",
+    "status": "ok"
+  }
+]
