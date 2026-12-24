@@ -1,0 +1,15 @@
+{
+  "base": "727cfa9f8dcdfe867a2a42dcb6cf98b2f423d98f",
+  "baseParent": "6c15f1dc58863a3d0f23cb5351c3655adc7ab255",
+  "parent": "727cfa9f8dcdfe867a2a42dcb6cf98b2f423d98f",
+  "commit": "0bc39f0d18465e90c2739d388eb79d81f211bcc0",
+  "tree": "4d1f89be535e9a598dfa95fe35405c99b060f444",
+  "changedFiles": [
+    "docs/contracts/records.md",
+    "src/contracts/canonical/lineage.ts",
+    "src/contracts/canonical/record-set.ts",
+    "test/canonical-conformance.test.mjs",
+    "test/canonical-lineage-budget.test.mjs",
+    "test/support/canonical/shortcut95.json"
+  ]
+}
