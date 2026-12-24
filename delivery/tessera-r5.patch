@@ -1,0 +1,961 @@
+From e8292f45e5189b076bcb72cb92c1f7ba3cb69c07 Mon Sep 17 00:00:00 2001
+From: IdentityMD contributor <contributor@identitymd.invalid>
+Date: Thu, 24 Dec 2026 16:11:46 +0100
+Subject: [PATCH] Bound lineage grouping and stabilize record-set validation
+ order
+
+Charge SCC projection and size-based grouping to the shared budget. Order records deterministically, retain caller paths and preserve each invalid record's issue sequence. Cover grouping boundaries, explanation exhaustion, mixed findings and permutations.
+---
+ docs/contracts/records.md              |  42 ++-
+ src/contracts/canonical/lineage.ts     |  56 +++-
+ src/contracts/canonical/record-set.ts  | 105 +++++-
+ test/canonical-conformance.test.mjs    |   2 +-
+ test/canonical-lineage-budget.test.mjs | 439 ++++++++++++++++++++++++-
+ test/canonical-order-ties.test.mjs     |  40 +++
+ test/canonical-relationships.test.mjs  |  28 ++
+ test/support/canonical/shortcut95.json |  29 ++
+ 8 files changed, 690 insertions(+), 51 deletions(-)
+ create mode 100644 test/canonical-order-ties.test.mjs
+ create mode 100644 test/support/canonical/shortcut95.json
+
+diff --git a/docs/contracts/records.md b/docs/contracts/records.md
+index d702e5c..ef3aa7e 100644
+--- a/docs/contracts/records.md
++++ b/docs/contracts/records.md
+@@ -264,24 +264,40 @@ conflict through shared cycles: it can then grow exponentially with the number
+ of such interlocked forks, but is never multiplied by unrelated forks. Naming
+ the edges of a set without any reading can grow the same way.
+ 
+-Each `validateRecordSet` or `parseRecordSet` call therefore bounds the work of
+-its derivation and lineage cycle checks, including the search for issue paths.
+-Beyond linear preparation, work is counted in steps (graph vertices, edges,
+-choices and conflicts visited), never in time, so the same array and limit give
+-the same result on every machine. The default limit is 10,000,000 steps
+-(`DEFAULT_WORK_LIMIT`), shared by both checks. Trusted callers may change it with
+-`validateRecordSet(records, { workLimit })`, a positive safe integer; any other
+-value throws a `RangeError`. It cannot be turned off, and must not be taken from
+-the input. A set decided within the limit gets the same result under any higher one.
++Each call to `validateRecordSet` or `parseRecordSet` shares one work limit
++between the derivation and lineage cycle checks. Work is counted in steps,
++independent of elapsed time. The same array and limit give the same result on
++every machine. Schema checks, ordering and other preparation are not counted.
++The budget covers graph traversal, choices and
++conflicts, and the search for issue paths. Lineage grouping also spends from
++this budget when projecting edges onto strongly connected components, walking
++links to find group roots and joining groups.
++
++For both functions, passing `{ workLimit: undefined }` is equivalent to passing
++`{}` or omitting the options argument. All three select `DEFAULT_WORK_LIMIT`
++(10,000,000 steps). Trusted callers may pass `{ workLimit }` to set a different
++limit. Any defined value that is not a positive safe integer throws a
++`RangeError`. The limit cannot be disabled and must not come from the input.
++A set decided within the limit gets the same result under any higher one.
+ 
+ A set that needs more is never accepted. It receives one
+-`validation-budget-exceeded` issue at the root path, with the limit in `params`,
++`validation-budget-exceeded` issue at the root path, with the limit in `params.limit`,
+ in place of any `derivation-cycle` and `lineage-cycle` findings. Other findings
+ remain. It means "too costly to decide": it is no proof of a cycle, nor of its
+ absence. Reject untrusted input that receives it. For trusted input, retry with
+-a higher limit, and record no cycle finding. Parties who must agree on a result
+-must use the same limit and record order, since the order can change the number
+-of steps.
++a higher limit, and record no cycle finding.
++
++If any record fails individual validation, both functions report only individual
++issues. Each record's issues stay together in validator order. Records are
++sorted by their issue keywords joined with a newline, comparing UTF-16 code
++units. Equal sequences retain the caller's order.
++
++Otherwise, relationship and cycle checks use a canonical record order.
++In either case, at the same limit,
++reordering the input records leaves the verdict, issue codes and step count
++unchanged. Issue paths use indexes in the caller's array. On success, both
++functions return the original array in its original order (`validateRecordSet`
++returns it in `value`).
+ 
+ References by subject ID name no particular revision. Two revisions may follow
+ the same predecessor: such disagreement is kept, and no revision is chosen as
+diff --git a/src/contracts/canonical/lineage.ts b/src/contracts/canonical/lineage.ts
+index ea8c785..ea3e0d5 100644
+--- a/src/contracts/canonical/lineage.ts
++++ b/src/contracts/canonical/lineage.ts
+@@ -61,9 +61,10 @@ function currentClaims(
+   return scopes;
+ }
+ 
+-function unionOf(assertions: readonly Assertion[]): Map<string, Parent[]> {
++function unionOf(assertions: readonly Assertion[], spend: Spend): Map<string, Parent[]> {
+   const union = new Map<string, Parent[]>();
+   for (const { heads } of assertions) for (const head of heads) {
++    spend(1 + (head?.parents.length ?? 0));
+     if (head === null) continue;
+     const parents = union.get(head.child) ?? [];
+     for (const parent of head.parents) parents.push(parent);
+@@ -117,45 +118,76 @@ function stronglyConnected(graph: ReadonlyMap<string, readonly string[]>, spend:
+  * Drop all other edges and group the components that one assertion's heads
+  * span, since its choice affects them together. No cycle, and no assertion on
+  * a cycle, crosses two groups. A head without remaining edges becomes null.
++ *
++ * Each pass spends one step per vertex, head, parent, member, link or group it
++ * visits, including heads and parents that it drops. Groups join by size and
++ * finding one compresses its path, so grouping stays near linear.
+  */
+ function cyclicGroups(assertions: readonly Assertion[], spend: Spend): Assertion[][] {
+   const component = new Map<string, number>();
+-  const union = unionOf(assertions);
+-  stronglyConnected(new Map([...union].map(([child, parents]) => [child, parents.map(({ id }) => id)])), spend)
+-    .forEach((members, index) => members.forEach((id) => component.set(id, index)));
++  const graph = new Map<string, string[]>();
++  for (const [child, parents] of unionOf(assertions, spend)) {
++    spend(1 + parents.length);
++    graph.set(child, parents.map(({ id }) => id));
++  }
++  stronglyConnected(graph, spend).forEach((members, index) => {
++    spend(members.length);
++    for (const id of members) component.set(id, index);
++  });
+   const linked = new Map<number, number>();
++  const sizes = new Map<number, number>();
+   function groupOf(index: number): number {
+     let root = index;
+-    while (linked.has(root)) root = linked.get(root)!;
++    spend(1);
++    while (linked.has(root)) {
++      spend(1);
++      root = linked.get(root)!;
++    }
+     while (index !== root) {
++      spend(1);
+       const next = linked.get(index)!;
+       linked.set(index, root);
+       index = next;
+     }
+     return root;
+   }
++  /** Join two groups, given by their roots, and return the root of the result. */
++  function join(left: number, right: number): number {
++    spend(1);
++    if (left === right) return left;
++    const leftSize = sizes.get(left) ?? 1;
++    const rightSize = sizes.get(right) ?? 1;
++    const [root, child] = leftSize < rightSize ? [right, left] : [left, right];
++    linked.set(child, root);
++    sizes.set(root, leftSize + rightSize);
++    return root;
++  }
+   const projected: Assertion[] = [];
+   for (const { id, heads } of assertions) {
+     const inside = heads.map((head) => {
++      spend(1 + (head?.parents.length ?? 0));
+       const parents = head?.parents.filter((parent) => component.get(parent.id) === component.get(head.child));
+       return head && parents?.length ? { child: head.child, parents } : null;
+     });
++    spend(inside.length);
+     const roots = inside.flatMap((head) => head === null ? [] : [component.get(head.child)!]);
+     if (!roots.length) continue;
+     projected.push({ id, heads: inside });
+-    for (const root of roots) {
+-      const from = groupOf(root);
+-      const to = groupOf(roots[0]);
+-      if (from !== to) linked.set(from, to);
+-    }
++    let group = groupOf(roots[0]);
++    for (const root of roots) group = join(group, groupOf(root));
+   }
+   const groups = new Map<number, Assertion[]>();
+   for (const assertion of projected) {
+-    const root = groupOf(component.get(assertion.heads.find((head) => head !== null)!.child)!);
++    const first = assertion.heads.find((head) => {
++      spend(1);
++      return head !== null;
++    })!;
++    const root = groupOf(component.get(first.child)!);
+     const group = groups.get(root) ?? [];
+     group.push(assertion);
+     groups.set(root, group);
+   }
++  spend(groups.size);
+   return [...groups.values()];
+ }
+ 
+@@ -428,7 +460,7 @@ export function checkLineage(
+   }
+   for (const scope of currentClaims(records, revisions).values()) for (const group of cyclicGroups(scope, spend)) {
+     if (group.every(({ heads }) => heads.length === 1)) {
+-      closingEdges(unionOf(group), spend).forEach(report);
++      closingEdges(unionOf(group, spend), spend).forEach(report);
+       continue;
+     }
+ 
+diff --git a/src/contracts/canonical/record-set.ts b/src/contracts/canonical/record-set.ts
+index 1286d81..a2f8930 100644
+--- a/src/contracts/canonical/record-set.ts
++++ b/src/contracts/canonical/record-set.ts
+@@ -68,19 +68,75 @@ function cycleMembers(revisions: ReadonlyMap<string, CanonicalRecord>): Set<stri
+   return members;
+ }
+ 
++/** Compare by UTF-16 code unit: a total order that no locale or runtime setting changes. */
++function compareText(left: string, right: string): number {
++  return left < right ? -1 : left > right ? 1 : 0;
++}
++
++/** A record's content as text that ignores property order. It is only a sort key, not a canonical byte form. */
++function contentKey(value: unknown): string {
++  if (Array.isArray(value)) return `[${value.map(contentKey).join(",")}]`;
++  if (value === null || typeof value !== "object") return JSON.stringify(value) ?? "null";
++  const members = Object.entries(value).filter(([, member]) => member !== undefined)
++    .sort(([left], [right]) => compareText(left, right));
++  return `{${members.map(([name, member]) => `${JSON.stringify(name)}:${contentKey(member)}`).join(",")}}`;
++}
++
++/**
++ * The caller's indexes in validation order: by revisionId, then by content for
++ * differing records that share a revisionId. Break equal-content ties by
++ * property order because sourceReferences visits fields in that order.
++ */
++function validationOrder(records: readonly CanonicalRecord[]): number[] {
++  const keys = new Map<number, string>();
++  const keyOf = (index: number): string => {
++    let key = keys.get(index);
++    if (key === undefined) keys.set(index, key = contentKey(records[index]));
++    return key;
++  };
++  const layouts = new Map<number, string>();
++  const layoutOf = (index: number): string => {
++    let layout = layouts.get(index);
++    if (layout === undefined) layouts.set(index, layout = JSON.stringify(records[index]));
++    return layout;
++  };
++  return records.map((_, index) => index).sort((left, right) =>
++    compareText(records[left].revisionId, records[right].revisionId)
++    || compareText(keyOf(left), keyOf(right))
++    || compareText(layoutOf(left), layoutOf(right)) || left - right);
++}
++
++/** Point an issue of the validation view at the caller's array. Only its leading index changes. */
++function atCallerIndex(issue: ValidationIssue, order: readonly number[]): ValidationIssue {
++  const rebase = (path: string) => path.replace(/^\/(\d+)(?=\/|$)/, (_, index: string) => `/${order[Number(index)]}`);
++  return { ...issue, path: rebase(issue.path), instancePath: rebase(issue.instancePath) };
++}
++
+ export interface RecordSetOptions {
+-  /** Steps of cycle-check work to allow, a positive safe integer. Default: `DEFAULT_WORK_LIMIT`. */
++  /** Steps of cycle-check work to allow, a positive safe integer. Omitting workLimit or passing undefined selects `DEFAULT_WORK_LIMIT`. */
+   readonly workLimit?: number;
+ }
+ 
+ /**
+  * Validate a self-contained array of records of any kind, in any order. It may
+- * hold several revisions of one subject. Issue paths start with the record's array index.
+- * Relationships are checked only once every record is valid on its own. Records
+- * are never merged, reordered or chosen between. Artifact derivation and typed
+- * lineage cycles are checked independently within each source's current claims.
++ * hold several revisions of one subject. Issue paths start with the record's index
++ * in the caller's array. Relationships are checked only once every record is valid
++ * on its own. Records are never merged or chosen between, and the caller's array
++ * is never reordered. Artifact derivation and typed lineage cycles are checked
++ * independently within each source's current claims.
+  * Evidence URNs and acquisition keys are external and never resolved.
+  *
++ * Relationships and cycles are checked over a view of the records in
++ * `validationOrder`, so permuting a set of individually valid records changes
++ * neither the verdict, the issue keywords and their order, nor the steps
++ * counted. Only the leading index of each path follows the caller's positions.
++ * For individually invalid records, keep each record's issues together in
++ * validator order. Sort records by their newline-joined issue keywords in
++ * UTF-16 order, preserving caller order for equal sequences.
++ *
++ * The same array and limit give the same result on every machine. Schema
++ * checks, ordering and other preparation are uncounted.
++ *
+  * Both cycle checks share one budget of counted steps. When it runs out, one
+  * `validation-budget-exceeded` issue replaces their findings: the set is not
+  * accepted, and nothing is said about whether it has a cycle.
+@@ -91,23 +147,33 @@ export function validateRecordSet(value: unknown, options: RecordSetOptions = {}
+   if (!Array.isArray(value)) {
+     return { valid: false, errors: [ruleIssue("", "type", "must be array", { type: "array" })] };
+   }
+-  const errors: ValidationIssue[] = [];
++  const invalid: { key: string; issues: ValidationIssue[] }[] = [];
+   const records: CanonicalRecord[] = [];
+   // An indexed loop also visits the holes of a sparse array.
+   for (let index = 0; index < value.length; index++) {
+     const result = validateCanonicalRecord(value[index]);
+     if (result.valid) records.push(result.value);
+-    else for (const error of result.errors) {
+-      errors.push({ ...error, path: `/${index}${error.path}`, instancePath: `/${index}${error.instancePath}` });
+-    }
++    else invalid.push({
++      key: result.errors.map(error => error.keyword).join("\n"),
++      issues: result.errors.map(error => ({
++        ...error, path: `/${index}${error.path}`, instancePath: `/${index}${error.instancePath}`,
++      })),
++    });
++  }
++  if (invalid.length) {
++    invalid.sort((left, right) => compareText(left.key, right.key));
++    return { valid: false, errors: invalid.flatMap(record => record.issues) };
+   }
+-  if (errors.length) return { valid: false, errors };
++  const errors: ValidationIssue[] = [];
++  // Every element is now a valid record, so `records` matches the caller's array index for index.
++  const order = validationOrder(records);
+ 
+   const revisions = new Map<string, CanonicalRecord>();
+   const subjects = new Map<string, RecordType>();
+   const resolvedModels = new Map<string, string>();
+   const firstRevisions = new Set<string>();
+-  records.forEach((record, index) => {
++  for (const index of order) {
++    const record = records[index];
+     if (revisions.has(record.revisionId)) {
+       errors.push(ruleIssue(`/${index}/revisionId`, "duplicate-id", "must be unique in the set", { id: record.revisionId }));
+     } else {
+@@ -127,9 +193,10 @@ export function validateRecordSet(value: unknown, options: RecordSetOptions = {}
+       }
+       firstRevisions.add(id);
+     }
+-  });
++  }
+ 
+-  records.forEach((record, index) => {
++  order.forEach((index) => {
++    const record = records[index];
+     // An opaque artifactId may have any text, so it can also collide with a revision.
+     if (record.recordType === "artifact" && revisions.has(record.artifactId)) {
+       errors.push(ruleIssue(`/${index}/artifactId`, "duplicate-id", "already identifies a revision", { id: record.artifactId }));
+@@ -285,22 +352,26 @@ export function validateRecordSet(value: unknown, options: RecordSetOptions = {}
+     if (previousId !== undefined) pin("previousRevisionId", previousId, record.recordType, subjectId(record));
+   });
+ 
++  // Both cycle checks build their paths from positions in the array they are given.
++  const view = order.map((index) => records[index]);
+   const decided = errors.length;
+   try {
+-    checkDerivation(records, revisions, errors, spend);
+-    checkLineage(records, revisions, errors, spend);
++    checkDerivation(view, revisions, errors, spend);
++    checkLineage(view, revisions, errors, spend);
++    for (let at = decided; at < errors.length; at++) errors[at] = atCallerIndex(errors[at], order);
+   } catch (error) {
+     if (!(error instanceof BudgetExceeded)) throw error;
+     errors.splice(decided, errors.length, ruleIssue("", "validation-budget-exceeded",
+       "needs more cycle-check work than the limit allows; undecided, not proof of a cycle", { limit: workLimit }));
+   }
+   const cycle = cycleMembers(revisions);
+-  records.forEach((record, index) => {
++  for (const index of order) {
++    const record = records[index];
+     if (cycle.has(record.revisionId)) {
+       errors.push(ruleIssue(`/${index}/previousRevisionId`, "predecessor-cycle", "must not lead back to this revision",
+         { id: record.revisionId }));
+     }
+-  });
++  }
+   return errors.length ? { valid: false, errors } : { valid: true, value: value as CanonicalRecord[], errors: [] };
+ }
+ 
+diff --git a/test/canonical-conformance.test.mjs b/test/canonical-conformance.test.mjs
+index 28f7cd8..06ad353 100644
+--- a/test/canonical-conformance.test.mjs
++++ b/test/canonical-conformance.test.mjs
+@@ -48,7 +48,7 @@ test("a single version identity cannot resolve to two different models across re
+   const fork = { ...resolved, revisionId: id("revision", 10), previousRevisionId: resolved.revisionId, modelId: second.modelId };
+   const set = [resolved, fork, second, sample("model")];
+   assertIssue(validateRecordSet(set), "/1/modelId", "ambiguous-model");
+-  assertIssue(validateRecordSet(set.toReversed()), "/3/modelId", "ambiguous-model");
++  assertIssue(validateRecordSet(set.toReversed()), "/2/modelId", "ambiguous-model");
+ });
+ 
+ test("sources can disagree on a shared membership and on a parent, independently of identical bytes", () => {
+diff --git a/test/canonical-lineage-budget.test.mjs b/test/canonical-lineage-budget.test.mjs
+index 27cad1e..f94f828 100644
+--- a/test/canonical-lineage-budget.test.mjs
++++ b/test/canonical-lineage-budget.test.mjs
+@@ -1,5 +1,6 @@
+ import assert from "node:assert/strict";
+ import { createHash } from "node:crypto";
++import { registerHooks } from "node:module";
+ import { test } from "node:test";
+ import { DEFAULT_WORK_LIMIT, RecordValidationError, parseRecordSet, validateRecordSet } from "../dist/contracts/canonical/index.js";
+ import { assertIssue, assertValid, deepFreeze, id, sample } from "./support/canonical/index.mjs";
+@@ -109,23 +110,35 @@ test("R3 parity: 256 unrelated forks", () => {
+   assertValid(validateRecordSet(unrelated(256)));
+ });
+ 
+-test("R3 parity: generated lineage and derivation sets", () => {
+-  let state = 1;
+-  const pick = (count) => {
++function seededPick(state) {
++  return (count) => {
+     state = Math.imul(state ^ (state >>> 15), 0x2c1b3c6d) + 0x9e3779b9 >>> 0;
+     return (state >>> 8) % count;
+   };
++}
++
++// Replay the same pairs for the digest and permutation checks without sharing PRNG state.
++function* parityPairs() {
++  const pick = seededPick(1);
+   const others = (self, count, most) => range(count).map((n) => n + 1).filter((n) => n !== self && pick(count) < most);
+-  const results = { lineage: [], derivation: [] };
+   for (let run = 0; run < 600; run++) {
+     const nodes = 3 + pick(5);
+-    results.lineage.push(validateRecordSet(lineageSet(range(2 + pick(6)).map(() => range(1 + pick(3)).map(() => {
++    const lineage = lineageSet(range(2 + pick(6)).map(() => range(1 + pick(3)).map(() => {
+       const child = 1 + pick(nodes);
+       const parents = others(child, nodes, 1);
+       return [child, ...(parents.length ? parents : [child % nodes + 1])];
+-    })))));
+-    results.derivation.push(validateRecordSet(derivationSet(range(nodes).map((n) => range(1 + pick(3)).map(() =>
+-      others(n + 1, nodes, 2).map((parent) => [parent, pick(4) ? S1 : S2, pick(8) ? "asserted" : "disputed"]))))));
++    })));
++    const derivation = derivationSet(range(nodes).map((n) => range(1 + pick(3)).map(() =>
++      others(n + 1, nodes, 2).map((parent) => [parent, pick(4) ? S1 : S2, pick(8) ? "asserted" : "disputed"]))));
++    yield { run, lineage, derivation };
++  }
++}
++
++test("R3 parity: generated lineage and derivation sets", () => {
++  const results = { lineage: [], derivation: [] };
++  for (const { lineage, derivation } of parityPairs()) {
++    results.lineage.push(validateRecordSet(lineage));
++    results.derivation.push(validateRecordSet(derivation));
+   }
+   const summary = (list) => ({ accepted: list.filter(({ valid }) => valid).length,
+     issues: list.flatMap(({ errors }) => errors).length, digest: digest(list.map(({ valid, errors }) => ({ valid, errors }))) });
+@@ -190,3 +203,413 @@ test("budget: callers may change the limit but not remove it", () => {
+     assert.throws(() => validateRecordSet(set, { workLimit }), RangeError);
+   }
+ });
++
++// Observe the real workBudget, including a final refused charge. Only a private
++// import of record-set sees this wrapper. No dist edits or unbounded replays.
++async function measuredValidator() {
++  const validator = import.meta.resolve("../dist/contracts/canonical/record-set.js?permutations");
++  const budget = import.meta.resolve("../dist/contracts/canonical/budget.js");
++  const meter = "data:text/javascript," + encodeURIComponent(`
++    import { workBudget as original } from ${JSON.stringify(budget)};
++    export * from ${JSON.stringify(budget)};
++    export let accepted, attempted;
++    export function workBudget(limit) {
++      const spend = original(limit);
++      accepted = attempted = 0;
++      return steps => {
++        attempted += steps;
++        spend(steps);
++        accepted += steps;
++      };
++    }
++  `);
++  const counter = await import(meter);
++  const hook = registerHooks({
++    resolve(specifier, context, next) {
++      const target = next(specifier, context);
++      return context.parentURL === validator && target.url === budget ? { url: meter, shortCircuit: true } : target;
++    },
++  });
++  try {
++    const { validateRecordSet: validate } = await import(validator);
++    return (set, options) => {
++      const result = validate(set, options);
++      const { accepted, attempted } = counter;
++      return { result, accepted, attempted };
++    };
++  } finally {
++    hook.deregister();
++  }
++}
++
++function shuffled(set, seed) {
++  const copy = [...set];
++  const pick = seededPick(seed);
++  for (let i = copy.length - 1; i > 0; i--) {
++    const j = pick(i + 1);
++    [copy[i], copy[j]] = [copy[j], copy[i]];
++  }
++  return copy;
++}
++
++function callerOrders(set) {
++  return { original: set, reverse: set.toReversed(), shuffle73: shuffled(set, 73), shuffle95: shuffled(set, 95) };
++}
++
++const budgetCode = "validation-budget-exceeded";
++
++// Compare multisets, retaining the exact nested suffix on both pointers.
++// Use object identity even when two different records have the same revisionId.
++function permutationOutcome(original, caller, result, label) {
++  if (result.valid) {
++    assert.equal(result.value, caller, label);
++    assert.deepEqual(result.errors, [], label);
++  }
++  function locate(pointer) {
++    if (pointer === "") return "";
++    const [, index, ...fields] = pointer.split("/");
++    const position = original.indexOf(caller[index]);
++    assert.ok(position >= 0, label);
++    return ["", position, ...fields].join("/");
++  }
++  const findings = result.errors.map(({ keyword, path, instancePath, params }) => {
++    if (keyword === budgetCode) {
++      assert.deepEqual([path, instancePath], ["", ""], label);
++    } else {
++      assert.equal(path, instancePath, label);
++      const value = path.slice(1).split("/").reduce((object, key) => object[key], caller);
++      assert.equal(typeof params.id, "string", label);
++      assert.equal(value, params.id, label);
++      if (keyword === "duplicate-id") assert.match(path, /^\/\d+\/revisionId$/, label);
++      if (keyword === "lineage-cycle") assert.match(path, /^\/\d+\/parents\/\d+\/modelId$/, label);
++      if (keyword === "derivation-cycle") assert.match(path, /^\/\d+\/derivedFrom\/\d+\/artifactId$/, label);
++    }
++    return [keyword, locate(path), locate(instancePath)];
++  });
++  return { valid: result.valid, codes: result.errors.map(({ keyword }) => keyword).sort(), findings: findings.sort() };
++}
++
++function checkPermutations(name, set, measure, expensive = false) {
++  let reference;
++  for (const [order, records] of Object.entries(callerOrders(set))) {
++    const label = `${name} / ${order}`;
++    const caller = Object.freeze(records);
++    const { result, accepted, attempted } = measure(caller);
++    const outcome = permutationOutcome(set, caller, result, label);
++    if (expensive) {
++      assertExceeded(result, DEFAULT_WORK_LIMIT);
++      assert.ok(accepted <= DEFAULT_WORK_LIMIT && attempted > DEFAULT_WORK_LIMIT, label);
++    } else {
++      assert.ok(!outcome.codes.includes(budgetCode), label);
++      assert.equal(accepted, attempted, label);
++    }
++    reference ??= { accepted, attempted, outcome };
++    assert.deepEqual([accepted, attempted], [reference.accepted, reference.attempted], label);
++    assert.deepEqual(outcome.codes, reference.outcome.codes, label);
++    assert.equal(outcome.valid, reference.outcome.valid, label);
++    assert.deepEqual(outcome.findings, reference.outcome.findings, label);
++
++    // Check the meter against the public entry point. Zero-step inputs have
++    // no positive predecessor, and exhausted inputs have no known decision.
++    const limit = Math.max(1, accepted);
++    const exact = expensive ? validateRecordSet(caller) : validateRecordSet(caller, { workLimit: limit });
++    assert.deepEqual(exact, result, label);
++    if (exact.valid) assert.equal(exact.value, caller, label);
++    if (!expensive && limit <= 1) continue;
++    const workLimit = expensive ? 1000 : limit - 1;
++    const tight = validateRecordSet(caller, { workLimit });
++    const bounded = permutationOutcome(set, caller, tight, label);
++    assert.equal(bounded.valid, false, label);
++    assert.deepEqual(tight.errors.filter(({ keyword }) => keyword === budgetCode).map(({ params }) => params),
++      [{ limit: workLimit }], label);
++    const retained = outcome.findings.filter(([code]) => ![budgetCode, "lineage-cycle", "derivation-cycle"].includes(code));
++    assert.deepEqual(bounded.findings, [...retained, [budgetCode, "", ""]].sort(), label);
++  }
++}
++
++// Load lazily so other suites and focused R4 runs never need the meter.
++let permutationMeter;
++const meterForPermutations = () => permutationMeter ??= measuredValidator();
++
++for (const count of [1, 2, 4, 6, 8, 12]) {
++  test(`permutations: diamondChain(${count})`, async () => {
++    checkPermutations("diamond", diamondChain(count), await meterForPermutations(), count === 12);
++  });
++}
++
++for (const holes of [1, 2, 3, 4, 5, 6, 8]) {
++  test(`permutations: interlocked(${holes})`, async () => {
++    checkPermutations("overfull", interlocked(holes), await meterForPermutations(), holes === 8);
++  });
++}
++
++for (const holes of [2, 4, 6]) {
++  test(`permutations: interlocked(${holes}, ${holes})`, async () => {
++    checkPermutations("exact fit", interlocked(holes, holes), await meterForPermutations());
++  });
++}
++
++test("permutations: independent forks preserve the caller array", async () => {
++  for (const count of [1, 4, 32, 256]) {
++    checkPermutations(`unrelated(${count})`, unrelated(count), await meterForPermutations());
++  }
++});
++
++for (const kind of ["lineage", "derivation"]) {
++  test(`permutations: generated ${kind}`, async () => {
++    const measure = await meterForPermutations();
++    for (const pair of parityPairs()) checkPermutations(`${kind} run ${pair.run}`, pair[kind], measure);
++  });
++}
++
++test("permutations: single lineage heads and dangling predecessor", async () => {
++  const set = lineageSet([[[1, 2]], [[2, 1]]]);
++  const measure = await meterForPermutations();
++  checkPermutations("single heads", set, measure);
++  const dangling = structuredClone(set);
++  dangling[0].previousRevisionId = rev(999);
++  checkPermutations("predecessor", deepFreeze(dangling), measure);
++});
++
++test("permutations: derivation loop and optional fork", async () => {
++  const measure = await meterForPermutations();
++  const loop = [[[[2, S1, "asserted"]]], [[[1, S1, "asserted"]]]];
++  checkPermutations("loop", derivationSet(loop), measure);
++  checkPermutations("fork", derivationSet([[[], ...loop[0]], loop[1]]), measure);
++});
++
++test("permutations: duplicate revision competes with the root of a fork", async () => {
++  const set = structuredClone(lineageSet([[[1, 2], [2, 1]], [[3, 1]]]));
++  set[3].revisionId = set[0].revisionId;
++  assert.equal(validateRecordSet(set).errors.filter(({ keyword }) => keyword === "duplicate-id").length, 1);
++  checkPermutations("tied root", deepFreeze(set), await meterForPermutations());
++});
++
++test("permutations: distinct heads tied on both revision and subject", async () => {
++  const set = structuredClone(diamondChain(2));
++  set[3].revisionId = set[2].revisionId;
++  assert.equal(validateRecordSet(set).errors.filter(({ keyword }) => keyword === "duplicate-id").length, 1);
++  checkPermutations("tied heads", deepFreeze(set), await meterForPermutations());
++});
++
++test("permutations: nested non-cycle findings survive exhaustion", async () => {
++  const set = derivationSet([[[[2, S1, "asserted"], [99, id("source", 99), "asserted"]]], [[[1, S1, "asserted"]]]]);
++  const decided = validateRecordSet(set);
++  for (const field of ["artifactId", "sourceId"]) assertIssue(decided, `/0/derivedFrom/1/${field}`, "dangling-reference");
++  checkPermutations("nested references", set, await meterForPermutations());
++});
++
++test("permutations: a missing nested property points to its containing instance", () => {
++  const set = structuredClone(derivationSet([[[]], [[]]]));
++  delete set[0].fingerprints[0].digest;
++  for (const records of Object.values(callerOrders(deepFreeze(set)))) {
++    const prefix = `/${records.indexOf(set[0])}/fingerprints`;
++    for (const options of [undefined, { workLimit: 1 }]) {
++      const result = validateRecordSet(records, options);
++      assert.equal(result.valid, false);
++      assert.deepEqual(result.errors.map(({ keyword, path, instancePath }) => [keyword, path, instancePath]).sort(), [
++        ["const", prefix, prefix], ["oneOf", prefix, prefix], ["required", `${prefix}/0/digest`, `${prefix}/0`],
++      ]);
++    }
++  }
++});
++
++test("budget: grouping work alone exhausts the budget and never accepts", async () => {
++  const { checkLineage } = await import("../dist/contracts/canonical/lineage.js");
++  // Fork n has one head in pair n and one, reversed, in pair n + 1. All pairs but the first and last are
++  // cyclic, and the forks join them into one group. Grouping drops the shared parents outside every cycle.
++  const forks = 6;
++  const outside = range(40).map((n) => 2 * forks + 3 + n);
++  const set = lineageSet(range(forks).map((n) =>
++    [[2 * n + 1, 2 * n + 2, ...outside], [2 * n + 4, 2 * n + 3, ...outside]]));
++
++  // Attribute every charge to the function that makes it. Component search was already counted before grouping was.
++  const revisions = new Map(set.map((record) => [record.revisionId, record]));
++  const charges = [];
++  function run(spend) {
++    const errors = [];
++    checkLineage(set, revisions, errors, (steps) => {
++      const callers = [...new Error().stack.matchAll(/^\s+at (\w+)/gm)].map(([, name]) => name);
++      const phase = callers.includes("stronglyConnected") || !callers.includes("cyclicGroups") ? "counted before"
++        : callers.includes("groupOf") ? "groupOf" : "grouping";
++      spend(steps, phase);
++    });
++    assert.deepEqual(errors, []);
++  }
++  let total = 0;
++  run((steps, phase) => charges.push({ phase, before: total, after: total += steps }));
++  const spentOn = (wanted) => charges.filter(({ phase }) => wanted(phase)).reduce((sum, { before, after }) => sum + after - before, 0);
++  const other = spentOn((phase) => phase === "counted before");
++
++  // The last groupOf step does not fit, although everything except grouping does.
++  const stop = charges.findLastIndex(({ phase }) => phase === "groupOf");
++  assert.notEqual(stop, -1, "groupOf must spend from the budget");
++  const limit = charges[stop].before;
++  assert.ok(other <= limit, `${other} other steps must fit in ${limit}`);
++  assert.equal(charges[stop].after, limit + 1);
++  // Grouping is not over, so neither the search nor an explanation has started.
++  assert.ok(charges.slice(stop + 1).some(({ phase }) => phase === "grouping"));
++  let spent = 0;
++  assert.throws(() => run((steps, phase) => {
++    spent += steps;
++    if (spent > limit) throw new Error(`stopped in ${phase}`);
++  }), /^Error: stopped in groupOf$/);
++  // The same limit suffices if only the grouping charges are left out.
++  spent = 0;
++  run((steps, phase) => {
++    if (phase === "counted before") spent += steps;
++    assert.ok(spent <= limit);
++  });
++  assert.equal(spent, other);
++
++  // The public check spends exactly the probed steps, so it stops at the same charge.
++  assertValid(validateRecordSet(set));
++  assertValid(validateRecordSet(set, { workLimit: total }));
++  assertExceeded(validateRecordSet(set, { workLimit: total - 1 }), total - 1);
++  assertExceeded(validateRecordSet(set, { workLimit: limit }), limit);
++  assert.throws(() => parseRecordSet(set, { workLimit: limit }), (error) => {
++    assert.ok(error instanceof RecordValidationError);
++    assertExceeded({ valid: false, errors: error.errors }, limit);
++    return true;
++  });
++});
++
++test("budget: exact step costs cover every grouping charge", () => {
++  const pair = (n) => [2 * n + 1, 2 * n + 2];
++  const loops = (count) => range(count).flatMap((n) => [[pair(n)], [pair(n).toReversed()]]);
++  // Dropping any grouping charge, joining large groups under small ones or not compressing a path changes a cost.
++  // Two single heads: 4 union, 4 projection, 4 components, 2 members, 4 heads and parents, 2 projected heads,
++  // 4 roots, 2 joins, 2 first heads, 2 roots, 1 group, then 4 union and 4 traversal steps to explain the cycle.
++  const twoCycle = lineageSet([[[1, 2]], [[2, 1]]]);
++  // Equal groups join into a tree of depth two whose leaf is looked up again. Then a lone pair joins the large group.
++  const joined = lineageSet([...loops(5), ...[[0, 1], [2, 3], [1, 3], [3, 0], [4, 3], [3, 4]].map((ends) => ends.map(pair))]);
++  // Both heads of the fork have parents outside every cycle.
++  const outside = lineageSet([[[1, 2, 5, 6], [4, 3, 5, 6]], [[2, 1]], [[3, 4]]]);
++  for (const [name, set, cost] of [["two-cycle", twoCycle, 39], ["joined", joined, 626], ["outside", outside, 167]]) {
++    assert.deepEqual(validateRecordSet(set, { workLimit: cost }), validateRecordSet(set), `${name} needs more than ${cost}`);
++    assertExceeded(validateRecordSet(set, { workLimit: cost - 1 }), cost - 1);
++  }
++});
++
++test("budget: shortcut95 exhausts the default during cycle explanation", async () => {
++  const { default: assertions } = await import("./support/canonical/shortcut95.json", { with: { type: "json" } });
++  const { checkLineage } = await import("../dist/contracts/canonical/lineage.js");
++  const { BudgetExceeded, workBudget } = await import("../dist/contracts/canonical/budget.js");
++
++  // The original review input was unavailable. This fixture is a reconstruction
++  // from diamondChain(12). The fixed 1 -> 37 -> 1 shortcut
++  // refutes every reading without choosing sides in all twelve diamonds.
++  // Explaining 38 -> 1 is different. Every return must use both 39 -> 40
++  // and 40 -> 38 of one fork, so even the long diamond routes fail.
++  const set = lineageSet(assertions);
++  assert.equal(set.length, 95);
++  assert.equal(DEFAULT_WORK_LIMIT, 10_000_000);
++  const canonical = set.toSorted((a, b) => a.revisionId.localeCompare(b.revisionId));
++  assert.deepEqual(set, canonical);
++
++  // No artifacts consume steps before lineage. Inspect the actual crossing
++  // before public validation catches it and discards partial cycle reports.
++  const revisions = new Map(canonical.map((record) => [record.revisionId, record]));
++  assert.throws(() => checkLineage(canonical, revisions, [], workBudget(DEFAULT_WORK_LIMIT)), (error) => {
++    assert.ok(error instanceof BudgetExceeded);
++    assert.match(error.stack, /\bat cycleThrough \(/);
++    return true;
++  });
++  assertExceeded(validateRecordSet(canonical), DEFAULT_WORK_LIMIT);
++  assertExceeded(validateRecordSet(set.toReversed()), DEFAULT_WORK_LIMIT);
++});
++
++test("budget: lineage exhaustion rolls back a completed derivation cycle in a mixed set", () => {
++  // Four derivation steps suffice for this genuine two-artifact cycle. Leave
++  // ample room for traversal changes, but not the diamond explanation search.
++  const workLimit = 1_000;
++  const artifacts = structuredClone(derivationSet([
++    [[[2, S1, "asserted"]]], [[[1, S1, "asserted"]]],
++  ])).filter((record) => record.recordType === "artifact");
++  // Both builders start revisions at 1. Keep artifact revisions disjoint from
++  // claims, model records and the shared sources; these artifacts have no history.
++  artifacts.forEach((record, index) => { record.revisionId = rev(700001 + index); });
++  const set = structuredClone([...artifacts, ...diamondChain(6)]);
++  const issueRevision = sources[0].revisionId;
++  const missingRevision = rev(800001);
++  set.find((record) => record.revisionId === issueRevision).previousRevisionId = missingRevision;
++  assert.equal(new Set(set.map((record) => record.revisionId)).size, set.length);
++  assert.equal(set.filter((record) => record.recordType === "source").length, 2);
++  assert.equal(set.some((record) => record.revisionId === missingRevision), false);
++
++  // A deterministic Fisher-Yates permutation moves records across kinds and
++  // moves the intentional relationship error away from its original index.
++  const shuffled = [...set];
++  let state = 0x51a7;
++  for (let index = shuffled.length - 1; index > 0; index--) {
++    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
++    const other = state % (index + 1);
++    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
++  }
++  assert.notEqual(shuffled.findIndex((record) => record.revisionId === issueRevision),
++    set.findIndex((record) => record.revisionId === issueRevision));
++
++  const revisionSorted = [...set].sort((left, right) => left.revisionId < right.revisionId ? -1 : 1);
++  for (const records of [deepFreeze(set), deepFreeze(shuffled), deepFreeze(revisionSorted)]) {
++    const issuePath = `/${records.findIndex((record) => record.revisionId === issueRevision)}/previousRevisionId`;
++    const relationship = (result) => {
++      assertIssue(result, issuePath, "dangling-reference");
++      assert.equal(result.errors.filter(({ keyword }) => keyword === "dangling-reference").length, 1);
++    };
++    const codes = (result) => result.errors.map(({ keyword }) => keyword).sort();
++
++    // Sufficient-budget control: only the intentional relationship error and
++    // genuine cycle findings exist. In particular, schema validation succeeded
++    // for every record and neither builder introduced a duplicate or bad pin.
++    const sufficient = validateRecordSet(records, { workLimit: DEFAULT_WORK_LIMIT });
++    assert.equal(sufficient.valid, false);
++    relationship(sufficient);
++    assert.deepEqual(codes(sufficient), ["dangling-reference", "derivation-cycle", "lineage-cycle", "lineage-cycle"]);
++
++    // checkDerivation precedes checkLineage and sees the same artifact/source
++    // projections here as in the full set. It finishes and reports its cycle
++    // under the SAME limit, excluding exhaustion in derivation as the cause.
++    const derivationOnly = records.filter((record) => ["artifact", "source"].includes(record.recordType));
++    const derivationResult = validateRecordSet(derivationOnly, { workLimit });
++    assert.equal(derivationResult.valid, false);
++    assert.deepEqual(codes(derivationResult), ["dangling-reference", "derivation-cycle"]);
++    assert.deepEqual(derivationResult, validateRecordSet(derivationOnly, { workLimit: DEFAULT_WORK_LIMIT }));
++
++    // Lineage independently exceeds this limit. Extra grouping charges cannot
++    // turn this control into a completed explanation.
++    const lineageOnly = records.filter((record) => record.recordType !== "artifact");
++    const lineageResult = validateRecordSet(lineageOnly, { workLimit });
++    assert.equal(lineageResult.valid, false);
++    assert.deepEqual(codes(lineageResult), ["dangling-reference", "validation-budget-exceeded"]);
++
++    const result = validateRecordSet(records, { workLimit });
++    assert.equal(result.valid, false);
++    relationship(result);
++    assert.deepEqual(codes(result), ["dangling-reference", "validation-budget-exceeded"]);
++    assert.deepEqual(result.errors.filter(({ keyword }) => keyword === "validation-budget-exceeded")
++      .map(({ path, keyword, params }) => ({ path, keyword, params })),
++    [{ path: "", keyword: "validation-budget-exceeded", params: { limit: workLimit } }]);
++    assert.deepEqual(result.errors.filter(({ keyword }) => keyword === "dangling-reference"),
++      sufficient.errors.filter(({ keyword }) => keyword === "dangling-reference"));
++  }
++});
++
++test("budget: omitted options, {} and { workLimit: undefined } select the same default", () => {
++  assert.equal(DEFAULT_WORK_LIMIT, 10_000_000);
++  const accepted = unrelated(1);
++  const exhausted = diamondChain(12);
++  for (const args of [[], [{}], [{ workLimit: undefined }]]) {
++    const result = validateRecordSet(accepted, ...args);
++    assertValid(result);
++    assert.equal(result.value, accepted);
++    assert.equal(parseRecordSet(accepted, ...args), accepted);
++
++    const rejected = validateRecordSet(exhausted, ...args);
++    assertExceeded(rejected, DEFAULT_WORK_LIMIT);
++    assert.throws(() => parseRecordSet(exhausted, ...args), (error) => {
++      assert.ok(error instanceof RecordValidationError);
++      assert.deepEqual(error.errors, rejected.errors);
++      return true;
++    });
++  }
++});
+diff --git a/test/canonical-order-ties.test.mjs b/test/canonical-order-ties.test.mjs
+new file mode 100644
+index 0000000..4029394
+--- /dev/null
++++ b/test/canonical-order-ties.test.mjs
+@@ -0,0 +1,40 @@
++import assert from "node:assert/strict";
++import { test } from "node:test";
++import { validateCanonicalRecord, validateRecordSet, parseRecordSet, RecordValidationError } from "../dist/contracts/canonical/index.js";
++import { id, sample, deepFreeze } from "./support/canonical/index.mjs";
++
++test("record set: equal-content records with different property order keep issue-code order", () => {
++  const artifact = { ...sample("artifact"), artifactId: id("source", 98), revisionId: id("revision", 777) };
++  const first = {
++    schemaVersion: "1", recordType: "change", changeId: id("change", 1), revisionId: id("revision", 1),
++    action: "dispute", targetRevisionId: artifact.revisionId, scope: "whole-record",
++    sourceId: id("source", 99),
++    assertedAt: { sourceId: id("source", 98), value: null, qualifier: "unknown" }, disclosure: "unknown",
++  };
++  const second = Object.fromEntries(Object.entries(structuredClone(first)).reverse());
++  for (const record of [first, second, artifact]) assert.equal(validateCanonicalRecord(record).valid, true);
++  let reference;
++  for (const records of [[first,second,artifact],[second,first,artifact],[artifact,first,second],
++    [artifact,second,first],[first,artifact,second],[second,artifact,first]]) {
++    deepFreeze(records);
++    for (const options of [undefined, { workLimit: 1 }]) {
++      const result = validateRecordSet(records, options);
++      assert.equal(result.valid, false);
++      const codes = result.errors.map(error => error.keyword);
++      reference ??= codes;
++      assert.deepEqual(codes, reference);
++      assert.equal(result.errors.filter(error => error.keyword === "wrong-kind").length, 2);
++      assert.equal(result.errors.filter(error => error.keyword === "dangling-reference").length, 2);
++      for (const error of result.errors) {
++        if (!["wrong-kind", "dangling-reference"].includes(error.keyword)) continue;
++        const value = error.path.slice(1).split("/").reduce((value, key) => value[key], records);
++        assert.equal(value, error.params.id);
++      }
++      assert.throws(() => parseRecordSet(records, options), error => {
++        assert.ok(error instanceof RecordValidationError);
++        assert.deepEqual(error.errors, result.errors);
++        return true;
++      });
++    }
++  }
++});
+diff --git a/test/canonical-relationships.test.mjs b/test/canonical-relationships.test.mjs
+index 4c24f4e..cfd168b 100644
+--- a/test/canonical-relationships.test.mjs
++++ b/test/canonical-relationships.test.mjs
+@@ -147,3 +147,31 @@ test("record set: only a dense array of records is a set", () => {
+   assertIssue(validateRecordSet([[sample("model")]]), "/0", "type");
+   assertIssue(validateRecordSet([{ ...sample("model"), recordType: "manifest" }]), "/0/recordType", "enum");
+ });
++
++
++test("record set: invalid members keep keyword order and caller paths under permutations", () => {
++  const wrongType = { ...sample("model"), name: 42 };
++  const missingName = { ...sample("model"), modelId: id("model", 77), revisionId: id("revision", 77) };
++  delete missingName.name;
++  const valid = { ...sample("model"), modelId: id("model", 78), revisionId: id("revision", 78) };
++  const orders = [[wrongType, missingName, valid], [valid, missingName, wrongType],
++    [missingName, wrongType, valid], [valid, wrongType, missingName],
++    [wrongType, valid, missingName], [missingName, valid, wrongType]];
++  for (const records of orders) {
++    const caller = deepFreeze(records);
++    for (const options of [undefined, { workLimit: 1 }]) {
++      const result = validateRecordSet(caller, options);
++      assert.equal(result.valid, false);
++      assert.deepEqual(result.errors.map(({ keyword }) => keyword), ["required", "type"]);
++      assert.deepEqual(result.errors.map(({ path, instancePath }) => [path, instancePath]), [
++        [`/${caller.indexOf(missingName)}/name`, `/${caller.indexOf(missingName)}`],
++        [`/${caller.indexOf(wrongType)}/name`, `/${caller.indexOf(wrongType)}/name`],
++      ]);
++      assert.throws(() => parseRecordSet(caller, options), error => {
++        assert.ok(error instanceof RecordValidationError);
++        assert.deepEqual(error.errors, result.errors);
++        return true;
++      });
++    }
++  }
++});
+diff --git a/test/support/canonical/shortcut95.json b/test/support/canonical/shortcut95.json
+new file mode 100644
+index 0000000..4001770
+--- /dev/null
++++ b/test/support/canonical/shortcut95.json
+@@ -0,0 +1,29 @@
++[
++  [[1, 37, 2, 3]],
++  [[2, 4], [3, 4]],
++  [[4, 5, 6]],
++  [[5, 7], [6, 7]],
++  [[7, 8, 9]],
++  [[8, 10], [9, 10]],
++  [[10, 11, 12]],
++  [[11, 13], [12, 13]],
++  [[13, 14, 15]],
++  [[14, 16], [15, 16]],
++  [[16, 17, 18]],
++  [[17, 19], [18, 19]],
++  [[19, 20, 21]],
++  [[20, 22], [21, 22]],
++  [[22, 23, 24]],
++  [[23, 25], [24, 25]],
++  [[25, 26, 27]],
++  [[26, 28], [27, 28]],
++  [[28, 29, 30]],
++  [[29, 31], [30, 31]],
++  [[31, 32, 33]],
++  [[32, 34], [33, 34]],
++  [[34, 35, 36]],
++  [[35, 37], [36, 37]],
++  [[37, 1, 39]],
++  [[38, 1]],
++  [[39, 40], [40, 38]]
++]
+-- 
+2.53.0
+
